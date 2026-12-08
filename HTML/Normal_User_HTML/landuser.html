@@ -1,0 +1,3169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Scholarships | St. Cecilia's College</title>
+
+  <link rel="stylesheet" href="/CSS/Style.CSS">
+  <link rel="stylesheet" href="/CSS/ai-guide.css">
+
+  <style>
+    :root {
+      --sidebar-width: 240px;
+      --portal-maroon: #922b21;
+      --portal-red: #c0392b;
+      --portal-text: #202521;
+      --portal-muted: #707070;
+      --portal-border: #dedede;
+      --portal-soft: #f7f7f7;
+      --card-gap: 18px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      min-height: 100%;
+      scroll-behavior: smooth;
+    }
+
+    body.portal-page {
+      min-height: 100vh;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+      background: #fff;
+      color: var(--portal-text);
+      font-family: var(--sans);
+    }
+
+    /* HEADER */
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 1100;
+      flex-shrink: 0;
+    }
+
+    /* PAGE LAYOUT */
+
+    .portal-layout {
+      flex: 1;
+      min-height: calc(
+        100vh - var(--header-height) - var(--footer-height)
+      );
+    }
+
+    /* SIDEBAR */
+
+    .portal-sidebar {
+      position: fixed;
+      top: var(--header-height);
+      bottom: var(--footer-height);
+      left: 0;
+      z-index: 900;
+      width: var(--sidebar-width);
+      padding-bottom: 24px;
+      background: var(--portal-soft);
+      border-right: 1px solid var(--portal-border);
+      overflow-x: hidden;
+      overflow-y: auto;
+    }
+
+    .sidebar-heading {
+      margin-top: 46px;
+      padding: 22px 12px 17px;
+      color: var(--portal-maroon);
+      font-family: var(--sans);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.18em;
+      text-align: center;
+      text-transform: uppercase;
+      border-bottom: 1px solid #e2e2e2;
+    }
+
+    .sidebar-nav {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      width: 100%;
+      padding-top: 12px;
+    }
+
+    .sidebar-link {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+      min-height: 48px;
+      padding: 12px 22px;
+      background: transparent;
+      color: #555;
+      border: 0;
+      border-left: 4px solid transparent;
+      font-family: var(--sans);
+      font-size: 12px;
+      font-weight: 600;
+      text-align: left;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background-color 160ms ease, color 160ms ease;
+    }
+
+    .sidebar-link:hover {
+      background: #ececec;
+      color: var(--portal-maroon);
+    }
+
+    .sidebar-link.active {
+      background: var(--portal-maroon);
+      border-left-color: var(--portal-red);
+      color: #fff;
+    }
+
+    .sidebar-icon {
+      width: 22px;
+      flex-shrink: 0;
+      text-align: center;
+      font-size: 16px;
+    }
+
+    .announce-dot {
+      display: block;
+      width: 9px;
+      height: 9px;
+      margin-left: auto;
+      border-radius: 50%;
+      background: #e53935;
+      box-shadow: 0 0 0 2px #fff;
+      flex-shrink: 0;
+    }
+
+    .announce-dot[hidden] { display: none; }
+
+    .sidebar-nav form {
+      width: 100%;
+      margin: 0;
+    }
+
+    /* MAIN CONTENT */
+
+    .portal-main {
+      min-width: 0;
+      margin-left: var(--sidebar-width);
+      padding: 30px 30px 40px;
+    }
+
+    .content-container {
+      width: 100%;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .page-eyebrow {
+      margin: 0 0 6px;
+      color: var(--portal-maroon);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .page-title {
+      margin: 0;
+      color: var(--portal-text);
+      font-family: var(--serif);
+      font-size: clamp(26px, 3vw, 34px);
+      font-weight: 400;
+      line-height: 1.2;
+    }
+
+    .page-description {
+      max-width: 760px;
+      margin: 8px 0 24px;
+      color: var(--portal-muted);
+      font-size: 12px;
+      line-height: 1.65;
+    }
+
+    /* APPLICATION STATUS */
+
+    .application-status {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      width: 100%;
+      margin-bottom: 30px;
+      padding: 18px 20px;
+      background: #f8f8f8;
+      border: 1px solid var(--portal-border);
+      border-left: 5px solid var(--portal-maroon);
+      border-radius: 12px;
+      box-shadow: 0 3px 12px rgba(0, 0, 0, 0.045);
+    }
+
+    .status-icon {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      flex-shrink: 0;
+      border: 1px solid #ddd;
+      border-radius: 10px;
+      background: #eee;
+      color: var(--portal-maroon);
+      font-size: 19px;
+    }
+
+    .status-copy {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .status-label {
+      margin: 0 0 4px;
+      color: var(--portal-muted);
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .status-value {
+      margin: 0;
+      color: var(--portal-maroon);
+      font-family: var(--serif);
+      font-size: 21px;
+      font-weight: 700;
+    }
+
+    .status-message {
+      margin: 5px 0 0;
+      color: #666;
+      font-size: 11px;
+      line-height: 1.5;
+    }
+
+    .status-badge {
+      flex-shrink: 0;
+      padding: 6px 10px;
+      border: 1px solid #b8d9ae;
+      border-radius: 20px;
+      background: #e5f4df;
+      color: #34752a;
+      font-size: 9px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    /* SCHOLARSHIP SECTION */
+
+    .section-heading {
+      margin: 0 0 5px;
+      font-family: var(--serif);
+      font-size: 23px;
+      font-weight: 400;
+    }
+
+    .section-description {
+      margin: 0 0 18px;
+      color: var(--portal-muted);
+      font-size: 11px;
+      line-height: 1.5;
+    }
+
+    /* SCHOLARSHIP GRID */
+
+    .scholarship-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--card-gap);
+      width: 100%;
+      align-items: stretch;
+    }
+
+    .scholarship-card {
+      display: flex;
+      flex-direction: column;
+      align-self: stretch;
+      width: 100%;
+      min-width: 0;
+      min-height: 178px;
+      height: 100%;
+      background: #fff;
+      border: 1px solid #ddd;
+      border-radius: 12px;
+      box-shadow: 0 3px 12px rgba(0, 0, 0, 0.045);
+      overflow: hidden;
+      transition: border-color 160ms ease, box-shadow 160ms ease;
+    }
+
+    .scholarship-card:hover {
+      border-color: #cdb4b1;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.07);
+    }
+
+    .scholarship-card-top {
+      display: flex;
+      align-items: flex-start;
+      gap: 13px;
+      flex: 0 0 auto;
+      min-width: 0;
+      height: 108px;
+      padding: 18px 17px;
+      overflow: hidden;
+    }
+
+    .scholarship-icon {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      flex-shrink: 0;
+      border: 1px solid #e0d5d4;
+      border-radius: 10px;
+      background: #f7f1f0;
+      color: var(--portal-maroon);
+      font-size: 19px;
+    }
+
+    .scholarship-card-main {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .scholarship-card h3 {
+      margin: 1px 0 8px;
+      color: var(--portal-text);
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 1.5;
+      overflow-wrap: anywhere;
+    }
+
+    .scholarship-benefit {
+      margin: 0;
+      color: #666;
+      font-size: 10.5px;
+      line-height: 1.6;
+      overflow-wrap: anywhere;
+    }
+
+    /* ANNOUNCEMENTS */
+
+    .announcement-table-wrapper {
+      height: 320px;
+      margin-top: 20px;
+      border: 1px solid #e0d5d4;
+      border-radius: 10px;
+      background: #fff;
+      overflow: auto;
+    }
+
+    .announcement-table {
+      width: 100%;
+      min-width: 640px;
+      border-collapse: collapse;
+    }
+
+    .announcement-table thead th {
+      position: sticky;
+      top: 0;
+      z-index: 1;
+      padding: 11px 14px;
+      border-bottom: 1px solid #e0d5d4;
+      background: #faf6f5;
+      color: #6a6f6b;
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-align: left;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .announcement-table tbody td {
+      padding: 12px 14px;
+      border-bottom: 1px solid #f0e9e8;
+      color: var(--portal-text);
+      font-size: 12px;
+      line-height: 1.55;
+      vertical-align: top;
+    }
+
+    .announcement-table tbody tr:last-child td {
+      border-bottom: 0;
+    }
+
+    .announcement-table tbody tr:hover td {
+      background: #fdf8f7;
+    }
+
+    .announcement-date {
+      color: #777;
+      white-space: nowrap;
+    }
+
+    .announcement-title {
+      min-width: 160px;
+      font-weight: 700;
+      overflow-wrap: anywhere;
+    }
+
+    .announcement-author {
+      color: #6a6f6b;
+      white-space: nowrap;
+    }
+
+    .announcement-body {
+      min-width: 260px;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+
+    .announcement-empty {
+      padding: 22px 14px;
+      color: #777;
+      font-size: 12px;
+      text-align: center;
+    }
+
+    /* PRIVATE MESSAGES */
+
+    .messages-list {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      margin-top: 20px;
+    }
+
+    .message-card {
+      padding: 18px;
+      border: 1px solid #e0d5d4;
+      border-radius: 12px;
+      background: #fff;
+    }
+
+    .message-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 6px 14px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid #f0e9e8;
+    }
+
+    .message-program {
+      margin: 0;
+      color: var(--portal-maroon);
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .message-staff {
+      color: #777;
+      font-size: 11px;
+    }
+
+    .message-bubbles {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      height: 260px;
+      margin-top: 12px;
+      padding: 12px;
+      border: 1px solid #f0e9e8;
+      border-radius: 10px;
+      background: #faf7f6;
+      overflow-y: auto;
+    }
+
+    .message-bubble {
+      max-width: 82%;
+      padding: 9px 12px;
+      border-radius: 10px;
+      font-size: 12px;
+      line-height: 1.6;
+      overflow-wrap: anywhere;
+      white-space: pre-wrap;
+    }
+
+    .message-bubble.theirs {
+      align-self: flex-start;
+      border: 1px solid #eee;
+      background: #fff;
+    }
+
+    .message-bubble.mine {
+      align-self: flex-end;
+      background: #f7e4e1;
+      color: #5c2320;
+    }
+
+    .message-time {
+      display: block;
+      margin-top: 5px;
+      color: #888;
+      font-size: 10px;
+      white-space: nowrap;
+    }
+
+    .message-attachment {
+      margin-top: 6px;
+    }
+
+    .message-attachment-link {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 6px;
+      padding: 7px 10px;
+      border: 1px solid #e2d6d4;
+      border-radius: 8px;
+      background: #fff;
+      color: var(--portal-maroon);
+      font-size: 11px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .message-attachment-link:hover {
+      background: #fdf2f0;
+    }
+
+    .message-attachment-thumb {
+      display: block;
+      max-width: 220px;
+      max-height: 160px;
+      border-radius: 6px;
+      object-fit: cover;
+    }
+
+    .message-reply {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .message-reply-attachment {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 7px 10px;
+      border: 1px solid #e2c7c3;
+      border-radius: 8px;
+      background: #fdf4f3;
+      color: #5c2320;
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    .message-reply-attachment[hidden] {
+      display: none;
+    }
+
+    .message-reply-attachment-name {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .message-reply-attachment-remove {
+      padding: 2px 7px;
+      border: 1px solid #dfb9b3;
+      border-radius: 6px;
+      background: #fff;
+      color: var(--portal-maroon);
+      font-family: var(--sans);
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .message-reply-attachment-remove:hover {
+      background: #fbe9e7;
+    }
+
+    .message-reply-controls {
+      display: flex;
+      gap: 8px;
+      align-items: flex-end;
+    }
+
+    .message-reply-controls textarea {
+      flex: 1;
+      min-height: 46px;
+      max-height: 140px;
+      padding: 10px 12px;
+      border: 1px solid var(--portal-border);
+      border-radius: 8px;
+      color: var(--portal-text);
+      font-family: var(--sans);
+      font-size: 12px;
+      line-height: 1.6;
+      resize: vertical;
+    }
+
+    .message-reply-controls textarea:focus {
+      border-color: #d9a29a;
+      outline: 2px solid #f6e2df;
+    }
+
+    .message-attach-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      min-height: 42px;
+      padding: 10px 14px;
+      border: 1px solid #d9c5c2;
+      border-radius: 8px;
+      background: #fdf6f5;
+      color: var(--portal-maroon);
+      font-family: var(--sans);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .message-attach-btn:hover:not(:disabled) {
+      background: #f8e7e4;
+    }
+
+    .message-attach-btn:disabled {
+      opacity: 0.6;
+      cursor: default;
+    }
+
+    .message-send-btn {
+      min-height: 42px;
+      padding: 10px 18px;
+      border: 0;
+      border-radius: 8px;
+      background: var(--portal-maroon);
+      color: #fff;
+      font-family: var(--sans);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .message-send-btn:hover:not(:disabled) {
+      background: var(--portal-red);
+    }
+
+    .message-send-btn:disabled {
+      opacity: 0.6;
+      cursor: default;
+    }
+
+    .message-error-note {
+      margin: 8px 0 0;
+      padding: 8px 10px;
+      border: 1px solid #f0c2be;
+      border-radius: 6px;
+      background: #fdf1f0;
+      color: #a62626;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .message-error-note[hidden] {
+      display: none;
+    }
+
+    .message-empty-state {
+      padding: 26px;
+      border: 1px dashed #e0d5d4;
+      border-radius: 12px;
+      color: #777;
+      background: #fdfaf9;
+      font-size: 12px;
+      line-height: 1.7;
+      text-align: center;
+    }
+
+    @media (max-width: 640px) {
+      .message-reply-controls {
+        flex-wrap: wrap;
+      }
+
+      .message-reply-controls textarea {
+        flex-basis: 100%;
+      }
+
+      .message-attach-btn,
+      .message-send-btn {
+        flex: 1;
+        justify-content: center;
+      }
+    }
+
+    /* CONTACT */
+
+    .contact-cards {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 22px;
+      align-items: start;
+      margin-top: 4px;
+    }
+
+    .contact-card {
+      min-width: 0;
+      padding: 26px 24px;
+      background: #fff;
+      border: 1px solid #e6dcda;
+      border-top: 4px solid #922b21;
+      border-radius: 12px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.05);
+    }
+
+    .contact-icon {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 46px;
+      height: 46px;
+      margin-bottom: 14px;
+      border-radius: 50%;
+      background: #f5e9e7;
+      color: #922b21;
+      font-size: 21px;
+    }
+
+    .contact-card h2 {
+      margin: 0 0 8px;
+      color: var(--portal-text);
+      font-family: var(--serif);
+      font-size: 23px;
+      font-weight: 400;
+    }
+
+    .contact-copy {
+      margin: 0 0 14px;
+      color: #6a6f6b;
+      font-size: 12px;
+      line-height: 1.6;
+    }
+
+    .contact-value {
+      display: inline-block;
+      color: #922b21;
+      font-size: 16px;
+      font-weight: 700;
+      text-decoration: none;
+      overflow-wrap: anywhere;
+    }
+
+    .contact-value:hover {
+      text-decoration: underline;
+    }
+
+    .contact-value:focus-visible {
+      outline: 2px solid #922b21;
+      outline-offset: 3px;
+    }
+
+    /* PROFILE */
+
+    .acct-summary {
+      margin-bottom: 24px;
+    }
+
+    .acct-badge {
+      display: inline-block;
+      margin-bottom: 12px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: #f5e9e7;
+      color: #922b21;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.10em;
+      text-transform: uppercase;
+    }
+
+    .acct-title {
+      margin: 0 0 8px;
+      color: var(--portal-text);
+      font-family: var(--serif);
+      font-size: clamp(30px, 3.4vw, 42px);
+      font-weight: 400;
+      line-height: 1.1;
+    }
+
+    .acct-name {
+      margin: 0 0 4px;
+      color: var(--portal-text);
+      font-size: 16px;
+      font-weight: 700;
+      overflow-wrap: anywhere;
+    }
+
+    .acct-meta {
+      margin: 0;
+      color: #6a6f6b;
+      font-size: 12px;
+      letter-spacing: 0.04em;
+      overflow-wrap: anywhere;
+    }
+
+    .acct-error {
+      max-width: 720px;
+      margin: 18px 0 0;
+      padding: 12px 14px;
+      border: 1px solid #f0c6c1;
+      border-radius: 8px;
+      background: #fff5f4;
+      color: #a3271c;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .acct-error[hidden] {
+      display: none;
+    }
+
+    .acct-columns {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: 22px;
+      align-items: start;
+    }
+
+    .acct-card {
+      min-width: 0;
+      padding: 26px 24px;
+      background: #fff;
+      border: 1px solid #e6dcda;
+      border-top: 4px solid #922b21;
+      border-radius: 12px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.05);
+    }
+
+    .acct-card h2 {
+      margin: 0 0 8px;
+      color: var(--portal-text);
+      font-family: var(--serif);
+      font-size: 23px;
+      font-weight: 400;
+    }
+
+    .acct-note {
+      margin: 0 0 18px;
+      color: #6a6f6b;
+      font-size: 12px;
+      line-height: 1.6;
+    }
+
+    .acct-note[hidden] {
+      display: none;
+    }
+
+    .acct-fields {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px 16px;
+    }
+
+    .acct-field {
+      min-width: 0;
+    }
+
+    .acct-wide {
+      grid-column: 1 / -1;
+    }
+
+    .acct-field label {
+      display: block;
+      margin-bottom: 6px;
+      color: #5f6661;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .acct-field input {
+      width: 100%;
+      height: 42px;
+      padding: 0 12px;
+      border: 1px solid #ddd3d1;
+      border-radius: 8px;
+      background: #faf8f7;
+      color: var(--portal-text);
+      font-size: 13px;
+      text-overflow: ellipsis;
+    }
+
+    .acct-field input[readonly] {
+      background: #f1eeec;
+      color: #4a504b;
+      cursor: default;
+    }
+
+    .acct-field input[readonly]:focus {
+      outline: none;
+      border-color: #ddd3d1;
+    }
+
+    .acct-form .acct-field {
+      margin-bottom: 14px;
+    }
+
+    .acct-submit {
+      width: 100%;
+      min-height: 44px;
+      margin-top: 4px;
+      padding: 11px 14px;
+      border: 1px solid #202721;
+      border-radius: 8px;
+      background: #202721;
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .acct-submit:hover {
+      background: #303b32;
+    }
+
+    .acct-submit:disabled {
+      opacity: 0.6;
+      cursor: wait;
+    }
+
+    .acct-submit:focus-visible {
+      outline: 2px solid #922b21;
+      outline-offset: 2px;
+    }
+
+    .acct-message {
+      margin: 0 0 14px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 12px;
+      line-height: 1.5;
+    }
+
+    .acct-message.is-error {
+      border: 1px solid #f0c6c1;
+      background: #fff5f4;
+      color: #a3271c;
+    }
+
+    .acct-message.is-success {
+      border: 1px solid #bfe0ab;
+      background: #f2faec;
+      color: #2f6b18;
+    }
+
+    .acct-message[hidden] {
+      display: none;
+    }
+
+    .acct-notice {
+      margin: 0 0 14px;
+      padding: 10px 12px;
+      border: 1px solid #e6dcda;
+      border-radius: 8px;
+      background: #faf8f7;
+      color: #5f6661;
+      font-size: 12px;
+      line-height: 1.6;
+    }
+
+    .acct-notice[hidden] {
+      display: none;
+    }
+
+    /* REQUIREMENTS */
+
+    .requirements {
+      display: block;
+      flex: 0 0 auto;
+      width: auto;
+      margin: 0 12px 12px;
+      border: 1px solid #e1e1e1;
+      border-radius: 9px;
+      background: #fafafa;
+      overflow: hidden;
+    }
+
+    .requirements summary {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      min-height: 46px;
+      padding: 12px;
+      color: var(--portal-maroon);
+      font-size: 10px;
+      font-weight: 700;
+      cursor: pointer;
+      list-style: none;
+      user-select: none;
+    }
+
+    .requirements summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .requirements summary::after {
+      content: "+";
+      flex-shrink: 0;
+      font-size: 17px;
+      font-weight: 400;
+    }
+
+    .requirements[open] summary::after {
+      content: "−";
+    }
+
+    .requirements[open] {
+      border-color: #d8c0bd;
+    }
+
+    .requirements-content {
+      padding: 0 12px 13px;
+      color: #555;
+      font-size: 10px;
+      line-height: 1.6;
+    }
+
+    .requirements-content p {
+      margin: 0 0 7px;
+    }
+
+    .requirements-content ul {
+      margin: 5px 0 12px;
+      padding-left: 18px;
+    }
+
+    .requirements-content li {
+      margin-bottom: 5px;
+    }
+
+    .requirements-content strong {
+      color: #333;
+    }
+
+    /* APPLY BUTTON */
+
+    .apply-button {
+      width: 100%;
+      min-height: 38px;
+      padding: 10px 12px;
+      border: 0;
+      border-radius: 7px;
+      background: var(--portal-text);
+      color: #fff;
+      font-family: var(--sans);
+      font-size: 10px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .apply-button:hover {
+      background: var(--portal-maroon);
+    }
+
+    /* FOOTER */
+
+    .site-footer {
+      position: relative;
+      z-index: 1000;
+      flex-shrink: 0;
+    }
+
+    /* =====================================================
+       LOGOUT CONFIRMATION MODAL
+       ===================================================== */
+
+    .logout-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      padding: 20px;
+
+      background: rgba(20, 25, 22, 0.65);
+      backdrop-filter: blur(4px);
+    }
+
+    .logout-overlay[hidden] {
+      display: none;
+    }
+
+    .logout-modal {
+      width: 100%;
+      max-width: 380px;
+      padding: 30px 26px 24px;
+
+      background: #fff;
+      color: var(--portal-text);
+
+      border: 1px solid rgba(146, 43, 33, 0.15);
+      border-radius: 12px;
+
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.28);
+      text-align: center;
+
+      animation: logout-modal-enter 200ms ease-out;
+    }
+
+    .logout-icon {
+      width: 58px;
+      height: 58px;
+      margin: 0 auto 18px;
+
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      border-radius: 50%;
+      background: rgba(192, 57, 43, 0.10);
+      color: var(--portal-red);
+    }
+
+    .logout-icon svg {
+      width: 28px;
+      height: 28px;
+      display: block;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .logout-title {
+      margin: 0 0 10px;
+      color: var(--portal-text);
+      font-family: var(--sans);
+      font-size: 21px;
+      font-weight: 750;
+      line-height: 1.3;
+    }
+
+    .logout-description {
+      max-width: 290px;
+      margin: 0 auto 25px;
+      color: #68716b;
+      font-size: 13px;
+      line-height: 1.65;
+    }
+
+    .logout-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logout-btn {
+      flex: 1;
+      min-width: 0;
+      min-height: 42px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 14px;
+
+      border: 1px solid transparent;
+      border-radius: 6px;
+
+      font-family: var(--sans);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+
+      transition:
+        background-color 160ms ease,
+        border-color 160ms ease,
+        transform 160ms ease;
+    }
+
+    .logout-btn-cancel {
+      background: #f3f5f3;
+      color: #343b36;
+      border-color: #e1e5e1;
+    }
+
+    .logout-btn-cancel:hover {
+      background: #e8ece8;
+      border-color: #cbd2cc;
+    }
+
+    .logout-btn-confirm {
+      background: var(--portal-red);
+      color: #fff;
+    }
+
+    .logout-btn-confirm:hover {
+      background: var(--portal-maroon);
+      transform: translateY(-1px);
+    }
+
+    .logout-btn:disabled {
+      opacity: 0.65;
+      cursor: wait;
+      transform: none;
+    }
+
+    .logout-btn:focus-visible {
+      outline: 3px solid #c8ef65;
+      outline-offset: 3px;
+    }
+
+    @keyframes logout-modal-enter {
+      from {
+        opacity: 0;
+        transform: translateY(10px) scale(0.98);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    /* TABLET */
+
+    @media (max-width: 950px) {
+      :root {
+        --sidebar-width: 200px;
+      }
+
+      .portal-main {
+        padding: 25px 22px 35px;
+      }
+
+      .scholarship-grid {
+        gap: 14px;
+      }
+
+      .scholarship-card-top {
+        padding: 15px 13px;
+      }
+
+      .sidebar-heading {
+        margin-top: 35px;
+      }
+
+      .acct-columns {
+        grid-template-columns: 1fr;
+      }
+
+      .contact-cards {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* MOBILE NAVIGATION */
+
+    @media (max-width: 650px) {
+      .site-header {
+        position: relative;
+      }
+
+      .portal-layout {
+        min-height: 0;
+      }
+
+      .portal-sidebar {
+        position: sticky;
+        top: 0;
+        bottom: auto;
+        z-index: 800;
+        width: 100%;
+        height: auto;
+        padding: 0;
+        border-right: 0;
+        border-bottom: 1px solid var(--portal-border);
+        overflow-x: auto;
+        overflow-y: hidden;
+      }
+
+      .sidebar-heading {
+        margin-top: 0;
+        padding: 13px 12px 11px;
+        font-size: 11px;
+        text-align: left;
+        letter-spacing: 0.15em;
+      }
+
+      .sidebar-nav {
+        width: max-content;
+        min-width: 100%;
+        flex-direction: row;
+        gap: 0;
+        padding-top: 0;
+      }
+
+      .sidebar-nav form {
+        width: auto;
+        flex-shrink: 0;
+      }
+
+      .sidebar-link {
+        width: auto;
+        min-width: 108px;
+        min-height: 46px;
+        padding: 10px 13px;
+        justify-content: center;
+        white-space: nowrap;
+        border-left: 0;
+        border-bottom: 3px solid transparent;
+      }
+
+      .sidebar-link.active {
+        border-bottom-color: var(--portal-red);
+      }
+
+      .portal-main {
+        margin-left: 0;
+        padding: 22px 15px 30px;
+      }
+
+      .application-status {
+        align-items: flex-start;
+        flex-wrap: wrap;
+        gap: 12px;
+        padding: 15px;
+      }
+
+      .status-copy {
+        flex-basis: calc(100% - 60px);
+      }
+
+      .status-badge {
+        margin-left: 56px;
+      }
+    }
+
+    /* SMALL MOBILE */
+
+    @media (max-width: 520px) {
+      .scholarship-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 14px;
+        align-items: stretch;
+      }
+
+      .scholarship-card {
+        height: auto;
+        min-height: 0;
+      }
+
+      .scholarship-card-top {
+        height: auto;
+        min-height: 88px;
+        padding: 16px 14px;
+        overflow: visible;
+      }
+
+      .requirements {
+        margin: 0 10px 10px;
+      }
+
+      .portal-main {
+        padding: 20px 13px 28px;
+      }
+
+      .page-title {
+        font-size: 27px;
+      }
+
+      .acct-fields {
+        grid-template-columns: 1fr;
+      }
+
+      .acct-card {
+        padding: 22px 18px;
+      }
+
+      .logout-modal {
+        max-width: 340px;
+        padding: 26px 20px 20px;
+      }
+
+      .logout-title {
+        font-size: 19px;
+      }
+
+      .logout-description {
+        font-size: 12px;
+      }
+
+      .logout-actions {
+        gap: 8px;
+      }
+
+      .logout-btn {
+        padding: 10px 8px;
+        font-size: 11px;
+      }
+    }
+
+    @media (max-width: 380px) {
+      .portal-main {
+        padding: 18px 10px 25px;
+      }
+
+      .scholarship-card h3 {
+        font-size: 11.5px;
+      }
+
+      .scholarship-benefit {
+        font-size: 10px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .logout-modal,
+      .logout-btn {
+        animation: none;
+        transition: none;
+      }
+    }
+  </style>
+</head>
+
+<body class="portal-page">
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="/" class="site-brand">St. Cecilia's College</a>
+      <span class="site-label">Student Portal</span>
+    </div>
+  </header>
+
+  <div class="portal-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="portal-sidebar" aria-label="Student navigation">
+      <div class="sidebar-heading">Dashboard</div>
+
+      <nav class="sidebar-nav">
+        <button type="button" class="sidebar-link" id="profileLink"
+          aria-controls="profileView" aria-pressed="false">
+          <span class="sidebar-icon" aria-hidden="true">♙</span>
+          <span>Profile</span>
+        </button>
+
+        <a href="/landuser" class="sidebar-link active" id="scholarshipsLink"
+           aria-current="page">
+          <span class="sidebar-icon" aria-hidden="true">🎓</span>
+          <span>Scholarships</span>
+        </a>
+
+        <button type="button" class="sidebar-link" id="messagesLink"
+          aria-controls="messagesView" aria-pressed="false">
+          <span class="sidebar-icon" aria-hidden="true">💬</span>
+          <span>Private Message</span>
+          <span class="announce-dot" id="messagesDot"
+            aria-hidden="true" hidden></span>
+        </button>
+
+        <button type="button" class="sidebar-link" id="announcementLink"
+          aria-controls="announcementsView" aria-pressed="false">
+          <span class="sidebar-icon" aria-hidden="true">📢</span>
+          <span>Announcement</span>
+          <span class="announce-dot" id="announcementDot"
+            aria-hidden="true" hidden></span>
+        </button>
+
+        <button type="button" class="sidebar-link" id="contactLink"
+          aria-controls="contactView" aria-pressed="false">
+          <span class="sidebar-icon" aria-hidden="true">✉</span>
+          <span>Contact Us</span>
+        </button>
+
+        <!-- LOGOUT BUTTON -->
+        <form action="/logout" method="post" id="logoutForm">
+          <button
+            type="button"
+            class="sidebar-link"
+            id="openLogoutConfirmation"
+          >
+            <span class="sidebar-icon" aria-hidden="true">↪</span>
+            <span>Log Out</span>
+          </button>
+        </form>
+      </nav>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="portal-main">
+      <div class="content-container">
+
+        <div id="scholarshipView">
+        <p class="page-eyebrow">St. Cecilia's College</p>
+        <h1 class="page-title">Scholarship Programs</h1>
+
+        <p class="page-description">
+          Explore available scholarship opportunities, review their
+          qualifications and requirements, and learn which program
+          may be suitable for you.
+        </p>
+
+        <!-- APPLICATION STATUS -->
+        <section class="application-status"
+                 aria-label="Application status">
+          <div class="status-icon" aria-hidden="true">♙</div>
+
+          <div class="status-copy">
+            <p class="status-label">Your Application Status</p>
+            <p class="status-value" id="statusValue">Not yet applied</p>
+            <p class="status-message" id="statusMessage">
+              Check with the administration for application verification
+              and further updates.
+            </p>
+          </div>
+
+          <span class="status-badge" id="statusBadge" hidden></span>
+        </section>
+
+        <!-- SCHOLARSHIPS -->
+        <section aria-labelledby="available-scholarships">
+          <h2 class="section-heading" id="available-scholarships">
+            Available Scholarships
+          </h2>
+
+          <p class="section-description">
+            Open a scholarship to review its benefits and requirements.
+          </p>
+
+          <div class="scholarship-grid">
+
+            <!-- 1. EMPLOYEE DEPENDENTS -->
+            <article class="scholarship-card">
+              <div class="scholarship-card-top">
+                <div class="scholarship-icon" aria-hidden="true">👥</div>
+
+                <div class="scholarship-card-main">
+                  <h3>
+                    1. Employee's Dependents Scholarship (Admin Scholar)
+                  </h3>
+                  <p class="scholarship-benefit">
+                    100% discount on tuition, miscellaneous, laboratory,
+                    and enrollment fees.
+                  </p>
+                </div>
+              </div>
+
+              <details class="requirements">
+                <summary>View Requirements</summary>
+
+                <div class="requirements-content">
+                  <p><strong>Qualifications</strong></p>
+                  <ul>
+                    <li>
+                      Must be an eligible dependent under the institution's
+                      scholarship policy.
+                    </li>
+                    <li>
+                      Eligible relationships and the maximum number of
+                      dependents are subject to employee policy.
+                    </li>
+                    <li>
+                      The required employee service period must be verified
+                      with the administration.
+                    </li>
+                    <li>
+                      Subject to applicable institutional policies and
+                      official memoranda.
+                    </li>
+                  </ul>
+
+                  <button class="apply-button" type="button"
+                    onclick="showApplyMessage('Employee Dependents Scholarship')">
+                    Apply for Scholarship
+                  </button>
+                </div>
+              </details>
+            </article>
+
+            <!-- 2. OTHER RELATIVES -->
+            <article class="scholarship-card">
+              <div class="scholarship-card-top">
+                <div class="scholarship-icon" aria-hidden="true">👪</div>
+
+                <div class="scholarship-card-main">
+                  <h3>2. Tuition Fee Discount for Other Relatives</h3>
+                  <p class="scholarship-benefit">
+                    50% tuition fee discount for qualified relatives,
+                    including nephews, nieces, and first cousins.
+                  </p>
+                </div>
+              </div>
+
+              <details class="requirements">
+                <summary>View Requirements</summary>
+
+                <div class="requirements-content">
+                  <p><strong>Qualifications</strong></p>
+                  <ul>
+                    <li>
+                      Must meet the school's approved relationship
+                      requirements.
+                    </li>
+                    <li>
+                      The employee's length of regular service must
+                      be verified.
+                    </li>
+                    <li>
+                      Eligibility and supporting documents are subject
+                      to administrative review.
+                    </li>
+                  </ul>
+
+                  <button class="apply-button" type="button"
+                    onclick="showApplyMessage('Tuition Fee Discount for Other Relatives')">
+                    Apply for Scholarship
+                  </button>
+                </div>
+              </details>
+            </article>
+
+            <!-- 3. SPORTS AND ATHLETICS -->
+            <article class="scholarship-card">
+              <div class="scholarship-card-top">
+                <div class="scholarship-icon" aria-hidden="true">🏆</div>
+
+                <div class="scholarship-card-main">
+                  <h3>3. Sports and Athletics Scholarship Program</h3>
+                  <p class="scholarship-benefit">
+                    25% to 100% free tuition based on tournament level
+                    for qualified varsity athletes.
+                  </p>
+                </div>
+              </div>
+
+              <details class="requirements">
+                <summary>View Benefits &amp; Requirements</summary>
+
+                <div class="requirements-content">
+                  <p><strong>Benefits by tournament level</strong></p>
+                  <ul>
+                    <li>National level — 100% free tuition.</li>
+                    <li>Regional level — 75% free tuition.</li>
+                    <li>Provincial level — 50% free tuition.</li>
+                    <li>Municipal or selected players — 25% free tuition.</li>
+                  </ul>
+
+                  <p><strong>General requirements</strong></p>
+                  <ul>
+                    <li>Must be a bona fide student of the college.</li>
+                    <li>Must attend scheduled practices and team activities.</li>
+                    <li>Must remain an active varsity member.</li>
+                    <li>
+                      Must meet the required academic standing and
+                      conduct rules.
+                    </li>
+                  </ul>
+
+                  <button class="apply-button" type="button"
+                    onclick="showApplyMessage('Sports and Athletics Scholarship')">
+                    Apply for Scholarship
+                  </button>
+                </div>
+              </details>
+            </article>
+
+            <!-- 4. UNIFAST -->
+            <article class="scholarship-card">
+              <div class="scholarship-card-top">
+                <div class="scholarship-icon" aria-hidden="true">🎓</div>
+
+                <div class="scholarship-card-main">
+                  <h3>4. UniFAST Scholarship</h3>
+                  <p class="scholarship-benefit">
+                    Financial assistance of PHP 13,500 per semester
+                    for eligible students under the applicable program.
+                  </p>
+                </div>
+              </div>
+
+              <details class="requirements">
+                <summary>View Requirements</summary>
+
+                <div class="requirements-content">
+                  <p><strong>Potential supporting documents</strong></p>
+                  <ul>
+                    <li>Report card or Form 138, as applicable.</li>
+                    <li>Certificate of Good Moral Character.</li>
+                    <li>Required ID photographs.</li>
+                    <li>
+                      Birth certificate and other identity documents,
+                      as required.
+                    </li>
+                    <li>
+                      Transferees may need a transcript of records
+                      and honorable dismissal.
+                    </li>
+                    <li>
+                      Additional income or program-specific documents
+                      may be required.
+                    </li>
+                  </ul>
+
+                  <p>
+                    Confirm current eligibility rules and the document
+                    checklist with the scholarship office.
+                  </p>
+
+                  <button class="apply-button" type="button"
+                    onclick="showApplyMessage('UniFAST Scholarship')">
+                    Apply for Scholarship
+                  </button>
+                </div>
+              </details>
+            </article>
+
+            <!-- 5. WORKING SCHOLAR -->
+            <article class="scholarship-card">
+              <div class="scholarship-card-top">
+                <div class="scholarship-icon" aria-hidden="true">💼</div>
+
+                <div class="scholarship-card-main">
+                  <h3>5. Working Scholar Program</h3>
+                  <p class="scholarship-benefit">
+                    Work-study opportunities supporting administrative
+                    and operational school offices.
+                  </p>
+                </div>
+              </div>
+
+              <details class="requirements">
+                <summary>View Requirements</summary>
+
+                <div class="requirements-content">
+                  <p><strong>General requirements</strong></p>
+                  <ul>
+                    <li>Must follow institutional rules and regulations.</li>
+                    <li>Must meet the required general weighted average.</li>
+                    <li>Must satisfy grade and attendance requirements.</li>
+                    <li>
+                      Must demonstrate good moral character and
+                      commitment to assigned duties.
+                    </li>
+                  </ul>
+
+                  <p><strong>Documents that may be requested</strong></p>
+                  <ul>
+                    <li>Scholarship application form and school ID.</li>
+                    <li>Recent ID photograph.</li>
+                    <li>Previous grades or report card.</li>
+                    <li>
+                      Study load and additional documents requested
+                      by the office.
+                    </li>
+                  </ul>
+
+                  <button class="apply-button" type="button"
+                    onclick="showApplyMessage('Working Scholar Program')">
+                    Apply for Scholarship
+                  </button>
+                </div>
+              </details>
+            </article>
+
+            <!-- 6. ACADEMIC SCHOLARSHIP -->
+            <article class="scholarship-card">
+              <div class="scholarship-card-top">
+                <div class="scholarship-icon" aria-hidden="true">📚</div>
+
+                <div class="scholarship-card-main">
+                  <h3>6. Academic Scholarship Program</h3>
+                  <p class="scholarship-benefit">
+                    Tuition discounts from 50% to 100%, based on
+                    general weighted average (GWA).
+                  </p>
+                </div>
+              </div>
+
+              <details class="requirements">
+                <summary>View Benefits &amp; Requirements</summary>
+
+                <div class="requirements-content">
+                  <p><strong>GWA-based benefits</strong></p>
+                  <ul>
+                    <li>GWA 1.00–1.20 — 100% tuition discount.</li>
+                    <li>GWA 1.30–1.50 — 75% tuition discount.</li>
+                    <li>GWA 1.60–1.80 — 50% tuition discount.</li>
+                  </ul>
+
+                  <p><strong>General requirements</strong></p>
+                  <ul>
+                    <li>
+                      Must meet the GWA requirement for the selected
+                      category.
+                    </li>
+                    <li>Must satisfy the school's grade requirements.</li>
+                    <li>
+                      Must maintain the required academic load and
+                      enrollment status.
+                    </li>
+                    <li>
+                      Renewal depends on the institution's current
+                      scholarship policies.
+                    </li>
+                  </ul>
+
+                  <button class="apply-button" type="button"
+                    onclick="showApplyMessage('Academic Scholarship Program')">
+                    Apply for Scholarship
+                  </button>
+                </div>
+              </details>
+            </article>
+
+          </div>
+        </section>
+        </div>
+
+        <!-- ANNOUNCEMENTS -->
+        <section id="announcementsView" hidden
+                 aria-labelledby="announcements-heading">
+          <p class="page-eyebrow">St. Cecilia's College</p>
+          <h1 class="page-title" id="announcements-heading">Announcements</h1>
+
+          <p class="page-description">
+            Updates and reminders posted by the scholarship administration.
+          </p>
+
+          <div class="announcement-table-wrapper">
+            <table class="announcement-table">
+              <thead>
+                <tr>
+                  <th scope="col">Date Posted</th>
+                  <th scope="col">Title</th>
+                  <th scope="col">Posted By</th>
+                  <th scope="col">Announcement</th>
+                </tr>
+              </thead>
+              <tbody id="announcementList">
+                <tr>
+                  <td class="announcement-empty" colspan="4">
+                    Loading announcements...
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- PRIVATE MESSAGES -->
+        <section id="messagesView" hidden aria-labelledby="messages-heading">
+          <p class="page-eyebrow">St. Cecilia's College</p>
+          <h1 class="page-title" id="messages-heading">Private Messages</h1>
+
+          <p class="page-description">
+            Messages from the scholarship office about your application.
+            Replies stay private between you and the staff.
+          </p>
+
+          <div class="messages-list" id="messagesList">
+            <div class="message-empty-state">
+              Loading your messages...
+            </div>
+          </div>
+        </section>
+
+        <!-- CONTACT -->
+        <section id="contactView" hidden aria-labelledby="contact-heading">
+          <p class="page-eyebrow">St. Cecilia's College</p>
+          <h1 class="page-title" id="contact-heading">Contact Us</h1>
+
+          <p class="page-description">
+            Reach the scholarship office for questions about your
+            application, requirements, or portal account.
+          </p>
+
+          <div class="contact-cards">
+            <article class="contact-card">
+              <div class="contact-icon" aria-hidden="true">📞</div>
+              <h2>Call the Scholarship Office</h2>
+              <p class="contact-copy">
+                Available Monday to Friday, 8:00 AM to 5:00 PM.
+              </p>
+              <a class="contact-value" href="tel:+639123456789">
+                0912 345 6789
+              </a>
+            </article>
+
+            <article class="contact-card">
+              <div class="contact-icon" aria-hidden="true">✉</div>
+              <h2>Email the Scholarship Office</h2>
+              <p class="contact-copy">
+                Send your questions and we will get back to you within
+                two working days.
+              </p>
+              <a class="contact-value"
+                 href="mailto:scc.scholarship@example.com">
+                scc.scholarship@example.com
+              </a>
+            </article>
+          </div>
+        </section>
+
+        <!-- PROFILE -->
+        <section id="profileView" hidden aria-labelledby="acctTitle">
+          <div class="acct-summary">
+            <span class="acct-badge" id="acctRoleBadge">Account</span>
+            <h1 class="acct-title" id="acctTitle">My Profile</h1>
+            <p class="acct-name" id="acctIdentityName">Loading profile&hellip;</p>
+            <p class="acct-meta" id="acctIdentityMeta"></p>
+            <p class="acct-error" id="acctLoadError" role="alert" hidden></p>
+          </div>
+
+          <div class="acct-columns">
+
+            <section class="acct-card" aria-labelledby="acctPersonalTitle">
+              <h2 id="acctPersonalTitle">Personal Information</h2>
+              <p class="acct-note">
+                These details are read from your official record. Name, Gmail
+                address, and contact number can only be changed by the
+                scholarship office.
+              </p>
+
+              <div class="acct-fields">
+                <div class="acct-field acct-wide">
+                  <label for="acctFullName">Full Name</label>
+                  <input id="acctFullName" value="" readonly>
+                </div>
+
+                <div class="acct-field">
+                  <label for="acctSchoolId">School / Worker ID</label>
+                  <input id="acctSchoolId" value="" readonly>
+                </div>
+
+                <div class="acct-field">
+                  <label for="acctRole">Account Role</label>
+                  <input id="acctRole" value="" readonly>
+                </div>
+
+                <div class="acct-field">
+                  <label for="acctStatus">Account Status</label>
+                  <input id="acctStatus" value="" readonly>
+                </div>
+
+                <div class="acct-field">
+                  <label for="acctSex">Sex</label>
+                  <input id="acctSex" value="" readonly>
+                </div>
+
+                <div class="acct-field">
+                  <label for="acctDob">Date of Birth</label>
+                  <input id="acctDob" value="" readonly>
+                </div>
+
+                <div class="acct-field acct-wide">
+                  <label for="acctAddress">Address</label>
+                  <input id="acctAddress" value="" readonly>
+                </div>
+
+                <div class="acct-field">
+                  <label for="acctContact">Contact Number</label>
+                  <input id="acctContact" value="" readonly>
+                </div>
+
+                <div class="acct-field">
+                  <label for="acctGmail">Gmail Address</label>
+                  <input id="acctGmail" value="" readonly>
+                </div>
+              </div>
+            </section>
+
+            <section class="acct-card" aria-labelledby="acctPasswordTitle">
+              <h2 id="acctPasswordTitle">Change Password</h2>
+
+              <p class="acct-notice" id="acctPasswordNotice" hidden></p>
+
+              <p
+                class="acct-message"
+                id="acctPasswordMessage"
+                role="status"
+                aria-live="polite"
+                hidden>
+              </p>
+
+              <form class="acct-form" id="acctPasswordForm" novalidate>
+                <div class="acct-field">
+                  <label for="acctOldPassword">Current Password</label>
+                  <input
+                    id="acctOldPassword"
+                    type="password"
+                    autocomplete="current-password"
+                    maxlength="256">
+                </div>
+
+                <div class="acct-field">
+                  <label for="acctNewPassword">New Password</label>
+                  <input
+                    id="acctNewPassword"
+                    type="password"
+                    autocomplete="new-password"
+                    maxlength="256"
+                    required>
+                </div>
+
+                <div class="acct-field">
+                  <label for="acctConfirmPassword">Confirm New Password</label>
+                  <input
+                    id="acctConfirmPassword"
+                    type="password"
+                    autocomplete="new-password"
+                    maxlength="256"
+                    required>
+                </div>
+
+                <button class="acct-submit" type="submit" id="acctSubmitPassword">
+                  Update Password
+                </button>
+              </form>
+
+              <p class="acct-note" id="acctPasswordHelp" style="margin: 16px 0 0;">
+                Changing your password here does not change the name, Gmail
+                address, or contact number on your record.
+              </p>
+            </section>
+
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <!-- LOGOUT CONFIRMATION MODAL -->
+  <div
+    class="logout-overlay"
+    id="logoutConfirmation"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="logoutTitle"
+    aria-describedby="logoutDescription"
+    hidden
+  >
+    <div class="logout-modal">
+
+      <div class="logout-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24">
+          <path d="M10 17l5-5-5-5"></path>
+          <path d="M15 12H3"></path>
+          <path d="M12 3h5a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-5"></path>
+        </svg>
+      </div>
+
+      <h2 class="logout-title" id="logoutTitle">
+        Confirm Logout
+      </h2>
+
+      <p class="logout-description" id="logoutDescription">
+        Are you sure you want to log out of your account?
+        You may need to sign in again to continue.
+      </p>
+
+      <div class="logout-actions">
+        <button
+          type="button"
+          class="logout-btn logout-btn-cancel"
+          id="cancelLogout"
+        >
+          Cancel
+        </button>
+
+        <button
+          type="button"
+          class="logout-btn logout-btn-confirm"
+          id="confirmLogout"
+        >
+          Yes, Log Out
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>&copy; 2026 St. Cecilia's College</span>
+      <span>Student Portal</span>
+    </div>
+  </footer>
+
+  <script>
+    // SCHOLARSHIP APPLICATION ROUTES
+    // Scholarships not listed here show the "not connected yet" message.
+    const APPLY_ROUTES = {
+      "Employee Dependents Scholarship": "/scholarships/admin-scholar",
+      "Tuition Fee Discount for Other Relatives": "/scholarships/other-relatives",
+      "Sports and Athletics Scholarship": "/scholarships/sports-athletics",
+      "UniFAST Scholarship": "/scholarships/unifast",
+      "Working Scholar Program": "/scholarships/working-scholar",
+      "Academic Scholarship Program": "/scholarships/academic-scholarship"
+    };
+
+    // Set by the status check below once the student's applications load.
+    // A student may only hold one scholarship application at a time.
+    let activeApplication = null;
+
+    function showApplyMessage(scholarshipName) {
+      const url = APPLY_ROUTES[scholarshipName];
+
+      // One scholarship at a time: only the active one can be reopened.
+      if (activeApplication && activeApplication.route !== url) {
+        alert(
+          "You already have an active application for the " +
+          activeApplication.scholarship + ".\n\n" +
+          "You can only apply for one scholarship at a time."
+        );
+        return;
+      }
+
+      if (url) {
+        window.location.href = url;
+        return;
+      }
+
+      alert(
+        "You selected: " + scholarshipName +
+        "\n\nThe application submission feature is not connected yet. " +
+        "Please contact the scholarship office for the application process."
+      );
+    }
+
+    // LOGOUT CONFIRMATION FUNCTION
+    document.addEventListener("DOMContentLoaded", function () {
+      const logoutForm = document.getElementById("logoutForm");
+      const openButton = document.getElementById("openLogoutConfirmation");
+      const modal = document.getElementById("logoutConfirmation");
+      const cancelButton = document.getElementById("cancelLogout");
+      const confirmButton = document.getElementById("confirmLogout");
+
+      if (
+        !logoutForm ||
+        !openButton ||
+        !modal ||
+        !cancelButton ||
+        !confirmButton
+      ) {
+        return;
+      }
+
+      let previousFocus = null;
+
+      function openModal() {
+        previousFocus = document.activeElement;
+        modal.hidden = false;
+        document.body.style.overflow = "hidden";
+        cancelButton.focus();
+      }
+
+      function closeModal() {
+        modal.hidden = true;
+        document.body.style.overflow = "";
+
+        if (previousFocus && previousFocus.isConnected) {
+          previousFocus.focus();
+        } else {
+          openButton.focus();
+        }
+      }
+
+      openButton.addEventListener("click", openModal);
+
+      cancelButton.addEventListener("click", closeModal);
+
+      // Clicking the overlay closes the dialog.
+      modal.addEventListener("click", function (event) {
+        if (event.target === modal) {
+          closeModal();
+        }
+      });
+
+      // Escape closes the dialog.
+      document.addEventListener("keydown", function (event) {
+        if (!modal.hidden && event.key === "Escape") {
+          closeModal();
+        }
+      });
+
+      // Submit the existing POST logout form after confirmation.
+      confirmButton.addEventListener("click", function () {
+        confirmButton.disabled = true;
+        confirmButton.textContent = "Logging Out...";
+
+        logoutForm.requestSubmit();
+      });
+    });
+
+    // APPLICATION STATUS CARD
+    // Shows the most recent application across all connected scholarships.
+    // A scholarship whose status route does not exist yet is simply skipped.
+    const STATUS_SOURCES = [
+      {
+        name: "Employee's Dependents Scholarship",
+        route: "/scholarships/admin-scholar",
+        url: "/api/scholarships/admin-scholar/me"
+      },
+      {
+        name: "Tuition Fee Discount for Other Relatives",
+        route: "/scholarships/other-relatives",
+        url: "/api/scholarships/other-relatives/me"
+      },
+      {
+        name: "Sports and Athletics Scholarship",
+        route: "/scholarships/sports-athletics",
+        url: "/api/scholarships/sports-athletics/me"
+      },
+      {
+        name: "UniFAST Scholarship",
+        route: "/scholarships/unifast",
+        url: "/api/scholarships/unifast/me"
+      },
+      {
+        name: "Working Scholar Program",
+        route: "/scholarships/working-scholar",
+        url: "/api/scholarships/working-scholar/me"
+      },
+      {
+        name: "Academic Scholarship Program",
+        route: "/scholarships/academic-scholarship",
+        url: "/api/scholarships/academic-scholar/me"
+      }
+    ];
+
+    Promise.all(
+      STATUS_SOURCES.map(function (source) {
+        return fetch(source.url, {
+          credentials: "same-origin",
+          headers: { Accept: "application/json" },
+          cache: "no-store"
+        })
+          .then(function (response) { return response.json(); })
+          .catch(function () { return {}; })
+          .then(function (data) {
+            return data && data.application
+              ? Object.assign(
+                  { scholarship: source.name, route: source.route },
+                  data.application
+                )
+              : null;
+          });
+      })
+    ).then(function (results) {
+      const applications = results.filter(Boolean);
+
+      // The student's Pending or Approved application (if any) blocks
+      // applying for any other scholarship. Rejected ones do not.
+      activeApplication = applications.find(function (item) {
+        const state = String(item.status || "").toLowerCase();
+        return state === "pending" || state === "eligible" || state === "approved";
+      }) || null;
+
+      if (!applications.length) return;
+
+      applications.sort(function (a, b) {
+        return String(b.application_date)
+          .localeCompare(String(a.application_date));
+      });
+
+      const latest = applications[0];
+      const status = String(latest.status || "Pending");
+      const isIncomplete = status.toLowerCase() === "incomplete";
+
+      document.getElementById("statusValue").textContent = status;
+      document.getElementById("statusMessage").textContent = isIncomplete
+        ? latest.scholarship + ". Your application needs more " +
+          "information. Open the program below to update and resubmit " +
+          "it, and check your Private Messages."
+        : latest.scholarship + ". Check with the administration for " +
+          "application verification and further updates.";
+
+      const badge = document.getElementById("statusBadge");
+      badge.textContent = isIncomplete
+        ? "! INCOMPLETE"
+        : "✓ " + status.toUpperCase();
+      badge.hidden = false;
+    });
+  </script>
+
+  <script>
+    (function () {
+      "use strict";
+
+      const announcementsLink = document.getElementById("announcementLink");
+      const scholarshipsLink = document.getElementById("scholarshipsLink");
+      const scholarshipView = document.getElementById("scholarshipView");
+      const announcementsView = document.getElementById("announcementsView");
+      const profileLink = document.getElementById("profileLink");
+      const profileView = document.getElementById("profileView");
+      const contactLink = document.getElementById("contactLink");
+      const contactView = document.getElementById("contactView");
+      const list = document.getElementById("announcementList");
+      const dot = document.getElementById("announcementDot");
+
+      const messagesLink = document.getElementById("messagesLink");
+      const messagesView = document.getElementById("messagesView");
+      const messagesList = document.getElementById("messagesList");
+      const messagesDot = document.getElementById("messagesDot");
+      const MESSAGES_URL = "/api/messages";
+      let messagesLoaded = false;
+      let messagesLoading = false;
+      let latestMessages = [];
+
+      let loaded = false;
+      let loading = false;
+      let latestId = 0;
+      let viewerSid = "";
+
+      function setView(view) {
+        const showAnnouncements = view === "announcements";
+        const showProfile = view === "profile";
+        const showContact = view === "contact";
+        const showScholarships = view === "scholarships";
+        const showMessages = view === "messages";
+
+        scholarshipView.hidden = !showScholarships;
+        announcementsView.hidden = !showAnnouncements;
+        profileView.hidden = !showProfile;
+        contactView.hidden = !showContact;
+        messagesView.hidden = !showMessages;
+
+        scholarshipsLink.classList.toggle("active", showScholarships);
+        announcementsLink.classList.toggle("active", showAnnouncements);
+        profileLink.classList.toggle("active", showProfile);
+        contactLink.classList.toggle("active", showContact);
+        messagesLink.classList.toggle("active", showMessages);
+
+        announcementsLink.setAttribute(
+          "aria-pressed",
+          String(showAnnouncements)
+        );
+        profileLink.setAttribute("aria-pressed", String(showProfile));
+        contactLink.setAttribute("aria-pressed", String(showContact));
+        messagesLink.setAttribute("aria-pressed", String(showMessages));
+
+        if (showScholarships) {
+          scholarshipsLink.setAttribute("aria-current", "page");
+        } else {
+          scholarshipsLink.removeAttribute("aria-current");
+        }
+      }
+
+      function formatDate(value) {
+        const parsed = new Date(String(value || "").replace(" ", "T"));
+
+        if (Number.isNaN(parsed.getTime())) return String(value || "");
+
+        return parsed.toLocaleString([], {
+          dateStyle: "medium",
+          timeStyle: "short"
+        });
+      }
+
+      function appendEmptyRow(message) {
+        const row = document.createElement("tr");
+        const cell = document.createElement("td");
+        cell.className = "announcement-empty";
+        cell.colSpan = 4;
+        cell.textContent = message;
+        row.appendChild(cell);
+        list.appendChild(row);
+      }
+
+      function render(items) {
+        list.innerHTML = "";
+
+        if (!items.length) {
+          appendEmptyRow(
+            "No announcements have been posted yet. Check back later."
+          );
+          return;
+        }
+
+        items.forEach(function (item) {
+          const row = document.createElement("tr");
+
+          const date = document.createElement("td");
+          date.className = "announcement-date";
+          date.textContent = formatDate(item.createdAt);
+
+          const title = document.createElement("td");
+          title.className = "announcement-title";
+          title.textContent = item.title;
+
+          const author = document.createElement("td");
+          author.className = "announcement-author";
+          author.textContent = item.author || "Admin";
+
+          const body = document.createElement("td");
+          body.className = "announcement-body";
+          body.textContent = item.body;
+
+          row.appendChild(date);
+          row.appendChild(title);
+          row.appendChild(author);
+          row.appendChild(body);
+          list.appendChild(row);
+        });
+      }
+
+      function storageKey() {
+        return "announcementSeen:" + (viewerSid || "student");
+      }
+
+      function hideDot() {
+        dot.hidden = true;
+        announcementsLink.removeAttribute("aria-label");
+      }
+
+      function showDot() {
+        dot.hidden = false;
+        announcementsLink.setAttribute(
+          "aria-label",
+          "Announcement, new announcements"
+        );
+      }
+
+      function updateDot() {
+        let seen = 0;
+
+        try {
+          seen = Number(localStorage.getItem(storageKey()) || 0);
+        } catch (error) {
+          seen = 0;
+        }
+
+        if (latestId > seen) showDot();
+        else hideDot();
+      }
+
+      function markSeen() {
+        if (latestId) {
+          try {
+            localStorage.setItem(storageKey(), String(latestId));
+          } catch (error) {
+            // Storage may be unavailable; hide the dot for now.
+          }
+        }
+
+        hideDot();
+      }
+
+      async function loadAnnouncements() {
+        if (loading) return;
+        loading = true;
+
+        try {
+          const response = await fetch("/api/announcements", {
+            credentials: "same-origin",
+            headers: { Accept: "application/json" },
+            cache: "no-store"
+          });
+
+          const data = await response.json().catch(function () {
+            return {};
+          });
+
+          if (!response.ok) {
+            throw new Error(
+              data.error || "Could not load announcements."
+            );
+          }
+
+          const items = data.announcements || [];
+
+          render(items);
+          loaded = true;
+          viewerSid = data.viewerSid || "";
+          latestId = items.reduce(function (max, item) {
+            return Math.max(max, Number(item.id) || 0);
+          }, 0);
+
+          if (announcementsView.hidden) updateDot();
+          else markSeen();
+        } catch (error) {
+          list.innerHTML = "";
+          appendEmptyRow(error.message);
+        } finally {
+          loading = false;
+        }
+      }
+
+      function messagesStorageKey() {
+        return "studentMessagesSeen";
+      }
+
+      function latestMessageNumber(items) {
+        return items.reduce(function (max, item) {
+          return Math.max(max, Number(item.id) || 0);
+        }, 0);
+      }
+
+      function updateMessagesDot() {
+        let seen = 0;
+
+        try {
+          seen = Number(localStorage.getItem(messagesStorageKey()) || 0);
+        } catch (error) {
+          seen = 0;
+        }
+
+        const hasNew = latestMessages.some(function (item) {
+          return item.sender === "worker" && Number(item.id) > seen;
+        });
+
+        messagesDot.hidden = !hasNew;
+
+        if (hasNew) {
+          messagesLink.setAttribute(
+            "aria-label",
+            "Private Message, new message"
+          );
+        } else {
+          messagesLink.removeAttribute("aria-label");
+        }
+      }
+
+      function markMessagesSeen() {
+        const latest = latestMessageNumber(latestMessages);
+
+        if (latest) {
+          try {
+            localStorage.setItem(
+              messagesStorageKey(),
+              String(latest)
+            );
+          } catch (error) {
+            // Storage may be unavailable; hide the dot for now.
+          }
+        }
+
+        messagesDot.hidden = true;
+        messagesLink.removeAttribute("aria-label");
+      }
+
+      const MAX_MESSAGE_ATTACHMENT_BYTES = 10 * 1024 * 1024;
+      const ALLOWED_ATTACHMENT_TYPES = [
+        "image/jpeg",
+        "image/png",
+        "image/webp",
+        "image/gif",
+        "application/pdf"
+      ];
+
+      function readFileAsBase64(file) {
+        return new Promise(function (resolve, reject) {
+          const reader = new FileReader();
+
+          reader.onload = function () {
+            const result = String(reader.result || "");
+            const commaIndex = result.indexOf(",");
+            resolve(commaIndex >= 0 ? result.slice(commaIndex + 1) : result);
+          };
+
+          reader.onerror = function () {
+            reject(new Error("The selected file could not be read."));
+          };
+
+          reader.readAsDataURL(file);
+        });
+      }
+
+      function isSupportedAttachment(file) {
+        if (!file) return false;
+        if (ALLOWED_ATTACHMENT_TYPES.includes(file.type)) return true;
+        return /\.(jpe?g|png|webp|gif|pdf)$/i.test(file.name || "");
+      }
+
+      function formatFileSize(bytes) {
+        if (bytes < 1024) return bytes + " B";
+        if (bytes < 1024 * 1024) return Math.round(bytes / 1024) + " KB";
+        return (bytes / (1024 * 1024)).toFixed(1) + " MB";
+      }
+
+      function buildMessageCard(group, note) {
+        const card = document.createElement("article");
+        card.className = "message-card";
+
+        const header = document.createElement("div");
+        header.className = "message-card-header";
+
+        const program = document.createElement("h2");
+        program.className = "message-program";
+        program.textContent = group.program;
+
+        const staff = document.createElement("span");
+        staff.className = "message-staff";
+        staff.textContent =
+          "Scholarship Staff · " + (group.workerName || "Staff");
+
+        header.append(program, staff);
+
+        const bubbles = document.createElement("div");
+        bubbles.className = "message-bubbles";
+
+        group.messages.forEach(function (message) {
+          const bubble = document.createElement("div");
+          bubble.className =
+            "message-bubble " +
+            (message.sender === "student" ? "mine" : "theirs");
+
+          if (message.body) {
+            const text = document.createElement("div");
+            text.textContent = message.body;
+            bubble.appendChild(text);
+          }
+
+          if (
+            message.attachmentUrl &&
+            /^\/Images\/Application_Images\//.test(message.attachmentUrl)
+          ) {
+            const attachmentWrap = document.createElement("div");
+            attachmentWrap.className = "message-attachment";
+
+            const label = message.attachmentName || "Attached file";
+            const link = document.createElement("a");
+            link.className = "message-attachment-link";
+            link.href = message.attachmentUrl;
+            link.target = "_blank";
+            link.rel = "noopener";
+
+            if (/\.(jpg|jpeg|png|webp|gif)$/i.test(message.attachmentUrl)) {
+              const thumb = document.createElement("img");
+              thumb.className = "message-attachment-thumb";
+              thumb.src = message.attachmentUrl;
+              thumb.alt = label;
+              link.appendChild(thumb);
+            }
+
+            const caption = document.createElement("span");
+            caption.textContent = "📎 " + label;
+            link.appendChild(caption);
+
+            attachmentWrap.appendChild(link);
+            bubble.appendChild(attachmentWrap);
+          }
+
+          const time = document.createElement("span");
+          time.className = "message-time";
+          time.textContent = formatDate(message.createdAt);
+
+          bubble.appendChild(time);
+          bubbles.appendChild(bubble);
+        });
+
+        const form = document.createElement("form");
+        form.className = "message-reply";
+
+        const attachmentPreview = document.createElement("div");
+        attachmentPreview.className = "message-reply-attachment";
+        attachmentPreview.hidden = true;
+
+        const attachmentNameSpan = document.createElement("span");
+        attachmentNameSpan.className = "message-reply-attachment-name";
+
+        const removeAttachmentBtn = document.createElement("button");
+        removeAttachmentBtn.type = "button";
+        removeAttachmentBtn.className = "message-reply-attachment-remove";
+        removeAttachmentBtn.textContent = "Remove";
+
+        attachmentPreview.append(attachmentNameSpan, removeAttachmentBtn);
+
+        const controls = document.createElement("div");
+        controls.className = "message-reply-controls";
+
+        const fileInput = document.createElement("input");
+        fileInput.type = "file";
+        fileInput.accept =
+          ".jpg,.jpeg,.png,.webp,.gif,.pdf,image/jpeg,image/png,image/webp,image/gif,application/pdf";
+        fileInput.hidden = true;
+
+        const textarea = document.createElement("textarea");
+        textarea.maxLength = 1000;
+        textarea.rows = 2;
+        textarea.placeholder = "Write a private reply or attach a file...";
+        textarea.setAttribute(
+          "aria-label",
+          "Reply to " + (group.workerName || "Scholarship Staff")
+        );
+
+        const attachButton = document.createElement("button");
+        attachButton.type = "button";
+        attachButton.className = "message-attach-btn";
+        attachButton.textContent = "📎 Attach";
+        attachButton.setAttribute(
+          "aria-label",
+          "Attach file to reply for " + group.program
+        );
+
+        const button = document.createElement("button");
+        button.type = "submit";
+        button.className = "message-send-btn";
+        button.textContent = "Send Reply";
+
+        let selectedFile = null;
+
+        function clearSelectedFile() {
+          selectedFile = null;
+          fileInput.value = "";
+          attachmentPreview.hidden = true;
+          attachmentNameSpan.textContent = "";
+        }
+
+        attachButton.addEventListener("click", function () {
+          fileInput.click();
+        });
+
+        removeAttachmentBtn.addEventListener("click", function () {
+          clearSelectedFile();
+        });
+
+        fileInput.addEventListener("change", function () {
+          const file = fileInput.files && fileInput.files[0];
+          note.hidden = true;
+
+          if (!file) {
+            clearSelectedFile();
+            return;
+          }
+
+          if (!isSupportedAttachment(file)) {
+            clearSelectedFile();
+            note.textContent = "Attach a JPG, PNG, WebP, GIF, or PDF file.";
+            note.hidden = false;
+            return;
+          }
+
+          if (file.size === 0 || file.size > MAX_MESSAGE_ATTACHMENT_BYTES) {
+            clearSelectedFile();
+            note.textContent = "The attached file must be between 1 B and 10 MB.";
+            note.hidden = false;
+            return;
+          }
+
+          selectedFile = file;
+          attachmentNameSpan.textContent =
+            "📎 " + file.name + " (" + formatFileSize(file.size) + ")";
+          attachmentPreview.hidden = false;
+        });
+
+        controls.append(fileInput, textarea, attachButton, button);
+        form.append(attachmentPreview, controls);
+
+        form.addEventListener("submit", async function (event) {
+          event.preventDefault();
+
+          const body = textarea.value.trim();
+
+          if (!body && !selectedFile) {
+            note.textContent =
+              "Write a reply or attach a file before sending.";
+            note.hidden = false;
+            textarea.focus();
+            return;
+          }
+
+          button.disabled = true;
+          attachButton.disabled = true;
+          button.textContent = "Sending...";
+          note.hidden = true;
+
+          try {
+            const payload = {
+              worker_id: group.workerId,
+              program: group.program,
+              message: body
+            };
+
+            if (selectedFile) {
+              payload.attachment_file = await readFileAsBase64(selectedFile);
+              payload.attachment_name = selectedFile.name;
+            }
+
+            const response = await fetch(MESSAGES_URL, {
+              method: "POST",
+              credentials: "same-origin",
+              headers: {
+                "Content-Type": "application/json",
+                "Accept": "application/json"
+              },
+              body: JSON.stringify(payload)
+            });
+
+            const data = await response.json().catch(function () {
+              return {};
+            });
+
+            if (!response.ok) {
+              throw new Error(
+                data.error || "Could not send your reply."
+              );
+            }
+
+            textarea.value = "";
+            clearSelectedFile();
+            await loadMessages();
+          } catch (error) {
+            note.textContent = error.message;
+            note.hidden = false;
+          } finally {
+            button.disabled = false;
+            attachButton.disabled = false;
+            button.textContent = "Send Reply";
+          }
+        });
+
+        card.append(header, bubbles, form, note);
+        requestAnimationFrame(function () {
+          bubbles.scrollTop = bubbles.scrollHeight;
+        });
+        return card;
+      }
+
+      function renderMessages(items) {
+        messagesList.replaceChildren();
+
+        if (!items.length) {
+          const empty = document.createElement("div");
+          empty.className = "message-empty-state";
+          empty.textContent =
+            "No private messages yet. If the scholarship office needs " +
+            "something from you, their message will appear here.";
+          messagesList.appendChild(empty);
+          return;
+        }
+
+        const groups = new Map();
+
+        items.forEach(function (item) {
+          const key = item.workerId + "::" + item.program;
+
+          if (!groups.has(key)) {
+            groups.set(key, {
+              workerId: item.workerId,
+              workerName: item.workerName,
+              program: item.program,
+              messages: []
+            });
+          }
+
+          groups.get(key).messages.push(item);
+        });
+
+        groups.forEach(function (group) {
+          const note = document.createElement("p");
+          note.className = "message-error-note";
+          note.setAttribute("role", "alert");
+          note.hidden = true;
+
+          messagesList.appendChild(buildMessageCard(group, note));
+        });
+      }
+
+      async function loadMessages() {
+        if (messagesLoading) return;
+        messagesLoading = true;
+
+        try {
+          const response = await fetch(MESSAGES_URL, {
+            credentials: "same-origin",
+            headers: { Accept: "application/json" },
+            cache: "no-store"
+          });
+
+          const data = await response.json().catch(function () {
+            return {};
+          });
+
+          if (!response.ok) {
+            throw new Error(
+              data.error || "Could not load your messages."
+            );
+          }
+
+          latestMessages = Array.isArray(data.messages)
+            ? data.messages
+            : [];
+
+          renderMessages(latestMessages);
+          messagesLoaded = true;
+
+          if (messagesView.hidden) updateMessagesDot();
+          else markMessagesSeen();
+        } catch (error) {
+          messagesList.replaceChildren();
+
+          const empty = document.createElement("div");
+          empty.className = "message-empty-state";
+          empty.textContent = error.message;
+          messagesList.appendChild(empty);
+        } finally {
+          messagesLoading = false;
+        }
+      }
+
+      const acct = {
+        roleBadge: document.getElementById("acctRoleBadge"),
+        name: document.getElementById("acctIdentityName"),
+        meta: document.getElementById("acctIdentityMeta"),
+        error: document.getElementById("acctLoadError"),
+        form: document.getElementById("acctPasswordForm"),
+        notice: document.getElementById("acctPasswordNotice"),
+        message: document.getElementById("acctPasswordMessage"),
+        help: document.getElementById("acctPasswordHelp"),
+        submit: document.getElementById("acctSubmitPassword"),
+        oldPassword: document.getElementById("acctOldPassword"),
+        newPassword: document.getElementById("acctNewPassword"),
+        confirmPassword: document.getElementById("acctConfirmPassword")
+      };
+
+      const acctFields = {
+        fullName: document.getElementById("acctFullName"),
+        schoolId: document.getElementById("acctSchoolId"),
+        role: document.getElementById("acctRole"),
+        status: document.getElementById("acctStatus"),
+        sex: document.getElementById("acctSex"),
+        dob: document.getElementById("acctDob"),
+        address: document.getElementById("acctAddress"),
+        contact: document.getElementById("acctContact"),
+        gmail: document.getElementById("acctGmail")
+      };
+
+      let accountProfile = null;
+      let accountLoaded = false;
+      let accountLoading = false;
+
+      function setAcctField(input, value) {
+        const text = String(value || "").trim();
+
+        input.value = text;
+        input.title = text;
+      }
+
+      function showAcctMessage(text, type) {
+        if (!text) {
+          acct.message.hidden = true;
+          acct.message.textContent = "";
+          return;
+        }
+
+        acct.message.textContent = text;
+        acct.message.classList.toggle("is-error", type === "error");
+        acct.message.classList.toggle("is-success", type === "success");
+        acct.message.hidden = false;
+      }
+
+      function fillAccountProfile(data) {
+        setAcctField(acctFields.fullName, data.fullName || "Not on record");
+        setAcctField(acctFields.schoolId, data.schoolId || "Not on record");
+        setAcctField(acctFields.role, data.role || "");
+        setAcctField(acctFields.status, data.status || "");
+        setAcctField(acctFields.sex, data.sex || "Not on record");
+        setAcctField(acctFields.dob, data.dateOfBirth || "Not on record");
+        setAcctField(acctFields.address, data.address || "Not on record");
+        setAcctField(acctFields.contact, data.contact || "Not on record");
+        setAcctField(acctFields.gmail, data.gmail || "Not on record");
+
+        acct.roleBadge.textContent = data.role || "Account";
+        acct.name.textContent =
+          data.fullName || data.schoolId || "Portal Account";
+        acct.meta.textContent = [data.role, data.schoolId]
+          .filter(Boolean)
+          .join("  \u00b7  ");
+
+        acct.form.hidden = !data.canChangePassword;
+        acct.help.hidden = !data.canChangePassword;
+
+        if (data.passwordNotice) {
+          acct.notice.textContent = data.passwordNotice;
+          acct.notice.hidden = false;
+        } else {
+          acct.notice.hidden = true;
+        }
+      }
+
+      async function loadAccountProfile() {
+        if (accountLoaded || accountLoading) return;
+        accountLoading = true;
+
+        try {
+          const response = await fetch("/api/profile", {
+            credentials: "same-origin",
+            headers: { Accept: "application/json" },
+            cache: "no-store"
+          });
+
+          if (response.status === 401) {
+            window.location.replace("/");
+            return;
+          }
+
+          const data = await response.json().catch(function () {
+            return {};
+          });
+
+          if (!response.ok) {
+            throw new Error(data.error || "Could not load your profile.");
+          }
+
+          accountProfile = data;
+          accountLoaded = true;
+          fillAccountProfile(data);
+        } catch (error) {
+          acct.name.textContent = "Profile unavailable";
+          acct.error.textContent =
+            error.message ||
+            "Could not load your profile. Refresh the page to try again.";
+          acct.error.hidden = false;
+        } finally {
+          accountLoading = false;
+        }
+      }
+
+      acct.form.addEventListener("submit", async function (event) {
+        event.preventDefault();
+
+        if (!accountProfile || !accountProfile.canChangePassword) {
+          return;
+        }
+
+        const payload = {
+          old_password: acct.oldPassword.value,
+          new_password: acct.newPassword.value,
+          confirm_password: acct.confirmPassword.value
+        };
+
+        acct.submit.disabled = true;
+        showAcctMessage("", "");
+
+        try {
+          const response = await fetch("/api/profile/password", {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              Accept: "application/json"
+            },
+            body: JSON.stringify(payload)
+          });
+
+          const data = await response.json().catch(function () {
+            return {};
+          });
+
+          if (response.status === 401) {
+            window.location.replace("/");
+            return;
+          }
+
+          if (!response.ok) {
+            showAcctMessage(
+              data.error || "Could not change your password.",
+              "error"
+            );
+            return;
+          }
+
+          acct.form.reset();
+          showAcctMessage(
+            data.message || "Password updated successfully.",
+            "success"
+          );
+        } catch (error) {
+          showAcctMessage("Could not change your password. Try again.", "error");
+        } finally {
+          acct.submit.disabled = false;
+        }
+      });
+
+      announcementsLink.addEventListener("click", function () {
+        setView("announcements");
+
+        if (!loaded) loadAnnouncements();
+        else markSeen();
+      });
+
+      profileLink.addEventListener("click", function () {
+        setView("profile");
+        loadAccountProfile();
+      });
+
+      contactLink.addEventListener("click", function () {
+        setView("contact");
+      });
+
+      messagesLink.addEventListener("click", function () {
+        setView("messages");
+
+        if (!messagesLoaded) loadMessages();
+        else markMessagesSeen();
+      });
+
+      scholarshipsLink.addEventListener("click", function (event) {
+        if (
+          !announcementsView.hidden ||
+          !profileView.hidden ||
+          !contactView.hidden ||
+          !messagesView.hidden
+        ) {
+          event.preventDefault();
+          setView("scholarships");
+        }
+      });
+
+      loadAnnouncements();
+      loadMessages();
+
+      setInterval(function () {
+        if (!document.hidden && messagesView.hidden) {
+          loadMessages();
+        }
+      }, 15000);
+
+      if (window.location.hash === "#profile") {
+        setView("profile");
+        loadAccountProfile();
+      }
+
+      if (window.location.hash === "#contact") {
+        setView("contact");
+      }
+
+      if (window.location.hash === "#messages") {
+        setView("messages");
+        markMessagesSeen();
+      }
+
+      if (window.location.hash === "#announcements") {
+        setView("announcements");
+        markSeen();
+      }
+    })();
+  </script>
+
+  <script src="/JS/ai-guide.js" defer></script>
+</body>
+</html>

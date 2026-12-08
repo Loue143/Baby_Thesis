@@ -1,0 +1,3733 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Scholarship Head | St. Cecilia's College</title>
+  <link rel="stylesheet" href="/CSS/Style.CSS">
+
+  <style>
+    :root {
+      --red: #963024;
+      --red-dark: #81271e;
+      --text: #263b53;
+      --muted: #71839d;
+      --border: #dedede;
+      --light: #f6f6f6;
+      --green: #16865e;
+      --green-bg: #e3f5e9;
+      --yellow: #9a6500;
+      --yellow-bg: #fff2d8;
+      --danger: #a12b2b;
+      --danger-bg: #fde8e7;
+    }
+
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--text);
+      background: #fff;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    button, input { font: inherit; }
+
+    button:focus-visible,
+    a:focus-visible,
+    input:focus-visible {
+      outline: 2px solid var(--red);
+      outline-offset: 3px;
+    }
+
+    /* HEADER FOLLOWS THE SCREEN WHEN SCROLLED */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+    .dashboard-layout {
+      display: flex;
+      min-height: calc(100vh - 79px);
+    }
+
+    /* SIDEBAR */
+    .sidebar {
+      flex: 0 0 260px;
+      width: 260px;
+      background: var(--light);
+      border-right: 1px solid var(--border);
+    }
+
+    .sidebar-heading {
+      min-height: 111px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 20px 12px 18px;
+      border-bottom: 1px solid var(--border);
+      color: var(--red);
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: .18em;
+    }
+
+    .sidebar-nav {
+      display: flex;
+      flex-direction: column;
+      padding-top: 12px;
+    }
+
+    .nav-link {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      min-height: 61px;
+      padding: 16px 27px;
+      color: #35465a;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+      border: 0;
+      border-left: 4px solid transparent;
+      background: transparent;
+      cursor: pointer;
+      text-align: left;
+      width: 100%;
+    }
+
+    .nav-link:hover,
+    .nav-link[aria-pressed="true"] {
+      color: var(--red);
+      background: #eee9e8;
+    }
+
+    .nav-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex: 0 0 20px;
+      width: 20px;
+      font-size: 17px;
+    }
+
+    .chevron {
+      margin-left: auto;
+      transition: transform .2s ease;
+    }
+
+    .grantees-toggle[aria-expanded="true"] {
+      color: var(--red);
+      background: #eee9e8;
+    }
+
+    .grantees-toggle[aria-expanded="true"] .chevron {
+      transform: rotate(90deg);
+    }
+
+    .scholarship-submenu {
+      display: none;
+      flex-direction: column;
+      gap: 3px;
+      padding: 5px 8px 9px 18px;
+      background: #efefef;
+    }
+
+    .scholarship-submenu.open { display: flex; }
+
+    .scholarship-link {
+      width: 100%;
+      padding: 10px 12px;
+      border: 0;
+      border-left: 3px solid transparent;
+      background: transparent;
+      color: #435268;
+      text-align: left;
+      font-size: 11px;
+      line-height: 1.45;
+      cursor: pointer;
+    }
+
+    .scholarship-link:hover,
+    .scholarship-link.active {
+      border-left-color: var(--red);
+      background: #fff;
+      color: var(--red);
+    }
+
+    /* MAIN CONTENT */
+    .main-content {
+      flex: 1;
+      min-width: 0;
+      padding: 34px 32px 42px;
+    }
+
+    .page-eyebrow {
+      margin: 0 0 7px;
+      color: var(--red);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: .13em;
+    }
+
+    .page-title {
+      margin: 0 0 12px;
+      color: #151515;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(30px, 3vw, 38px);
+      font-weight: 400;
+      line-height: 1.2;
+    }
+
+    .page-description {
+      max-width: 850px;
+      margin: 0 0 27px;
+      color: #697b91;
+      font-size: 13px;
+      line-height: 1.7;
+    }
+
+    /* STATISTICS */
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      margin-bottom: 30px;
+    }
+
+    .summary-card {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
+      padding: 19px;
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      background: #fff;
+      box-shadow: 0 4px 12px rgba(0,0,0,.025);
+    }
+
+    .summary-icon {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 47px;
+      height: 47px;
+      flex: 0 0 47px;
+      border-radius: 11px;
+      background: #f5e9e7;
+      color: var(--red);
+      font-size: 21px;
+    }
+
+    .summary-label {
+      margin: 0 0 6px;
+      color: #62748a;
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    .summary-number {
+      color: var(--red);
+      font-size: 27px;
+      font-weight: 800;
+      line-height: 1.2;
+    }
+
+    /* PANELS */
+    .content-panel {
+      min-width: 0;
+      padding: 23px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: #fff;
+      box-shadow: 0 4px 12px rgba(0,0,0,.025);
+    }
+
+    .panel-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .panel-title {
+      margin: 0 0 6px;
+      color: #202020;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 24px;
+      font-weight: 400;
+    }
+
+    .panel-description {
+      margin: 0;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.6;
+    }
+
+    .panel-tools {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      max-width: 100%;
+    }
+
+    .search-input {
+      width: 270px;
+      max-width: 100%;
+      height: 42px;
+      padding: 0 13px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      outline: none;
+      color: var(--text);
+      background: #fff;
+      font-size: 12px;
+    }
+
+    .search-input:focus {
+      border-color: var(--red);
+      box-shadow: 0 0 0 3px rgba(150,48,36,.08);
+    }
+
+    /* BULK APPROVAL */
+    .bulk-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      height: 42px;
+      padding: 0 16px;
+      border: 1px solid var(--red);
+      border-radius: 8px;
+      background: var(--red);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .bulk-toggle::after {
+      content: "▾";
+      font-size: 10px;
+      transition: transform .18s ease;
+    }
+
+    .bulk-toggle[aria-expanded="true"]::after { transform: rotate(180deg); }
+
+    .bulk-toggle:hover { background: var(--red-dark); border-color: var(--red-dark); }
+
+    .bulk-toggle[hidden] { display: none; }
+
+    /* EXCEL EXPORT */
+    .excel-toggle {
+      background: #fff;
+      color: var(--red);
+    }
+
+    .excel-toggle:hover {
+      background: #fdf1ef;
+      color: var(--red-dark);
+      border-color: var(--red-dark);
+    }
+
+    .excel-select {
+      min-width: 250px;
+      max-width: 100%;
+      height: 36px;
+      padding: 0 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #fff;
+      color: var(--text);
+      font: inherit;
+      font-size: 12px;
+    }
+
+    .excel-select:focus {
+      border-color: var(--red);
+      outline: none;
+      box-shadow: 0 0 0 3px rgba(150,48,36,.08);
+    }
+
+    .bulk-panel {
+      margin: 16px 0 2px;
+      padding: 16px 18px;
+      border: 1px solid #eadfdd;
+      border-radius: 10px;
+      background: #fdf8f7;
+    }
+
+    .bulk-scope {
+      margin: 0 0 14px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .bulk-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 24px;
+    }
+
+    .bulk-field {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .bulk-field-label {
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+    }
+
+    .bulk-counts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .bulk-count {
+      min-width: 52px;
+      height: 34px;
+      padding: 0 12px;
+      border: 1px solid var(--border);
+      border-radius: 17px;
+      background: #fff;
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .bulk-count.active {
+      border-color: var(--red);
+      background: var(--red);
+      color: #fff;
+    }
+
+    .bulk-custom {
+      width: 150px;
+      height: 34px;
+      padding: 0 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #fff;
+      color: var(--text);
+      font-size: 12px;
+    }
+
+    .bulk-dates { display: flex; gap: 12px; }
+
+    .bulk-dates input {
+      height: 34px;
+      padding: 0 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #fff;
+      color: var(--text);
+      font-size: 12px;
+    }
+
+    .bulk-hint {
+      margin: 14px 0 0;
+      color: var(--muted);
+      font-size: 11px;
+      line-height: 1.6;
+    }
+
+    .bulk-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+      margin-top: 14px;
+    }
+
+    .bulk-submit {
+      height: 38px;
+      padding: 0 18px;
+      border: 0;
+      border-radius: 8px;
+      background: var(--red);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .bulk-submit:hover { background: var(--red-dark); }
+    .bulk-submit:disabled { opacity: .6; cursor: default; }
+
+    .bulk-excel {
+      border: 1px solid var(--red);
+      background: #fff;
+      color: var(--red);
+    }
+
+    .bulk-excel:hover {
+      border-color: var(--red-dark);
+      background: #fdf1ef;
+      color: var(--red-dark);
+    }
+
+    .bulk-excel[hidden] { display: none; }
+
+    .bulk-result { font-size: 12px; color: var(--muted); }
+    .bulk-result.success { color: var(--green); font-weight: 600; }
+    .bulk-result.error { color: var(--danger); font-weight: 600; }
+
+    .table-scroll {
+      width: 100%;
+      max-height: 326px;
+      overflow: auto;
+      overscroll-behavior: contain;
+      border: 1px solid #e0e0e0;
+      border-radius: 9px;
+      background: #fff;
+      scrollbar-width: thin;
+      scrollbar-color: #c4c4c4 #f4f4f4;
+    }
+
+    .table-scroll:focus-visible {
+      outline: 2px solid rgba(150, 48, 36, .35);
+      outline-offset: 2px;
+    }
+
+    .table-scroll::-webkit-scrollbar {
+      width: 10px;
+      height: 10px;
+    }
+
+    .table-scroll::-webkit-scrollbar-track {
+      background: #f4f4f4;
+    }
+
+    .table-scroll::-webkit-scrollbar-thumb {
+      border: 2px solid #f4f4f4;
+      border-radius: 10px;
+      background: #c4c4c4;
+    }
+
+    .table-scroll::-webkit-scrollbar-thumb:hover {
+      background: #a8a8a8;
+    }
+
+    .grantees-table {
+      width: 100%;
+      min-width: 1000px;
+      border-collapse: separate;
+      border-spacing: 0;
+      text-align: left;
+    }
+
+    .grantees-table th {
+      position: sticky;
+      top: 0;
+      z-index: 2;
+      padding: 14px 13px;
+      border-bottom: 1px solid #e1e1e1;
+      background: #f5f5f5;
+      color: #5b6674;
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .grantees-table td {
+      height: 56px;
+      padding: 0 13px;
+      border-bottom: 1px solid #ededed;
+      background: #fff;
+      font-size: 12px;
+      vertical-align: middle;
+      white-space: nowrap;
+    }
+
+    .grantees-table tbody tr:last-child td { border-bottom: 0; }
+    .grantees-table tbody tr:hover td { background: #fcf8f7; }
+
+    .student-name {
+      color: #263b53;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .status {
+      display: inline-block;
+      padding: 6px 10px;
+      border-radius: 20px;
+      font-size: 10px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .status-approved { background: var(--green-bg); color: var(--green); }
+    .status-pending { background: var(--yellow-bg); color: var(--yellow); }
+    .status-rejected { background: var(--danger-bg); color: var(--danger); }
+    .status-eligible { background: #e1effb; color: #1a5f9e; }
+    .status-halted { background: #ececec; color: #555; }
+    .status-incomplete { background: #ffe9d1; color: #8a4b00; }
+
+    .action-buttons {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .action-button {
+      padding: 7px 10px;
+      border: 1px solid transparent;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background .15s, opacity .15s;
+    }
+
+    .action-button:disabled {
+      opacity: .55;
+      cursor: not-allowed;
+    }
+
+    /* Only show the "busy" cursor while a request is actually running. */
+    .is-busy .action-button:disabled {
+      cursor: wait;
+    }
+
+    .approve-button {
+      color: #167344;
+      background: #e3f5e9;
+      border-color: #c3e8d0;
+    }
+
+    .approve-button:hover { background: #d2efdc; }
+
+    .reject-button {
+      color: #a12b2b;
+      background: #fde8e7;
+      border-color: #f3cecb;
+    }
+
+    .reject-button:hover { background: #fbd9d7; }
+
+    .halt-button {
+      color: #8a4b00;
+      background: #fff0dc;
+      border-color: #f0d3a8;
+    }
+
+    .halt-button:hover { background: #fde4c2; }
+
+    .no-actions {
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .view-button {
+      padding: 7px 10px;
+      border: 1px solid #ead1ce;
+      border-radius: 6px;
+      background: #fff;
+      color: var(--red);
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .view-button:hover { background: #fbefed; }
+
+    .empty-row {
+      height: auto;
+      padding: 28px !important;
+      color: var(--muted);
+      text-align: center;
+      white-space: normal;
+    }
+
+    .table-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-top: 15px;
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .notice {
+      display: none;
+      margin: 0 0 18px;
+      padding: 12px 14px;
+      border: 1px solid #ead1ce;
+      border-radius: 8px;
+      background: #fff7f5;
+      color: var(--red-dark);
+      font-size: 12px;
+      line-height: 1.6;
+    }
+
+    .notice.visible { display: block; }
+
+    .notice.success {
+      border-color: #c3e8d0;
+      background: #f0faf3;
+      color: #167344;
+    }
+
+    .notice.error {
+      border-color: #f3cecb;
+      background: #fff5f4;
+      color: #a12b2b;
+    }
+
+    /* STAFF VIEW */
+    .staff-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.7fr) minmax(270px, .8fr);
+      align-items: start;
+      gap: 20px;
+    }
+
+    .staff-table-panel,
+    .add-staff-panel { min-width: 0; }
+
+    .announce-layout {
+      grid-template-columns: minmax(270px, .9fr) minmax(0, 1.6fr);
+    }
+
+    .staff-table { min-width: 510px; }
+
+    .staff-summary-grid {
+      grid-template-columns: minmax(200px, 300px);
+      margin-bottom: 22px;
+    }
+
+    .staff-form {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .staff-form label {
+      margin-top: 5px;
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .staff-form input {
+      width: 100%;
+      min-width: 0;
+      height: 42px;
+      padding: 0 12px;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      background: #fff;
+      color: var(--text);
+      font-size: 12px;
+    }
+
+    .staff-form input:focus {
+      outline: 2px solid rgba(150,48,36,.15);
+      border-color: var(--red);
+    }
+
+    .staff-form textarea {
+      width: 100%;
+      min-width: 0;
+      min-height: 130px;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      background: #fff;
+      color: var(--text);
+      font: inherit;
+      font-size: 12px;
+      line-height: 1.6;
+      resize: vertical;
+    }
+
+    .staff-form textarea:focus {
+      outline: 2px solid rgba(150,48,36,.15);
+      border-color: var(--red);
+    }
+
+    .staff-submit-button {
+      width: 100%;
+      min-height: 43px;
+      margin-top: 10px;
+      padding: 11px 14px;
+      border: 0;
+      border-radius: 7px;
+      background: var(--red);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .staff-submit-button:hover { background: var(--red-dark); }
+
+    .staff-submit-button:disabled {
+      opacity: .6;
+      cursor: wait;
+    }
+
+    .staff-form-hint {
+      margin: 15px 0 0;
+      color: var(--muted);
+      font-size: 11px;
+      line-height: 1.6;
+    }
+
+    /* ANNOUNCEMENTS VIEW */
+    .announcement-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      max-height: 430px;
+      overflow-y: auto;
+      padding-right: 4px;
+      scrollbar-width: thin;
+    }
+
+    .announcement-item {
+      padding: 14px 16px;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      background: #fff;
+    }
+
+    .announcement-item h3 {
+      margin: 0 0 4px;
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 700;
+      overflow-wrap: anywhere;
+    }
+
+    .announcement-meta {
+      margin: 0 0 8px;
+      color: var(--muted);
+      font-size: 10.5px;
+    }
+
+    .announcement-body {
+      margin: 0;
+      color: var(--text);
+      font-size: 12px;
+      line-height: 1.6;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+
+    .announcement-empty {
+      margin: 0;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .announcement-audience {
+      display: inline-block;
+      margin-left: 6px;
+      padding: 1px 7px;
+      border: 1px solid var(--red-border);
+      border-radius: 999px;
+      background: var(--red-soft);
+      color: var(--red);
+      font-size: 10px;
+      font-weight: 700;
+    }
+
+    .staff-form .audience-label {
+      margin-top: 5px;
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .audience-select { min-width: 0; }
+
+    .audience-trigger {
+      width: 100%;
+      min-height: 42px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 12px;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      background: #fff;
+      color: var(--text);
+      font: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      text-align: left;
+      line-height: 1.4;
+      cursor: pointer;
+    }
+
+    .audience-trigger:hover { border-color: var(--red); }
+
+    .audience-trigger:focus-visible {
+      outline: 2px solid rgba(150,48,36,.15);
+      border-color: var(--red);
+    }
+
+    .audience-caret {
+      color: var(--muted);
+      font-size: 10px;
+      transition: transform .15s ease;
+    }
+
+    .audience-trigger[aria-expanded="true"] .audience-caret {
+      transform: rotate(180deg);
+    }
+
+    .audience-menu {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      max-height: 300px;
+      overflow-y: auto;
+      margin-top: 2px;
+      padding: 6px;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      background: #fff;
+      scrollbar-width: thin;
+    }
+
+    .audience-menu[hidden] { display: none; }
+
+    .audience-option {
+      padding: 9px 10px;
+      border: 0;
+      border-radius: 6px;
+      background: transparent;
+      color: var(--text);
+      font: inherit;
+      font-size: 12px;
+      line-height: 1.4;
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .audience-option:hover,
+    .audience-option:focus-visible {
+      background: var(--red-soft);
+      outline: none;
+    }
+
+    .audience-option[aria-selected="true"] {
+      background: var(--red);
+      color: #fff;
+      font-weight: 700;
+    }
+
+    .audience-hint {
+      margin: -2px 0 0;
+      color: var(--muted);
+      font-size: 10.5px;
+      line-height: 1.5;
+    }
+
+    /* DETAILS DIALOG */
+    .details-dialog {
+      width: min(440px, calc(100% - 30px));
+      max-height: 85vh;
+      overflow-y: auto;
+      padding: 24px;
+      border: 1px solid #ddd;
+      border-radius: 13px;
+      color: var(--text);
+      box-shadow: 0 15px 50px rgba(0,0,0,.2);
+    }
+
+    .details-dialog::backdrop { background: rgba(16,29,45,.45); }
+
+    .details-dialog h2 {
+      margin: 0 0 16px;
+      color: var(--red);
+      font-family: Georgia, "Times New Roman", serif;
+      font-weight: 400;
+    }
+
+    .details-dialog p { font-size: 13px; line-height: 1.6; }
+
+    .details-heading {
+      margin: 18px 0 6px;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    .document-link {
+      color: var(--red);
+      font-weight: 700;
+      text-decoration: underline;
+    }
+
+    .document-link:hover { color: var(--red-dark); }
+
+    .document-empty { color: var(--muted); font-style: italic; }
+
+    /* DOCUMENT VIEWER OVERLAY */
+    .document-viewer {
+      width: min(880px, calc(100% - 40px));
+      max-height: calc(100% - 40px);
+      padding: 0;
+      border: 0;
+      border-radius: 14px;
+      color: var(--text);
+      background: #fff;
+      box-shadow: 0 22px 70px rgba(0,0,0,.35);
+    }
+
+    .document-viewer::backdrop {
+      background: rgba(15,15,15,.62);
+      backdrop-filter: blur(3px);
+    }
+
+    .document-viewer-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 15px;
+      padding: 14px 18px;
+      border-bottom: 1px solid #eee;
+    }
+
+    .document-viewer-header h2 {
+      margin: 0;
+      color: #202020;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 17px;
+      font-weight: 400;
+    }
+
+    .document-viewer-close {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      border: 1px solid var(--border);
+      border-radius: 50%;
+      background: #f5f5f5;
+      color: #35465a;
+      font-size: 20px;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    .document-viewer-close:hover { background: #eaeaea; }
+
+    .document-viewer-body {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 200px;
+      padding: 14px;
+      background: #f7f4f3;
+    }
+
+    .document-viewer-body img,
+    .document-viewer-body iframe {
+      display: block;
+      max-width: 100%;
+      max-height: 72vh;
+      border: 0;
+    }
+
+    .document-viewer-body iframe {
+      width: 100%;
+      height: 72vh;
+    }
+
+    .dialog-close {
+      margin-top: 12px;
+      padding: 10px 16px;
+      border: 0;
+      border-radius: 6px;
+      background: var(--red);
+      color: #fff;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* LOGOUT MODAL */
+    .logout-modal {
+      width: min(420px, calc(100% - 30px));
+      max-width: 420px;
+      max-height: calc(100% - 30px);
+      padding: 0;
+      overflow: auto;
+      border: 1px solid #eadfdd;
+      border-radius: 16px;
+      background: #fff;
+      color: var(--text);
+      box-shadow: 0 24px 70px rgba(0,0,0,.25);
+    }
+
+    .logout-modal::backdrop {
+      background: rgba(25,20,20,.58);
+      backdrop-filter: blur(3px);
+    }
+
+    .logout-modal[open] { animation: modalAppear .2s ease-out; }
+
+    @keyframes modalAppear {
+      from { opacity: 0; transform: translateY(10px) scale(.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .logout-modal-content {
+      padding: 30px 26px 24px;
+      text-align: center;
+    }
+
+    .logout-modal-icon {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 64px;
+      height: 64px;
+      margin: 0 auto 18px;
+      border-radius: 50%;
+      background: #f8e9e7;
+      color: var(--red);
+      font-size: 30px;
+      font-weight: 800;
+    }
+
+    .logout-modal-title {
+      margin: 0 0 10px;
+      color: #252525;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 25px;
+      font-weight: 400;
+      line-height: 1.3;
+    }
+
+    .logout-modal-description {
+      max-width: 315px;
+      margin: 0 auto;
+      color: #71839d;
+      font-size: 13px;
+      line-height: 1.7;
+    }
+
+    .logout-modal-actions {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 26px;
+    }
+
+    .logout-modal-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 125px;
+      min-height: 43px;
+      padding: 11px 17px;
+      border: 1px solid transparent;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background .2s ease, transform .2s ease;
+    }
+
+    .logout-modal-button:hover { transform: translateY(-1px); }
+
+    .logout-cancel-button {
+      border-color: #dedede;
+      background: #f5f5f5;
+      color: #35465a;
+    }
+
+    .logout-cancel-button:hover { background: #eaeaea; }
+
+    .logout-confirm-button {
+      background: var(--red);
+      color: #fff;
+    }
+
+    .logout-confirm-button:hover { background: var(--red-dark); }
+
+    .logout-confirm-button:disabled {
+      opacity: .65;
+      cursor: wait;
+      transform: none;
+    }
+
+    .logout-error {
+      display: none;
+      margin: 16px 0 0;
+      padding: 10px 12px;
+      border: 1px solid #f3cecb;
+      border-radius: 7px;
+      background: #fff5f4;
+      color: #a12b2b;
+      font-size: 12px;
+      line-height: 1.5;
+      text-align: left;
+    }
+
+    .logout-error.visible { display: block; }
+
+    /* PROFILE */
+
+    .acct-summary {
+      margin-bottom: 24px;
+    }
+
+    .acct-badge {
+      display: inline-block;
+      margin-bottom: 12px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: #f5e9e7;
+      color: #922b21;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.10em;
+      text-transform: uppercase;
+    }
+
+    .acct-title {
+      margin: 0 0 8px;
+      color: var(--text);
+      font-family: var(--serif);
+      font-size: clamp(30px, 3.4vw, 42px);
+      font-weight: 400;
+      line-height: 1.1;
+    }
+
+    .acct-name {
+      margin: 0 0 4px;
+      color: var(--text);
+      font-size: 16px;
+      font-weight: 700;
+      overflow-wrap: anywhere;
+    }
+
+    .acct-meta {
+      margin: 0;
+      color: #6a6f6b;
+      font-size: 12px;
+      letter-spacing: 0.04em;
+      overflow-wrap: anywhere;
+    }
+
+    .acct-error {
+      max-width: 720px;
+      margin: 18px 0 0;
+      padding: 12px 14px;
+      border: 1px solid #f0c6c1;
+      border-radius: 8px;
+      background: #fff5f4;
+      color: #a3271c;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .acct-error[hidden] {
+      display: none;
+    }
+
+    .acct-columns {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: 22px;
+      align-items: start;
+    }
+
+    .acct-card {
+      min-width: 0;
+      padding: 26px 24px;
+      background: #fff;
+      border: 1px solid #e6dcda;
+      border-top: 4px solid #922b21;
+      border-radius: 12px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.05);
+    }
+
+    .acct-card h2 {
+      margin: 0 0 8px;
+      color: var(--text);
+      font-family: var(--serif);
+      font-size: 23px;
+      font-weight: 400;
+    }
+
+    .acct-note {
+      margin: 0 0 18px;
+      color: #6a6f6b;
+      font-size: 12px;
+      line-height: 1.6;
+    }
+
+    .acct-note[hidden] {
+      display: none;
+    }
+
+    .acct-fields {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px 16px;
+    }
+
+    .acct-field {
+      min-width: 0;
+    }
+
+    .acct-wide {
+      grid-column: 1 / -1;
+    }
+
+    .acct-field label {
+      display: block;
+      margin-bottom: 6px;
+      color: #5f6661;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .acct-field input {
+      width: 100%;
+      height: 42px;
+      padding: 0 12px;
+      border: 1px solid #ddd3d1;
+      border-radius: 8px;
+      background: #faf8f7;
+      color: var(--text);
+      font-size: 13px;
+      text-overflow: ellipsis;
+    }
+
+    .acct-field input[readonly] {
+      background: #f1eeec;
+      color: #4a504b;
+      cursor: default;
+    }
+
+    .acct-field input[readonly]:focus {
+      outline: none;
+      border-color: #ddd3d1;
+    }
+
+    .acct-form .acct-field {
+      margin-bottom: 14px;
+    }
+
+    .acct-submit {
+      width: 100%;
+      min-height: 44px;
+      margin-top: 4px;
+      padding: 11px 14px;
+      border: 1px solid #202721;
+      border-radius: 8px;
+      background: #202721;
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .acct-submit:hover {
+      background: #303b32;
+    }
+
+    .acct-submit:disabled {
+      opacity: 0.6;
+      cursor: wait;
+    }
+
+    .acct-submit:focus-visible {
+      outline: 2px solid #922b21;
+      outline-offset: 2px;
+    }
+
+    .acct-message {
+      margin: 0 0 14px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 12px;
+      line-height: 1.5;
+    }
+
+    .acct-message.is-error {
+      border: 1px solid #f0c6c1;
+      background: #fff5f4;
+      color: #a3271c;
+    }
+
+    .acct-message.is-success {
+      border: 1px solid #bfe0ab;
+      background: #f2faec;
+      color: #2f6b18;
+    }
+
+    .acct-message[hidden] {
+      display: none;
+    }
+
+    .acct-notice {
+      margin: 0 0 14px;
+      padding: 10px 12px;
+      border: 1px solid #e6dcda;
+      border-radius: 8px;
+      background: #faf8f7;
+      color: #5f6661;
+      font-size: 12px;
+      line-height: 1.6;
+    }
+
+    .acct-notice[hidden] {
+      display: none;
+    }
+
+    @media (max-width: 1100px) {
+      .staff-layout { grid-template-columns: 1fr; }
+      .acct-columns { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 1000px) {
+      .sidebar { flex-basis: 220px; width: 220px; }
+      .main-content { padding: 28px 22px; }
+      .summary-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .summary-card:last-child { grid-column: 1 / -1; }
+    }
+
+    @media (max-width: 700px) {
+      .dashboard-layout { display: block; }
+
+      .sidebar {
+        width: 100%;
+        border-right: 0;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .sidebar-heading {
+        min-height: auto;
+        justify-content: flex-start;
+        padding: 15px 20px;
+      }
+
+      .sidebar-nav { padding-top: 0; }
+      .nav-link { min-height: 48px; padding: 13px 20px; }
+      .scholarship-submenu { padding-left: 28px; }
+      .main-content { padding: 25px 15px 35px; }
+      .summary-grid { grid-template-columns: 1fr; }
+      .summary-card:last-child { grid-column: auto; }
+      .content-panel { padding: 16px; }
+      .search-input, .panel-tools { width: 100%; }
+      .table-footer { align-items: flex-start; flex-direction: column; }
+      .staff-summary-grid { grid-template-columns: 1fr; }
+      .acct-fields { grid-template-columns: 1fr; }
+      .acct-card { padding: 22px 18px; }
+      .logout-modal-content { padding: 26px 19px 21px; }
+      .logout-modal-title { font-size: 23px; }
+      .logout-modal-actions { flex-direction: column-reverse; }
+      .logout-modal-button { width: 100%; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .logout-modal[open] { animation: none; }
+      .logout-modal-button { transition: none; }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="/" class="site-brand">St. Cecilia's College</a>
+      <span class="site-label">Student Portal</span>
+    </div>
+  </header>
+
+  <div class="dashboard-layout">
+    <aside class="sidebar">
+      <div class="sidebar-heading">SCHOLARSHIP HEAD</div>
+
+      <nav class="sidebar-nav" aria-label="Admin navigation">
+        <div class="grantees-menu">
+          <button type="button" class="nav-link grantees-toggle"
+            id="granteesToggle" aria-expanded="false"
+            aria-controls="scholarshipSubmenu">
+            <span class="nav-icon" aria-hidden="true">🎓</span>
+            <span>Grantees</span>
+            <span class="chevron" aria-hidden="true">›</span>
+          </button>
+
+          <div class="scholarship-submenu" id="scholarshipSubmenu" hidden>
+            <button type="button" class="scholarship-link active" data-program="all">
+              All Grantees
+            </button>
+            <button type="button" class="scholarship-link"
+              data-program="Employee's Dependents Scholarship">
+              Employee's Dependents Scholarship (Admin Scholar)
+            </button>
+            <button type="button" class="scholarship-link"
+              data-program="Tuition Fee Discount for Other Relatives">
+              Tuition Fee Discount for Other Relatives
+            </button>
+            <button type="button" class="scholarship-link"
+              data-program="Sports and Athletics Scholarship">
+              Sports and Athletics Scholarship
+            </button>
+            <button type="button" class="scholarship-link"
+              data-program="UniFAST Scholarship">UniFAST Scholarship</button>
+            <button type="button" class="scholarship-link"
+              data-program="Working Scholar Program">Working Scholar Program</button>
+            <button type="button" class="scholarship-link"
+              data-program="Academic Scholarship Program">Academic Scholarship Program</button>
+          </div>
+        </div>
+
+        <button type="button" class="nav-link" id="announceButton"
+          aria-controls="announceSection" aria-pressed="false">
+          <span class="nav-icon" aria-hidden="true">📢</span>
+          <span>Announce</span>
+        </button>
+
+        <button type="button" class="nav-link" id="staffButton"
+          aria-controls="staffSection" aria-pressed="false">
+          <span class="nav-icon" aria-hidden="true">👥</span>
+          <span>Staff</span>
+        </button>
+
+        <button type="button" class="nav-link" id="profileButton"
+          aria-controls="profileSection" aria-pressed="false">
+          <span class="nav-icon" aria-hidden="true">👤</span>
+          <span>Profile</span>
+        </button>
+
+        <button type="button" class="nav-link" id="logoutLink"
+          aria-haspopup="dialog" aria-controls="logoutConfirmation">
+          <span class="nav-icon" aria-hidden="true">↪</span>
+          <span>Log Out</span>
+        </button>
+      </nav>
+    </aside>
+
+    <!-- GRANTEES VIEW -->
+    <main class="main-content" id="granteesView">
+      <p class="page-eyebrow">ST. CECILIA'S COLLEGE</p>
+      <h1 class="page-title">Scholarship Head</h1>
+      <p class="page-description">
+        Manage scholarship applications and review student records. Approve
+        applications that workers have marked Eligible, reject applications,
+        or halt the scholarship of an approved grantee.
+      </p>
+
+      <div class="notice" id="notice" role="status" aria-live="polite"></div>
+
+      <section class="summary-grid" aria-label="Grantee statistics">
+        <article class="summary-card">
+          <div class="summary-icon" aria-hidden="true">🎓</div>
+          <div>
+            <p class="summary-label">Total Grantees</p>
+            <strong class="summary-number" id="totalGrantees">0</strong>
+          </div>
+        </article>
+        <article class="summary-card">
+          <div class="summary-icon" aria-hidden="true">📋</div>
+          <div>
+            <p class="summary-label">Total Applications</p>
+            <strong class="summary-number" id="totalApplications">0</strong>
+          </div>
+        </article>
+        <article class="summary-card">
+          <div class="summary-icon" aria-hidden="true">◷</div>
+          <div>
+            <p class="summary-label">Pending Review</p>
+            <strong class="summary-number" id="pendingGrantees">0</strong>
+          </div>
+        </article>
+      </section>
+
+      <section class="content-panel">
+        <div class="panel-heading">
+          <div>
+            <h2 class="panel-title" id="granteePanelTitle">All Grantees</h2>
+            <p class="panel-description" id="panelDescription">
+              Review applications and update their statuses.
+            </p>
+          </div>
+          <div class="panel-tools">
+            <input class="search-input" type="search" id="granteeSearch"
+              placeholder="Search grantees..." aria-label="Search grantees">
+            <button type="button" class="bulk-toggle" id="bulkToggle"
+              aria-expanded="false" aria-controls="bulkPanel">
+              Approve Multiple
+            </button>
+            <button type="button" class="bulk-toggle excel-toggle"
+              id="excelToggle" aria-expanded="false"
+              aria-controls="excelPanel">
+              Generate Excel File
+            </button>
+          </div>
+        </div>
+
+        <section class="bulk-panel" id="bulkPanel" hidden
+          aria-label="Approve multiple applications">
+          <p class="bulk-scope" id="bulkScope">Applies to: All Grantees</p>
+
+          <div class="bulk-row">
+            <div class="bulk-field">
+              <span class="bulk-field-label">Number to approve</span>
+              <div class="bulk-counts" id="bulkCounts">
+                <button type="button" class="bulk-count active"
+                  data-count="5">5</button>
+                <button type="button" class="bulk-count"
+                  data-count="10">10</button>
+                <button type="button" class="bulk-count"
+                  data-count="30">30</button>
+                <button type="button" class="bulk-count"
+                  data-count="60">60</button>
+                <button type="button" class="bulk-count"
+                  data-count="custom">Input Amount</button>
+              </div>
+              <input type="number" class="bulk-custom" id="bulkCustomCount"
+                min="1" max="1000" step="1" placeholder="Enter amount" hidden>
+            </div>
+
+            <div class="bulk-field">
+              <span class="bulk-field-label">Date span</span>
+              <div class="bulk-dates">
+                <input type="date" id="bulkFrom" aria-label="Span start date">
+                <input type="date" id="bulkTo" aria-label="Span end date">
+              </div>
+            </div>
+          </div>
+
+          <p class="bulk-hint">
+            Approves the earliest applications in the chosen span first.
+            Applications beyond that number stay pending.
+          </p>
+
+          <div class="bulk-actions">
+            <button type="button" class="bulk-submit" id="bulkSubmit">
+              Approve Applications
+            </button>
+            <button type="button" class="bulk-submit bulk-excel"
+              id="bulkExcel" hidden>
+              Excel Based Approve
+            </button>
+            <input type="file" id="bulkExcelInput"
+              accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+              hidden>
+            <span class="bulk-result" id="bulkResult"
+              role="status" aria-live="polite"></span>
+          </div>
+        </section>
+
+        <section class="bulk-panel" id="excelPanel" hidden
+          aria-label="Generate Excel file">
+          <p class="bulk-scope">
+            Exports the All Grantees list with the same columns as the
+            table.
+          </p>
+
+          <div class="bulk-row">
+            <div class="bulk-field">
+              <label class="bulk-field-label" for="excelProgram">
+                Scholarship
+              </label>
+              <select class="excel-select" id="excelProgram">
+                <option value="all">All scholarships</option>
+                <option value="Employee's Dependents Scholarship">
+                  Employee's Dependents Scholarship (Admin Scholar)
+                </option>
+                <option value="Tuition Fee Discount for Other Relatives">
+                  Tuition Fee Discount for Other Relatives
+                </option>
+                <option value="Sports and Athletics Scholarship">
+                  Sports and Athletics Scholarship
+                </option>
+                <option value="UniFAST Scholarship">UniFAST Scholarship</option>
+                <option value="Working Scholar Program">
+                  Working Scholar Program
+                </option>
+                <option value="Academic Scholarship Program">
+                  Academic Scholarship Program
+                </option>
+              </select>
+            </div>
+
+            <div class="bulk-field">
+              <label class="bulk-field-label" for="excelStatus">
+                Status
+              </label>
+              <select class="excel-select" id="excelStatus">
+                <option value="all">All statuses</option>
+                <option value="Pending">Pending</option>
+                <option value="Eligible">Eligible</option>
+                <option value="Approved">Approved</option>
+                <option value="Rejected">Rejected</option>
+                <option value="Halted">Halted</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="bulk-actions">
+            <button type="button" class="bulk-submit" id="excelSubmit">
+              Generate Excel File
+            </button>
+            <span class="bulk-result" id="excelResult"
+              role="status" aria-live="polite"></span>
+          </div>
+        </section>
+
+        <div class="table-scroll" tabindex="0" aria-label="Scrollable grantee records">
+          <table class="grantees-table">
+            <thead>
+              <tr>
+                <th scope="col">#</th>
+                <th scope="col">Student Name</th>
+                <th scope="col">Student ID</th>
+                <th scope="col">Grant Program</th>
+                <th scope="col">Status</th>
+                <th scope="col">Update Status</th>
+                <th scope="col">Details</th>
+              </tr>
+            </thead>
+            <tbody id="granteesTableBody">
+              <tr>
+                <td colspan="7" class="empty-row">Loading records from the database...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="table-footer">
+          <span id="tableCount">Loading records...</span>
+          <span>Scholarship Head View</span>
+        </div>
+      </section>
+    </main>
+
+    <!-- STAFF VIEW -->
+    <main class="main-content" id="staffSection" hidden>
+      <p class="page-eyebrow">ST. CECILIA'S COLLEGE</p>
+      <h1 class="page-title">Staff Management</h1>
+      <p class="page-description">
+        View worker accounts and create new worker login credentials.
+      </p>
+
+      <div class="notice" id="staffNotice" role="status" aria-live="polite"></div>
+
+      <section class="summary-grid staff-summary-grid" aria-label="Staff statistics">
+        <article class="summary-card">
+          <div class="summary-icon" aria-hidden="true">👥</div>
+          <div>
+            <p class="summary-label">Total Staff Members</p>
+            <strong class="summary-number" id="staffTotal">0</strong>
+          </div>
+        </article>
+      </section>
+
+      <div class="staff-layout">
+        <section class="content-panel staff-table-panel">
+          <div class="panel-heading">
+            <div>
+              <h2 class="panel-title">Staff Accounts</h2>
+              <p class="panel-description">Accounts with the user type Staff.</p>
+            </div>
+            <input class="search-input" type="search" id="staffSearch"
+              placeholder="Search worker ID..." aria-label="Search staff accounts">
+          </div>
+
+          <div class="table-scroll" tabindex="0" aria-label="Scrollable staff table">
+            <table class="grantees-table staff-table">
+              <thead>
+                <tr>
+                  <th scope="col">#</th>
+                  <th scope="col">Account ID</th>
+                  <th scope="col">Worker ID</th>
+                  <th scope="col">Account Type</th>
+                </tr>
+              </thead>
+              <tbody id="staffTableBody">
+                <tr>
+                  <td colspan="4" class="empty-row">Open Staff to load accounts.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="table-footer">
+            <span id="staffTableCount">0 staff members</span>
+            <span>Scholarship Head View</span>
+          </div>
+        </section>
+
+        <section class="content-panel add-staff-panel">
+          <div class="panel-heading">
+            <div>
+              <h2 class="panel-title">Add Staff Account</h2>
+              <p class="panel-description">
+                Create a worker login using a worker ID and password.
+              </p>
+            </div>
+          </div>
+
+          <form id="addStaffForm" class="staff-form">
+            <label for="staffWorkerId">Worker ID</label>
+            <input type="text" id="staffWorkerId" name="school_id"
+              placeholder="Enter worker ID" autocomplete="off"
+              autocapitalize="characters" spellcheck="false"
+              maxlength="32"
+              pattern="[A-Za-z0-9][A-Za-z0-9\-]{2,31}"
+              title="3-32 letters, numbers, or hyphens" required>
+
+            <label for="staffPassword">Password</label>
+            <input type="password" id="staffPassword" name="password"
+              placeholder="Enter a password" autocomplete="new-password"
+              maxlength="256" required>
+
+            <button type="submit" class="staff-submit-button" id="createStaffButton">
+              Create Staff Account
+            </button>
+          </form>
+
+          <p class="staff-form-hint">
+            The account will be registered with the user type Staff.
+          </p>
+        </section>
+      </div>
+    </main>
+
+    <!-- ANNOUNCEMENTS VIEW -->
+    <main class="main-content" id="announceSection" hidden>
+      <p class="page-eyebrow">ST. CECILIA'S COLLEGE</p>
+      <h1 class="page-title">Announcements</h1>
+      <p class="page-description">
+        Post updates for students. Announcements appear on the student
+        Announcement page, newest first.
+      </p>
+
+      <div class="staff-layout announce-layout">
+        <section class="content-panel">
+          <div class="panel-heading">
+            <div>
+              <h2 class="panel-title">New Announcement</h2>
+              <p class="panel-description">
+                Choose who sees it, then write the message.
+              </p>
+            </div>
+          </div>
+
+          <form class="staff-form" id="announceForm">
+            <label for="announceTitle">Title</label>
+            <input type="text" id="announceTitle" maxlength="120"
+              placeholder="e.g., Scholarship renewal deadline"
+              autocomplete="off" required>
+
+            <label for="announceMessage">Message</label>
+            <textarea id="announceMessage" maxlength="2000" rows="7"
+              placeholder="Write the announcement for the students..."
+              required></textarea>
+
+            <span class="audience-label" id="announceAudienceLabel">
+              Audience
+            </span>
+            <div class="audience-select">
+              <button type="button" class="audience-trigger"
+                id="announceAudienceButton" aria-haspopup="listbox"
+                aria-expanded="false"
+                aria-labelledby="announceAudienceLabel announceAudienceButton">
+                <span id="announceAudienceValue">All</span>
+                <span class="audience-caret" aria-hidden="true">▾</span>
+              </button>
+              <div class="audience-menu" id="announceAudienceMenu"
+                role="listbox" aria-labelledby="announceAudienceLabel" hidden>
+                <button type="button" class="audience-option" role="option"
+                  data-audience="All" aria-selected="true">All</button>
+                <button type="button" class="audience-option" role="option"
+                  data-audience="Employee's Dependents Scholarship"
+                  aria-selected="false">
+                  Employee's Dependents Scholarship
+                </button>
+                <button type="button" class="audience-option" role="option"
+                  data-audience="Tuition Fee Discount for Other Relatives"
+                  aria-selected="false">
+                  Tuition Fee Discount for Other Relatives
+                </button>
+                <button type="button" class="audience-option" role="option"
+                  data-audience="Sports and Athletics Scholarship"
+                  aria-selected="false">
+                  Sports and Athletics Scholarship
+                </button>
+                <button type="button" class="audience-option" role="option"
+                  data-audience="UniFAST Scholarship"
+                  aria-selected="false">
+                  UniFAST Scholarship
+                </button>
+                <button type="button" class="audience-option" role="option"
+                  data-audience="Working Scholar Program"
+                  aria-selected="false">
+                  Working Scholar Program
+                </button>
+                <button type="button" class="audience-option" role="option"
+                  data-audience="Academic Scholarship Program"
+                  aria-selected="false">
+                  Academic Scholarship Program
+                </button>
+              </div>
+            </div>
+            <p class="audience-hint" id="announceAudienceHint">
+              Every student sees this, including those who have not applied
+              yet.
+            </p>
+
+            <button type="submit" class="staff-submit-button"
+              id="announceSubmit">Post Announcement</button>
+          </form>
+
+          <p class="bulk-result" id="announceResult"
+            role="status" aria-live="polite"></p>
+        </section>
+
+        <section class="content-panel">
+          <div class="panel-heading">
+            <div>
+              <h2 class="panel-title">Posted Announcements</h2>
+              <p class="panel-description">
+                Everything students can currently see.
+              </p>
+            </div>
+          </div>
+
+          <div class="announcement-list" id="announcementList">
+            <p class="announcement-empty">
+              Open Announce to load announcements.
+            </p>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <!-- PROFILE VIEW -->
+    <main class="main-content" id="profileSection" hidden>
+      <div class="acct-summary">
+        <span class="acct-badge" id="acctRoleBadge">Account</span>
+        <h1 class="acct-title">My Profile</h1>
+        <p class="acct-name" id="acctIdentityName">Loading profile&hellip;</p>
+        <p class="acct-meta" id="acctIdentityMeta"></p>
+        <p class="acct-error" id="acctLoadError" role="alert" hidden></p>
+      </div>
+
+      <div class="acct-columns">
+
+        <section class="acct-card" aria-labelledby="acctPersonalTitle">
+          <h2 id="acctPersonalTitle">Personal Information</h2>
+          <p class="acct-note">
+            These details are read from your official record. Name, Gmail
+            address, and contact number can only be changed by the
+            scholarship office.
+          </p>
+
+          <div class="acct-fields">
+            <div class="acct-field acct-wide">
+              <label for="acctFullName">Full Name</label>
+              <input id="acctFullName" value="" readonly>
+            </div>
+
+            <div class="acct-field">
+              <label for="acctSchoolId">School / Worker ID</label>
+              <input id="acctSchoolId" value="" readonly>
+            </div>
+
+            <div class="acct-field">
+              <label for="acctRole">Account Role</label>
+              <input id="acctRole" value="" readonly>
+            </div>
+
+            <div class="acct-field">
+              <label for="acctStatus">Account Status</label>
+              <input id="acctStatus" value="" readonly>
+            </div>
+
+            <div class="acct-field">
+              <label for="acctSex">Sex</label>
+              <input id="acctSex" value="" readonly>
+            </div>
+
+            <div class="acct-field">
+              <label for="acctDob">Date of Birth</label>
+              <input id="acctDob" value="" readonly>
+            </div>
+
+            <div class="acct-field acct-wide">
+              <label for="acctAddress">Address</label>
+              <input id="acctAddress" value="" readonly>
+            </div>
+
+            <div class="acct-field">
+              <label for="acctContact">Contact Number</label>
+              <input id="acctContact" value="" readonly>
+            </div>
+
+            <div class="acct-field">
+              <label for="acctGmail">Gmail Address</label>
+              <input id="acctGmail" value="" readonly>
+            </div>
+          </div>
+        </section>
+
+        <section class="acct-card" aria-labelledby="acctPasswordTitle">
+          <h2 id="acctPasswordTitle">Change Password</h2>
+
+          <p class="acct-notice" id="acctPasswordNotice" hidden></p>
+
+          <p
+            class="acct-message"
+            id="acctPasswordMessage"
+            role="status"
+            aria-live="polite"
+            hidden>
+          </p>
+
+          <form class="acct-form" id="acctPasswordForm" novalidate>
+            <div class="acct-field">
+              <label for="acctOldPassword">Current Password</label>
+              <input
+                id="acctOldPassword"
+                type="password"
+                autocomplete="current-password"
+                maxlength="256">
+            </div>
+
+            <div class="acct-field">
+              <label for="acctNewPassword">New Password</label>
+              <input
+                id="acctNewPassword"
+                type="password"
+                autocomplete="new-password"
+                maxlength="256"
+                required>
+            </div>
+
+            <div class="acct-field">
+              <label for="acctConfirmPassword">Confirm New Password</label>
+              <input
+                id="acctConfirmPassword"
+                type="password"
+                autocomplete="new-password"
+                maxlength="256"
+                required>
+            </div>
+
+            <button class="acct-submit" type="submit" id="acctSubmitPassword">
+              Update Password
+            </button>
+          </form>
+
+          <p class="acct-note" id="acctPasswordHelp" style="margin: 16px 0 0;">
+            Changing your password here does not change the name, Gmail
+            address, or contact number on your record.
+          </p>
+        </section>
+
+      </div>
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>St. Cecilia's College</span>
+      <span>Student Portal · Scholarship Head</span>
+    </div>
+  </footer>
+
+  <!-- GRANTEE DETAILS -->
+  <dialog class="details-dialog" id="detailsDialog"
+    aria-labelledby="detailsDialogTitle">
+    <h2 id="detailsDialogTitle">Grantee Details</h2>
+    <div id="granteeDetails"></div>
+    <button type="button" class="dialog-close" id="closeDialog">Close</button>
+  </dialog>
+
+  <!-- DOCUMENT VIEWER OVERLAY -->
+  <dialog class="document-viewer" id="documentViewer">
+    <div class="document-viewer-header">
+      <h2 id="documentViewerTitle">Document</h2>
+      <button
+        type="button"
+        class="document-viewer-close"
+        id="closeDocumentViewer"
+        aria-label="Close document">×</button>
+    </div>
+    <div class="document-viewer-body" id="documentViewerBody"></div>
+  </dialog>
+
+  <!-- LOGOUT CONFIRMATION -->
+  <dialog class="logout-modal" id="logoutConfirmation"
+    aria-labelledby="logoutModalTitle"
+    aria-describedby="logoutModalDescription">
+    <div class="logout-modal-content">
+      <div class="logout-modal-icon" aria-hidden="true">↪</div>
+      <h2 class="logout-modal-title" id="logoutModalTitle">Confirm Log Out</h2>
+      <p class="logout-modal-description" id="logoutModalDescription">
+        Are you sure you want to log out of your account?
+        You will need to sign in again to access the scholarship head dashboard.
+      </p>
+
+      <p class="logout-error" id="logoutError" role="alert" aria-live="assertive"></p>
+
+      <div class="logout-modal-actions">
+        <button type="button" class="logout-modal-button logout-cancel-button"
+          id="cancelLogout" autofocus>Cancel</button>
+        <button type="button" class="logout-modal-button logout-confirm-button"
+          id="confirmLogout">Yes, Log Out</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script>
+    "use strict";
+
+    /*
+      These URLs must match the routes in app.py.
+      All requests use the existing login session.
+    */
+    const API_URL = "/api/grantees";
+    const UPDATE_STATUS_URL = "/api/grantees/update-status";
+    const APPROVE_BATCH_URL = "/api/grantees/approve-batch";
+    const APPROVE_EXCEL_URL = "/api/grantees/approve-excel";
+    const EXPORT_URL = "/api/grantees/export";
+    const ANNOUNCEMENTS_URL = "/api/announcements";
+    const STAFF_API_URL = "/api/staff";
+    const LOGOUT_URL = "/admin-logout";
+
+    let grantees = [];
+    let selectedProgram = "all";
+    let isLoading = false;
+    let staffAccounts = [];
+    let staffRequestInProgress = false;
+    let bulkCount = 5;
+    let bulkBusy = false;
+    let excelBusy = false;
+    let excelApproveBusy = false;
+    let announceBusy = false;
+    let announceAudience = "All";
+
+    const tableBody = document.getElementById("granteesTableBody");
+    const searchInput = document.getElementById("granteeSearch");
+    const tableCount = document.getElementById("tableCount");
+    const bulkToggle = document.getElementById("bulkToggle");
+    const bulkPanel = document.getElementById("bulkPanel");
+    const bulkScope = document.getElementById("bulkScope");
+    const bulkCounts = document.getElementById("bulkCounts");
+    const bulkCustomCount = document.getElementById("bulkCustomCount");
+    const bulkFrom = document.getElementById("bulkFrom");
+    const bulkTo = document.getElementById("bulkTo");
+    const bulkSubmit = document.getElementById("bulkSubmit");
+    const bulkExcel = document.getElementById("bulkExcel");
+    const bulkExcelInput = document.getElementById("bulkExcelInput");
+    const bulkResult = document.getElementById("bulkResult");
+    const excelToggle = document.getElementById("excelToggle");
+    const excelPanel = document.getElementById("excelPanel");
+    const excelProgram = document.getElementById("excelProgram");
+    const excelStatus = document.getElementById("excelStatus");
+    const excelSubmit = document.getElementById("excelSubmit");
+    const excelResult = document.getElementById("excelResult");
+    const detailsDialog = document.getElementById("detailsDialog");
+    const detailsContent = document.getElementById("granteeDetails");
+    const granteesToggle = document.getElementById("granteesToggle");
+    const scholarshipSubmenu = document.getElementById("scholarshipSubmenu");
+    const notice = document.getElementById("notice");
+    const granteesView = document.getElementById("granteesView");
+    const staffButton = document.getElementById("staffButton");
+    const staffSection = document.getElementById("staffSection");
+    const announceButton = document.getElementById("announceButton");
+    const announceSection = document.getElementById("announceSection");
+    const profileButton = document.getElementById("profileButton");
+    const profileSection = document.getElementById("profileSection");
+    const announceForm = document.getElementById("announceForm");
+    const announceTitle = document.getElementById("announceTitle");
+    const announceMessage = document.getElementById("announceMessage");
+    const announceSubmit = document.getElementById("announceSubmit");
+    const announceResult = document.getElementById("announceResult");
+    const announcementList = document.getElementById("announcementList");
+    const announceAudienceButton = document.getElementById(
+      "announceAudienceButton"
+    );
+    const announceAudienceValue = document.getElementById(
+      "announceAudienceValue"
+    );
+    const announceAudienceMenu = document.getElementById(
+      "announceAudienceMenu"
+    );
+    const announceAudienceHint = document.getElementById(
+      "announceAudienceHint"
+    );
+    const announceAudienceOptions = [
+      ...document.querySelectorAll(".audience-option")
+    ];
+    const staffTableBody = document.getElementById("staffTableBody");
+    const staffSearch = document.getElementById("staffSearch");
+    const staffTableCount = document.getElementById("staffTableCount");
+    const staffTotal = document.getElementById("staffTotal");
+    const staffNotice = document.getElementById("staffNotice");
+    const addStaffForm = document.getElementById("addStaffForm");
+    const createStaffButton = document.getElementById("createStaffButton");
+
+    const scholarshipButtons = [
+      ...document.querySelectorAll(".scholarship-link")
+    ];
+
+    const logoutModal = document.getElementById("logoutConfirmation");
+    const logoutLink = document.getElementById("logoutLink");
+    const cancelLogoutButton = document.getElementById("cancelLogout");
+    const confirmLogoutButton = document.getElementById("confirmLogout");
+    const logoutError = document.getElementById("logoutError");
+
+    /* GENERAL HELPERS */
+
+    function escapeHTML(value) {
+      return String(value ?? "").replace(/[&<>"']/g, character => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#039;"
+      })[character]);
+    }
+
+    async function readResponse(response) {
+      const contentType = response.headers.get("content-type") || "";
+
+      if (contentType.includes("application/json")) {
+        return await response.json();
+      }
+
+      const text = await response.text();
+
+      if (!response.ok) {
+        throw new Error(
+          `Request failed (HTTP ${response.status}). ` +
+          "Check the server route and server console."
+        );
+      }
+
+      throw new Error(
+        "The server did not return JSON. Check whether the requested URL " +
+        "is returning an HTML page instead of an API response."
+      );
+    }
+
+    function showNotice(message, type = "error") {
+      notice.textContent = message;
+      notice.className = `notice visible ${type}`;
+    }
+
+    function clearNotice() {
+      notice.textContent = "";
+      notice.className = "notice";
+    }
+
+    function showStaffNotice(message, type = "error") {
+      staffNotice.textContent = message;
+      staffNotice.className = `notice visible ${type}`;
+    }
+
+    function clearStaffNotice() {
+      staffNotice.textContent = "";
+      staffNotice.className = "notice";
+    }
+
+    function normalizeStatus(status) {
+      const value = String(status || "Pending").trim().toLowerCase();
+
+      if (value === "approved") return "Approved";
+      if (value === "rejected") return "Rejected";
+      if (value === "eligible") return "Eligible";
+      if (value === "halted") return "Halted";
+
+      return "Pending";
+    }
+
+    /* SQLite CURRENT_TIMESTAMP is UTC: "YYYY-MM-DD HH:MM:SS". */
+    function formatDate(value) {
+      if (!value) return "—";
+
+      const date = new Date(String(value).replace(" ", "T") + "Z");
+
+      if (Number.isNaN(date.getTime())) return String(value);
+
+      return date.toLocaleString(undefined, {
+        year: "numeric",
+        month: "long",
+        day: "numeric",
+        hour: "numeric",
+        minute: "2-digit"
+      });
+    }
+
+    /*
+      Supports common response field names while keeping the
+      existing dashboard table and display unchanged.
+    */
+    function normalizeGrantee(item) {
+      return {
+        id: item.id ?? item.application_id ?? item.Ass_ID ?? item.U_ID ?? "",
+        name: item.name ?? item.full_name ?? item.student_name ?? item.U_user ?? "",
+        studentId: item.studentId ?? item.student_id ?? item.student_number ?? "",
+        age: item.age ?? item.Age ?? null,
+        dateOfBirth: item.date_of_birth ?? item.dateOfBirth ?? "",
+        program: item.program ?? item.scholarship_name ?? item.scholarship ?? item.grant_program ?? "",
+        status: normalizeStatus(item.status ?? item.application_status ?? item.U_Status ?? "Pending"),
+        schoolId: item.school_id ?? item.U_SID ?? item.email ?? item.U_Mail ?? "",
+        applicationDate: item.applicationDate ?? "",
+        details: Array.isArray(item.details) ? item.details : [],
+        documents: Array.isArray(item.documents) ? item.documents : [],
+        raw: item
+      };
+    }
+
+    function getProgramRecords() {
+      if (selectedProgram === "all") {
+        return grantees;
+      }
+
+      const target = selectedProgram.trim().toLowerCase();
+
+      return grantees.filter(item =>
+        String(item.program).trim().toLowerCase().includes(target)
+      );
+    }
+
+    function updateStatistics(records) {
+      /* Grantees are the approved applications only. */
+      document.getElementById("totalGrantees").textContent =
+        records.filter(item => item.status === "Approved").length;
+
+      /* All applications: Pending, Approved and Rejected. */
+      document.getElementById("totalApplications").textContent =
+        records.length;
+
+      /* Still awaiting the admin's decision: Pending and Eligible. */
+      document.getElementById("pendingGrantees").textContent =
+        records.filter(item =>
+          item.status === "Pending" || item.status === "Eligible"
+        ).length;
+    }
+
+    function getStatusClass(status) {
+      if (status === "Approved") return "status-approved";
+      if (status === "Rejected") return "status-rejected";
+      if (status === "Eligible") return "status-eligible";
+      if (status === "Halted") return "status-halted";
+      if (status === "Incomplete") return "status-incomplete";
+      return "status-pending";
+    }
+
+    /*
+      Which actions the admin gets depends on the application's status:
+        Pending   - Reject only (a worker must mark it Eligible first)
+        Eligible  - Approve or Reject
+        Approved  - Halt the scholarship
+        Rejected / Halted - nothing further
+    */
+    function renderActions(item) {
+      const id = escapeHTML(item.id);
+
+      if (item.status === "Approved") {
+        return `
+          <div class="action-buttons">
+            <button type="button"
+              class="action-button halt-button"
+              data-action="halt"
+              data-grantee-id="${id}"
+              ${isLoading ? "disabled" : ""}>
+              Halt Scholarship
+            </button>
+          </div>`;
+      }
+
+      if (item.status === "Rejected" || item.status === "Halted") {
+        return `<span class="no-actions">No actions available</span>`;
+      }
+
+      const canApprove = item.status === "Eligible";
+
+      return `
+        <div class="action-buttons">
+          <button type="button"
+            class="action-button approve-button"
+            data-action="approve"
+            data-grantee-id="${id}"
+            ${canApprove
+              ? ""
+              : 'title="A worker must mark this application as Eligible before it can be approved."'}
+            ${isLoading || !canApprove ? "disabled" : ""}>
+            Approve
+          </button>
+          <button type="button"
+            class="action-button reject-button"
+            data-action="reject"
+            data-grantee-id="${id}"
+            ${isLoading ? "disabled" : ""}>
+            Reject
+          </button>
+        </div>`;
+    }
+
+    /* GRANTEE TABLE */
+
+    function renderGrantees() {
+      tableBody.classList.toggle("is-busy", isLoading);
+
+      const query = searchInput.value.trim().toLowerCase();
+      const programRecords = getProgramRecords();
+
+      const filteredRecords = programRecords.filter(item =>
+        String(item.name).toLowerCase().includes(query) ||
+        String(item.studentId).toLowerCase().includes(query) ||
+        String(item.program).toLowerCase().includes(query) ||
+        String(item.status).toLowerCase().includes(query) ||
+        String(item.schoolId).toLowerCase().includes(query)
+      );
+
+      if (filteredRecords.length === 0) {
+        tableBody.innerHTML = `
+          <tr>
+            <td colspan="7" class="empty-row">${
+              grantees.length === 0
+                ? "No grantee records were returned by the database."
+                : "No grantee records found for this selection."
+            }</td>
+          </tr>`;
+      } else {
+        tableBody.innerHTML = filteredRecords.map((item, index) => `
+          <tr>
+            <td>${index + 1}</td>
+            <td class="student-name">${escapeHTML(item.name)}</td>
+            <td>${escapeHTML(item.studentId)}</td>
+            <td>${escapeHTML(item.program)}</td>
+            <td>
+              <span class="status ${getStatusClass(item.status)}">
+                ${escapeHTML(item.status)}
+              </span>
+            </td>
+            <td>${renderActions(item)}</td>
+            <td>
+              <button type="button" class="view-button"
+                data-view-id="${escapeHTML(item.id)}">View</button>
+            </td>
+          </tr>
+        `).join("");
+      }
+
+      tableCount.textContent =
+        `Showing ${filteredRecords.length} of ${programRecords.length} applications`;
+
+      updateStatistics(programRecords);
+    }
+
+    async function loadGrantees() {
+      tableBody.innerHTML = `
+        <tr>
+          <td colspan="7" class="empty-row">Loading records from the database...</td>
+        </tr>`;
+
+      try {
+        const response = await fetch(API_URL, {
+          method: "GET",
+          credentials: "same-origin",
+          headers: { Accept: "application/json" },
+          cache: "no-store"
+        });
+
+        const data = await readResponse(response);
+
+        if (!response.ok) {
+          throw new Error(data.error || data.message || "Unable to load grantees.");
+        }
+
+        const records = Array.isArray(data)
+          ? data
+          : data.grantees ?? data.records ?? data.applications;
+
+        if (!Array.isArray(records)) {
+          throw new Error(
+            "The grantee API must return an array of records, " +
+            "or an object containing grantees, records, or applications."
+          );
+        }
+
+        grantees = records.map(normalizeGrantee);
+        clearNotice();
+        renderGrantees();
+      } catch (error) {
+        grantees = [];
+        renderGrantees();
+        showNotice(
+          `${error.message} Check the /api/grantees route in app.py.`,
+          "error"
+        );
+      }
+    }
+
+    async function updateGranteeStatus(id, newStatus) {
+      const grantee = grantees.find(
+        item => String(item.id) === String(id)
+      );
+
+      if (!grantee) {
+        showNotice("The selected application could not be found.");
+        return;
+      }
+
+      if (!["Approved", "Rejected", "Halted"].includes(newStatus)) {
+        showNotice("Invalid application status.");
+        return;
+      }
+
+      const question = newStatus === "Halted"
+        ? "Halt the scholarship of this grantee? They will no longer be " +
+          "a grantee of this program."
+        : `Are you sure you want to ${newStatus === "Approved" ? "approve" : "reject"} this application?`;
+
+      const confirmed = window.confirm(
+        `${question}\n\n${grantee.name}\n${grantee.program}`
+      );
+
+      if (!confirmed) return;
+
+      clearNotice();
+      isLoading = true;
+      renderGrantees();
+
+      try {
+        const response = await fetch(UPDATE_STATUS_URL, {
+          method: "POST",
+          credentials: "same-origin",
+          headers: {
+            "Content-Type": "application/json",
+            Accept: "application/json"
+          },
+          body: JSON.stringify({
+            id: grantee.id,
+            status: newStatus
+          })
+        });
+
+        const result = await readResponse(response);
+
+        if (!response.ok || result.success === false) {
+          throw new Error(
+            result.error ||
+            result.message ||
+            `Unable to save the application status (HTTP ${response.status}).`
+          );
+        }
+
+        /*
+          Update the displayed data only after the server confirms success.
+          Reloading ensures the displayed status reflects the database.
+        */
+        await loadGrantees();
+
+        showNotice(
+          result.message ||
+          `Application for ${grantee.name} was ${newStatus.toLowerCase()} successfully.`,
+          "success"
+        );
+      } catch (error) {
+        showNotice(error.message, "error");
+      } finally {
+        isLoading = false;
+        renderGrantees();
+      }
+    }
+
+    /* DASHBOARD NAVIGATION */
+
+    function switchDashboardView(view) {
+      const showStaff = view === "staff";
+      const showAnnounce = view === "announcement";
+      const showProfile = view === "profile";
+
+      granteesView.hidden = showStaff || showAnnounce || showProfile;
+      staffSection.hidden = !showStaff;
+      announceSection.hidden = !showAnnounce;
+      profileSection.hidden = !showProfile;
+
+      staffButton.setAttribute("aria-pressed", String(showStaff));
+      announceButton.setAttribute("aria-pressed", String(showAnnounce));
+      profileButton.setAttribute("aria-pressed", String(showProfile));
+
+      if (showStaff || showAnnounce || showProfile) {
+        granteesToggle.setAttribute("aria-expanded", "false");
+        scholarshipSubmenu.hidden = true;
+        scholarshipSubmenu.classList.remove("open");
+      }
+
+      if (showStaff) {
+        loadStaffAccounts();
+      } else if (showAnnounce) {
+        loadAnnouncements();
+      } else if (showProfile) {
+        loadAccountProfile();
+      } else {
+        clearNotice();
+        renderGrantees();
+      }
+    }
+
+    granteesToggle.addEventListener("click", () => {
+      switchDashboardView("grantees");
+
+      const expanded =
+        granteesToggle.getAttribute("aria-expanded") === "true";
+
+      granteesToggle.setAttribute("aria-expanded", String(!expanded));
+      scholarshipSubmenu.hidden = expanded;
+      scholarshipSubmenu.classList.toggle("open", !expanded);
+    });
+
+    staffButton.addEventListener("click", () => {
+      switchDashboardView("staff");
+    });
+
+    profileButton.addEventListener("click", () => {
+      switchDashboardView("profile");
+    });
+
+    /* PROFILE */
+
+    const acct = {
+      roleBadge: document.getElementById("acctRoleBadge"),
+      name: document.getElementById("acctIdentityName"),
+      meta: document.getElementById("acctIdentityMeta"),
+      error: document.getElementById("acctLoadError"),
+      form: document.getElementById("acctPasswordForm"),
+      notice: document.getElementById("acctPasswordNotice"),
+      message: document.getElementById("acctPasswordMessage"),
+      help: document.getElementById("acctPasswordHelp"),
+      submit: document.getElementById("acctSubmitPassword"),
+      oldPassword: document.getElementById("acctOldPassword"),
+      newPassword: document.getElementById("acctNewPassword"),
+      confirmPassword: document.getElementById("acctConfirmPassword")
+    };
+
+    const acctFields = {
+      fullName: document.getElementById("acctFullName"),
+      schoolId: document.getElementById("acctSchoolId"),
+      role: document.getElementById("acctRole"),
+      status: document.getElementById("acctStatus"),
+      sex: document.getElementById("acctSex"),
+      dob: document.getElementById("acctDob"),
+      address: document.getElementById("acctAddress"),
+      contact: document.getElementById("acctContact"),
+      gmail: document.getElementById("acctGmail")
+    };
+
+    let accountProfile = null;
+    let accountLoaded = false;
+    let accountLoading = false;
+
+    function setAcctField(input, value) {
+      const text = String(value || "").trim();
+
+      input.value = text;
+      input.title = text;
+    }
+
+    function showAcctMessage(text, type) {
+      if (!text) {
+        acct.message.hidden = true;
+        acct.message.textContent = "";
+        return;
+      }
+
+      acct.message.textContent = text;
+      acct.message.classList.toggle("is-error", type === "error");
+      acct.message.classList.toggle("is-success", type === "success");
+      acct.message.hidden = false;
+    }
+
+    function fillAccountProfile(data) {
+      setAcctField(acctFields.fullName, data.fullName || "Not on record");
+      setAcctField(acctFields.schoolId, data.schoolId || "Not on record");
+      setAcctField(acctFields.role, data.role || "");
+      setAcctField(acctFields.status, data.status || "");
+      setAcctField(acctFields.sex, data.sex || "Not on record");
+      setAcctField(acctFields.dob, data.dateOfBirth || "Not on record");
+      setAcctField(acctFields.address, data.address || "Not on record");
+      setAcctField(acctFields.contact, data.contact || "Not on record");
+      setAcctField(acctFields.gmail, data.gmail || "Not on record");
+
+      acct.roleBadge.textContent = data.role || "Account";
+      acct.name.textContent =
+        data.fullName || data.schoolId || "Portal Account";
+      acct.meta.textContent = [data.role, data.schoolId]
+        .filter(Boolean)
+        .join("  \u00b7  ");
+
+      acct.form.hidden = !data.canChangePassword;
+      acct.help.hidden = !data.canChangePassword;
+
+      if (data.passwordNotice) {
+        acct.notice.textContent = data.passwordNotice;
+        acct.notice.hidden = false;
+      } else {
+        acct.notice.hidden = true;
+      }
+    }
+
+    async function loadAccountProfile() {
+      if (accountLoaded || accountLoading) return;
+      accountLoading = true;
+
+      try {
+        const response = await fetch("/api/profile", {
+          credentials: "same-origin",
+          headers: { Accept: "application/json" },
+          cache: "no-store"
+        });
+
+        if (response.status === 401) {
+          window.location.replace("/");
+          return;
+        }
+
+        const data = await response.json().catch(() => ({}));
+
+        if (!response.ok) {
+          throw new Error(data.error || "Could not load your profile.");
+        }
+
+        accountProfile = data;
+        accountLoaded = true;
+        fillAccountProfile(data);
+      } catch (error) {
+        acct.name.textContent = "Profile unavailable";
+        acct.error.textContent =
+          error.message ||
+          "Could not load your profile. Refresh the page to try again.";
+        acct.error.hidden = false;
+      } finally {
+        accountLoading = false;
+      }
+    }
+
+    acct.form.addEventListener("submit", async event => {
+      event.preventDefault();
+
+      if (!accountProfile || !accountProfile.canChangePassword) {
+        return;
+      }
+
+      acct.submit.disabled = true;
+      showAcctMessage("", "");
+
+      try {
+        const response = await fetch("/api/profile/password", {
+          method: "POST",
+          credentials: "same-origin",
+          headers: {
+            "Content-Type": "application/json",
+            Accept: "application/json"
+          },
+          body: JSON.stringify({
+            old_password: acct.oldPassword.value,
+            new_password: acct.newPassword.value,
+            confirm_password: acct.confirmPassword.value
+          })
+        });
+
+        const data = await response.json().catch(() => ({}));
+
+        if (response.status === 401) {
+          window.location.replace("/");
+          return;
+        }
+
+        if (!response.ok) {
+          showAcctMessage(
+            data.error || "Could not change your password.",
+            "error"
+          );
+          return;
+        }
+
+        acct.form.reset();
+        showAcctMessage(
+          data.message || "Password updated successfully.",
+          "success"
+        );
+      } catch (error) {
+        showAcctMessage("Could not change your password. Try again.", "error");
+      } finally {
+        acct.submit.disabled = false;
+      }
+    });
+
+    /* ANNOUNCEMENTS */
+
+    function setAnnounceResult(message, tone) {
+      announceResult.textContent = message;
+      announceResult.className = "bulk-result" + (tone ? " " + tone : "");
+    }
+
+    function closeAnnounceAudienceMenu() {
+      announceAudienceButton.setAttribute("aria-expanded", "false");
+      announceAudienceMenu.hidden = true;
+    }
+
+    function setAnnounceAudience(value) {
+      announceAudience = value;
+      announceAudienceValue.textContent = value;
+      announceAudienceHint.textContent = value === "All"
+        ? "Every student sees this, including those who have not applied " +
+          "yet."
+        : `Only students with a ${value} application see this.`;
+
+      announceAudienceOptions.forEach(option => {
+        option.setAttribute(
+          "aria-selected",
+          String(option.dataset.audience === value)
+        );
+      });
+
+      closeAnnounceAudienceMenu();
+    }
+
+    function toggleAnnounceAudienceMenu() {
+      const expanded =
+        announceAudienceButton.getAttribute("aria-expanded") === "true";
+
+      announceAudienceButton.setAttribute(
+        "aria-expanded",
+        String(!expanded)
+      );
+      announceAudienceMenu.hidden = expanded;
+    }
+
+    function formatAnnouncementDate(value) {
+      const parsed = new Date(String(value || "").replace(" ", "T"));
+
+      if (Number.isNaN(parsed.getTime())) return String(value || "");
+
+      return parsed.toLocaleString([], {
+        dateStyle: "medium",
+        timeStyle: "short"
+      });
+    }
+
+    function renderAnnouncements(items) {
+      announcementList.innerHTML = "";
+
+      if (!items.length) {
+        const empty = document.createElement("p");
+        empty.className = "announcement-empty";
+        empty.textContent = "No announcements posted yet.";
+        announcementList.appendChild(empty);
+        return;
+      }
+
+      items.forEach(item => {
+        const card = document.createElement("article");
+        card.className = "announcement-item";
+
+        const title = document.createElement("h3");
+        title.textContent = item.title;
+
+        const meta = document.createElement("p");
+        meta.className = "announcement-meta";
+        meta.textContent =
+          `${item.author || "Admin"} · ` +
+          formatAnnouncementDate(item.createdAt);
+
+        const audienceTag = document.createElement("span");
+        audienceTag.className = "announcement-audience";
+        audienceTag.textContent = item.audience || "All";
+        meta.appendChild(audienceTag);
+
+        const body = document.createElement("p");
+        body.className = "announcement-body";
+        body.textContent = item.body;
+
+        card.appendChild(title);
+        card.appendChild(meta);
+        card.appendChild(body);
+        announcementList.appendChild(card);
+      });
+    }
+
+    async function loadAnnouncements() {
+      try {
+        const response = await fetch(ANNOUNCEMENTS_URL, {
+          credentials: "same-origin",
+          headers: { Accept: "application/json" },
+          cache: "no-store"
+        });
+
+        const result = await readResponse(response);
+
+        if (!response.ok) {
+          throw new Error(
+            result.error || "Could not load announcements."
+          );
+        }
+
+        renderAnnouncements(result.announcements || []);
+      } catch (error) {
+        announcementList.innerHTML = "";
+
+        const empty = document.createElement("p");
+        empty.className = "announcement-empty";
+        empty.textContent = error.message;
+        announcementList.appendChild(empty);
+      }
+    }
+
+    announceButton.addEventListener("click", () => {
+      switchDashboardView("announcement");
+    });
+
+    announceAudienceButton.addEventListener(
+      "click",
+      toggleAnnounceAudienceMenu
+    );
+
+    announceAudienceOptions.forEach(option => {
+      option.addEventListener("click", () => {
+        setAnnounceAudience(option.dataset.audience);
+        announceAudienceButton.focus();
+      });
+    });
+
+    announceAudienceMenu.addEventListener("keydown", event => {
+      if (event.key === "Escape") {
+        closeAnnounceAudienceMenu();
+        announceAudienceButton.focus();
+      }
+    });
+
+    document.addEventListener("click", event => {
+      if (
+        !announceAudienceMenu.hidden &&
+        !announceAudienceMenu.contains(event.target) &&
+        !announceAudienceButton.contains(event.target)
+      ) {
+        closeAnnounceAudienceMenu();
+      }
+    });
+
+    announceForm.addEventListener("submit", async event => {
+      event.preventDefault();
+
+      if (announceBusy) return;
+
+      const title = announceTitle.value.trim();
+      const message = announceMessage.value.trim();
+
+      if (!title || !message) {
+        setAnnounceResult("Enter both a title and a message.", "error");
+        return;
+      }
+
+      announceBusy = true;
+      announceSubmit.disabled = true;
+      announceSubmit.textContent = "Posting...";
+      setAnnounceResult("", "");
+
+      try {
+        const response = await fetch(ANNOUNCEMENTS_URL, {
+          method: "POST",
+          credentials: "same-origin",
+          headers: {
+            "Content-Type": "application/json",
+            Accept: "application/json"
+          },
+          body: JSON.stringify({ title, message, audience: announceAudience })
+        });
+
+        const result = await readResponse(response);
+
+        if (!response.ok || result.success === false) {
+          throw new Error(
+            result.error ||
+            `Unable to post the announcement (HTTP ${response.status}).`
+          );
+        }
+
+        announceForm.reset();
+        setAnnounceAudience("All");
+        setAnnounceResult("Announcement posted.", "success");
+        await loadAnnouncements();
+      } catch (error) {
+        setAnnounceResult(error.message, "error");
+      } finally {
+        announceBusy = false;
+        announceSubmit.disabled = false;
+        announceSubmit.textContent = "Post Announcement";
+      }
+    });
+
+    scholarshipButtons.forEach(button => {
+      button.addEventListener("click", () => {
+        selectedProgram = button.dataset.program;
+
+        scholarshipButtons.forEach(item => {
+          item.classList.toggle("active", item === button);
+        });
+
+        const title = selectedProgram === "all"
+          ? "All Grantees"
+          : button.textContent.trim();
+
+        document.getElementById("granteePanelTitle").textContent = title;
+
+        document.getElementById("panelDescription").textContent =
+          selectedProgram === "all"
+            ? "Review applications and update their statuses."
+            : `Review and update applications for ${title}.`;
+
+        searchInput.value = "";
+        clearNotice();
+        updateBulkScope();
+        renderGrantees();
+      });
+    });
+
+    searchInput.addEventListener("input", renderGrantees);
+
+    /* BULK APPROVAL (earliest applications first) */
+
+    function setBulkResult(message, tone) {
+      bulkResult.textContent = message;
+      bulkResult.className = "bulk-result" + (tone ? " " + tone : "");
+    }
+
+    function updateBulkScope() {
+      const allGrantees = selectedProgram === "all";
+
+      excelToggle.hidden = !allGrantees;
+
+      if (!allGrantees) {
+        excelToggle.setAttribute("aria-expanded", "false");
+        excelPanel.hidden = true;
+        setExcelResult("", "");
+      }
+
+      if (allGrantees) {
+        bulkToggle.hidden = true;
+        bulkToggle.setAttribute("aria-expanded", "false");
+        bulkPanel.hidden = true;
+        setBulkResult("", "");
+        return;
+      }
+
+      bulkToggle.hidden = false;
+      bulkScope.textContent = "Applies to: " + selectedProgram;
+      bulkExcel.hidden = selectedProgram !== "UniFAST Scholarship";
+    }
+
+    bulkToggle.addEventListener("click", () => {
+      const expanded = bulkToggle.getAttribute("aria-expanded") === "true";
+
+      bulkToggle.setAttribute("aria-expanded", String(!expanded));
+      bulkPanel.hidden = expanded;
+    });
+
+    bulkCounts.addEventListener("click", event => {
+      const button = event.target.closest(".bulk-count");
+
+      if (!button) return;
+
+      bulkCounts.querySelectorAll(".bulk-count").forEach(item => {
+        item.classList.toggle("active", item === button);
+      });
+
+      if (button.dataset.count === "custom") {
+        bulkCount = "custom";
+        bulkCustomCount.hidden = false;
+        bulkCustomCount.focus();
+      } else {
+        bulkCount = Number(button.dataset.count);
+        bulkCustomCount.hidden = true;
+        bulkCustomCount.value = "";
+      }
+
+      setBulkResult("", "");
+    });
+
+    /* EXCEL EXPORT (All Grantees only) */
+
+    function setExcelResult(message, tone) {
+      excelResult.textContent = message;
+      excelResult.className = "bulk-result" + (tone ? " " + tone : "");
+    }
+
+    excelToggle.addEventListener("click", () => {
+      const expanded = excelToggle.getAttribute("aria-expanded") === "true";
+
+      excelToggle.setAttribute("aria-expanded", String(!expanded));
+      excelPanel.hidden = expanded;
+      setExcelResult("", "");
+    });
+
+    function downloadBlob(blob, filename) {
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+
+      link.href = url;
+      link.download = filename;
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    async function generateExcel() {
+      if (excelBusy) return;
+
+      excelBusy = true;
+      excelSubmit.disabled = true;
+      setExcelResult("Generating...", "");
+
+      try {
+        const response = await fetch(EXPORT_URL, {
+          method: "POST",
+          credentials: "same-origin",
+          headers: {
+            "Content-Type": "application/x-www-form-urlencoded",
+            Accept: "application/json"
+          },
+          body: new URLSearchParams({
+            program: excelProgram.value,
+            status: excelStatus.value
+          })
+        });
+
+        if (!response.ok) {
+          const data = await response.json().catch(() => ({}));
+          throw new Error(
+            data.error || `Request failed (HTTP ${response.status}).`
+          );
+        }
+
+        const blob = await response.blob();
+        const disposition = response.headers.get("Content-Disposition") || "";
+        const match = disposition.match(/filename="([^"]+)"/);
+        const filename = match ? match[1] : "SCC_Grantee_List.xlsx";
+        const count = response.headers.get("X-Record-Count") || "";
+
+        downloadBlob(blob, filename);
+
+        setExcelResult(
+          `Generated ${count || "the"} record${count === "1" ? "" : "s"}.`,
+          "success"
+        );
+      } catch (error) {
+        setExcelResult(error.message, "error");
+      } finally {
+        excelBusy = false;
+        excelSubmit.disabled = false;
+      }
+    }
+
+    excelSubmit.addEventListener("click", generateExcel);
+
+    async function approveMultiple() {
+      if (bulkBusy) return;
+
+      const count = bulkCount === "custom"
+        ? Number(bulkCustomCount.value)
+        : bulkCount;
+
+      if (!Number.isInteger(count) || count < 1 || count > 1000) {
+        setBulkResult("Enter a whole number between 1 and 1000.", "error");
+        return;
+      }
+
+      if (bulkFrom.value && bulkTo.value && bulkFrom.value > bulkTo.value) {
+        setBulkResult("The start date cannot be after the end date.", "error");
+        return;
+      }
+
+      bulkBusy = true;
+      bulkSubmit.disabled = true;
+      bulkSubmit.textContent = "Approving...";
+      setBulkResult("", "");
+
+      try {
+        const response = await fetch(APPROVE_BATCH_URL, {
+          method: "POST",
+          credentials: "same-origin",
+          headers: {
+            "Content-Type": "application/json",
+            Accept: "application/json"
+          },
+          body: JSON.stringify({
+            program: selectedProgram,
+            count,
+            from: bulkFrom.value,
+            to: bulkTo.value
+          })
+        });
+
+        const result = await readResponse(response);
+
+        if (!response.ok || result.success === false) {
+          throw new Error(
+            result.error ||
+            result.message ||
+            `Unable to approve applications (HTTP ${response.status}).`
+          );
+        }
+
+        await loadGrantees();
+
+        setBulkResult(
+          `Approved ${result.approved} application` +
+          `${result.approved === 1 ? "" : "s"}. ` +
+          `${result.remainingPending} still pending in this span.`,
+          "success"
+        );
+
+        showNotice(
+          `Approved ${result.approved} application` +
+          `${result.approved === 1 ? "" : "s"} for ` +
+          `${selectedProgram === "all" ? "All Grantees" : selectedProgram}.`,
+          "success"
+        );
+      } catch (error) {
+        setBulkResult(error.message, "error");
+      } finally {
+        bulkBusy = false;
+        bulkSubmit.disabled = false;
+        bulkSubmit.textContent = "Approve Applications";
+      }
+    }
+
+    bulkSubmit.addEventListener("click", approveMultiple);
+
+    /* EXCEL BASED APPROVE (UniFAST) */
+
+    function readFileAsBase64(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+
+        reader.onload = () => {
+          const url = String(reader.result || "");
+          const comma = url.indexOf(",");
+
+          if (comma === -1) {
+            reject(new Error("The file could not be read."));
+            return;
+          }
+
+          resolve(url.slice(comma + 1));
+        };
+
+        reader.onerror = () => {
+          reject(new Error("The file could not be read."));
+        };
+
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function setExcelApproveBusy(active) {
+      excelApproveBusy = active;
+      bulkExcel.disabled = active;
+      bulkExcel.textContent = active
+        ? "Approving..."
+        : "Excel Based Approve";
+      bulkSubmit.disabled = active || bulkBusy;
+    }
+
+    async function approveFromExcel(file) {
+      if (excelApproveBusy || bulkBusy) return;
+
+      if (!/\.xlsx$/i.test(file.name || "")) {
+        setBulkResult("Choose an .xlsx workbook.", "error");
+        return;
+      }
+
+      if (file.size > 5 * 1024 * 1024) {
+        setBulkResult("That workbook is larger than 5 MB.", "error");
+        return;
+      }
+
+      const program = selectedProgram;
+
+      setExcelApproveBusy(true);
+      setBulkResult("Reading the workbook...", "");
+
+      try {
+        const data = await readFileAsBase64(file);
+
+        const response = await fetch(APPROVE_EXCEL_URL, {
+          method: "POST",
+          credentials: "same-origin",
+          headers: {
+            "Content-Type": "application/json",
+            Accept: "application/json"
+          },
+          body: JSON.stringify({
+            program,
+            filename: file.name,
+            data
+          })
+        });
+
+        const result = await readResponse(response);
+
+        if (!response.ok || result.success === false) {
+          throw new Error(
+            result.error ||
+            result.message ||
+            `Unable to approve applications (HTTP ${response.status}).`
+          );
+        }
+
+        await loadGrantees();
+        setBulkResult(result.message, "success");
+        showNotice(result.message, "success");
+      } catch (error) {
+        setBulkResult(error.message, "error");
+      } finally {
+        setExcelApproveBusy(false);
+        bulkExcelInput.value = "";
+      }
+    }
+
+    bulkExcel.addEventListener("click", () => {
+      if (excelApproveBusy || bulkBusy) return;
+
+      bulkExcelInput.value = "";
+      bulkExcelInput.click();
+    });
+
+    bulkExcelInput.addEventListener("change", () => {
+      const file = bulkExcelInput.files && bulkExcelInput.files[0];
+
+      if (file) approveFromExcel(file);
+    });
+
+    updateBulkScope();
+
+    /* GRANTEE ACTIONS AND DETAILS */
+
+    tableBody.addEventListener("click", async event => {
+      const actionButton = event.target.closest("[data-action]");
+
+      if (actionButton) {
+        if (actionButton.disabled || isLoading) return;
+
+        const newStatus = {
+          approve: "Approved",
+          reject: "Rejected",
+          halt: "Halted"
+        }[actionButton.dataset.action];
+
+        await updateGranteeStatus(
+          actionButton.dataset.granteeId,
+          newStatus
+        );
+
+        return;
+      }
+
+      const viewButton = event.target.closest("[data-view-id]");
+      if (!viewButton) return;
+
+      const grantee = grantees.find(
+        item => String(item.id) === String(viewButton.dataset.viewId)
+      );
+
+      if (!grantee) return;
+
+      const extraRows = grantee.details.map(item => `
+        <p><strong>${escapeHTML(item.label)}:</strong> ${escapeHTML(item.value)}</p>
+      `).join("");
+
+      const documentRows = grantee.documents.length
+        ? grantee.documents.map(item => `
+            <p><strong>${escapeHTML(item.label)}:</strong>
+              <a
+                class="document-link"
+                href="${escapeHTML(item.url)}"
+                data-document-label="${escapeHTML(item.label)}"
+                target="_blank"
+                rel="noopener">Open document</a></p>
+          `).join("")
+        : '<p class="document-empty">No documents were attached.</p>';
+
+      detailsContent.innerHTML = `
+        <p><strong>Student Name:</strong> ${escapeHTML(grantee.name)}</p>
+        <p><strong>Student ID:</strong> ${escapeHTML(grantee.studentId)}</p>
+        <p><strong>Age:</strong> ${escapeHTML(grantee.age != null ? `${grantee.age} years old` : "—")}</p>
+        <p><strong>Grant Program:</strong> ${escapeHTML(grantee.program)}</p>
+        <p><strong>Application Status:</strong> ${escapeHTML(grantee.status)}</p>
+        <p><strong>Date Submitted:</strong> ${escapeHTML(formatDate(grantee.applicationDate))}</p>
+        ${extraRows}
+        <p class="details-heading">Submitted Documents</p>
+        ${documentRows}
+      `;
+
+      detailsDialog.showModal();
+    });
+
+    document.getElementById("closeDialog").addEventListener("click", () => {
+      detailsDialog.close();
+    });
+
+    detailsDialog.addEventListener("click", event => {
+      if (event.target === detailsDialog) {
+        detailsDialog.close();
+      }
+    });
+
+    /* Open uploaded documents in an overlay instead of a new tab. */
+    const documentViewer = document.getElementById("documentViewer");
+    const documentViewerBody = document.getElementById("documentViewerBody");
+    const documentViewerTitle = document.getElementById("documentViewerTitle");
+
+    function openDocumentViewer(url, label) {
+      if (!/^\/Images\/Application_Images\//.test(url)) return;
+
+      documentViewerBody.replaceChildren();
+
+      const isPdf = /\.pdf$/i.test(url);
+      const frame = document.createElement(isPdf ? "iframe" : "img");
+
+      frame.src = url;
+
+      if (isPdf) {
+        frame.title = label;
+      } else {
+        frame.alt = label;
+      }
+
+      documentViewerTitle.textContent = label;
+      documentViewerBody.appendChild(frame);
+
+      if (!documentViewer.open) {
+        documentViewer.showModal();
+      }
+    }
+
+    detailsContent.addEventListener("click", event => {
+      const link = event.target.closest(".document-link");
+
+      if (!link) return;
+
+      event.preventDefault();
+
+      openDocumentViewer(
+        link.getAttribute("href"),
+        link.dataset.documentLabel || "Document"
+      );
+    });
+
+    function closeDocumentOverlay() {
+      if (documentViewer.open) {
+        documentViewer.close();
+      }
+
+      documentViewerBody.replaceChildren();
+    }
+
+    document.getElementById("closeDocumentViewer").addEventListener(
+      "click",
+      closeDocumentOverlay
+    );
+
+    documentViewer.addEventListener("click", event => {
+      if (event.target === documentViewer) {
+        closeDocumentOverlay();
+      }
+    });
+
+    documentViewer.addEventListener("cancel", () => {
+      documentViewerBody.replaceChildren();
+    });
+
+    /* STAFF ACCOUNTS */
+
+    function staffWorkerId(staff) {
+      return staff.school_id ?? staff.U_SID ?? staff.email ?? staff.U_Mail ?? "";
+    }
+
+    async function loadStaffAccounts() {
+      if (staffRequestInProgress) return;
+
+      staffRequestInProgress = true;
+
+      staffTableBody.innerHTML = `
+        <tr><td colspan="4" class="empty-row">Loading staff accounts...</td></tr>`;
+
+      try {
+        const response = await fetch(STAFF_API_URL, {
+          method: "GET",
+          credentials: "same-origin",
+          headers: { Accept: "application/json" },
+          cache: "no-store"
+        });
+
+        const data = await readResponse(response);
+
+        if (!response.ok) {
+          throw new Error(
+            data.error ||
+            data.message ||
+            `Unable to load staff accounts (HTTP ${response.status}).`
+          );
+        }
+
+        const records = Array.isArray(data)
+          ? data
+          : data.staff ?? data.accounts ?? data.records;
+
+        if (!Array.isArray(records)) {
+          throw new Error(
+            "The staff API must return an array or an object containing staff accounts."
+          );
+        }
+
+        staffAccounts = records;
+        renderStaffAccounts();
+        clearStaffNotice();
+      } catch (error) {
+        staffAccounts = [];
+        renderStaffAccounts();
+
+        showStaffNotice(
+          `${error.message} Check the /api/staff route in app.py.`,
+          "error"
+        );
+      } finally {
+        staffRequestInProgress = false;
+      }
+    }
+
+    function renderStaffAccounts() {
+      const query = staffSearch.value.trim().toLowerCase();
+
+      const filtered = staffAccounts.filter(staff => {
+        const workerId = staffWorkerId(staff);
+        const id = staff.U_ID ?? staff.id ?? "";
+
+        return String(workerId).toLowerCase().includes(query) ||
+          String(id).toLowerCase().includes(query);
+      });
+
+      staffTotal.textContent = staffAccounts.length;
+
+      if (filtered.length === 0) {
+        staffTableBody.innerHTML = `
+          <tr>
+            <td colspan="4" class="empty-row">${
+              staffAccounts.length === 0
+                ? "No staff accounts found."
+                : "No matching staff accounts."
+            }</td>
+          </tr>`;
+      } else {
+        staffTableBody.innerHTML = filtered.map((staff, index) => {
+          const id = staff.U_ID ?? staff.id ?? "";
+          const workerId = staffWorkerId(staff);
+
+          return `
+            <tr>
+              <td>${index + 1}</td>
+              <td>${escapeHTML(id)}</td>
+              <td>${escapeHTML(workerId)}</td>
+              <td><span class="status status-approved">Staff</span></td>
+            </tr>
+          `;
+        }).join("");
+      }
+
+      staffTableCount.textContent =
+        `Showing ${filtered.length} of ${staffAccounts.length} staff members`;
+    }
+
+    staffSearch.addEventListener("input", renderStaffAccounts);
+
+    addStaffForm.addEventListener("submit", async event => {
+      event.preventDefault();
+
+      if (!addStaffForm.reportValidity()) return;
+
+      const workerId = document
+        .getElementById("staffWorkerId")
+        .value.trim()
+        .toUpperCase();
+      const password = document.getElementById("staffPassword").value;
+
+      if (!/^[A-Za-z0-9][A-Za-z0-9-]{2,31}$/.test(workerId)) {
+        showStaffNotice(
+          "Enter a valid ID (3-32 letters, numbers, or hyphens).",
+          "error"
+        );
+        return;
+      }
+
+      if (!password.trim()) {
+        showStaffNotice("Please enter a password.", "error");
+        return;
+      }
+
+      createStaffButton.disabled = true;
+      createStaffButton.textContent = "Creating Account...";
+      clearStaffNotice();
+
+      try {
+        const response = await fetch(STAFF_API_URL, {
+          method: "POST",
+          credentials: "same-origin",
+          headers: {
+            "Content-Type": "application/json",
+            Accept: "application/json"
+          },
+          body: JSON.stringify({
+            school_id: workerId,
+            password: password
+          })
+        });
+
+        const result = await readResponse(response);
+
+        if (!response.ok || result.success === false) {
+          throw new Error(
+            result.error ||
+            result.message ||
+            `Could not create the staff account (HTTP ${response.status}).`
+          );
+        }
+
+        addStaffForm.reset();
+
+        /*
+          Refresh the table after successful creation so the new account
+          appears using the data returned by the database.
+        */
+        await loadStaffAccounts();
+
+        showStaffNotice(
+          result.message || "Staff account created successfully.",
+          "success"
+        );
+      } catch (error) {
+        showStaffNotice(error.message, "error");
+      } finally {
+        createStaffButton.disabled = false;
+        createStaffButton.textContent = "Create Staff Account";
+      }
+    });
+
+    /* LOGOUT CONFIRMATION */
+
+    function openLogoutModal() {
+      logoutError.textContent = "";
+      logoutError.classList.remove("visible");
+      confirmLogoutButton.disabled = false;
+      confirmLogoutButton.textContent = "Yes, Log Out";
+
+      if (typeof logoutModal.showModal === "function") {
+        logoutModal.showModal();
+        cancelLogoutButton.focus();
+      } else if (window.confirm("Are you sure you want to log out?")) {
+        performLogout();
+      }
+    }
+
+    logoutLink.addEventListener("click", event => {
+      event.preventDefault();
+      openLogoutModal();
+    });
+
+    cancelLogoutButton.addEventListener("click", () => {
+      logoutModal.close();
+    });
+
+    logoutModal.addEventListener("click", event => {
+      if (event.target === logoutModal) {
+        logoutModal.close();
+      }
+    });
+
+    async function performLogout() {
+      confirmLogoutButton.disabled = true;
+      confirmLogoutButton.textContent = "Logging Out...";
+      logoutError.textContent = "";
+      logoutError.classList.remove("visible");
+
+      try {
+        const response = await fetch(LOGOUT_URL, {
+          method: "POST",
+          credentials: "same-origin",
+          headers: {
+            Accept: "application/json"
+          },
+          cache: "no-store"
+        });
+
+        if (!response.ok) {
+          throw new Error(
+            `Logout failed (HTTP ${response.status}). Please try again.`
+          );
+        }
+
+        /*
+          Redirect after the server has completed the logout request.
+          The login page is the root URL in this dashboard.
+        */
+        window.location.replace("/");
+      } catch (error) {
+        logoutError.textContent =
+          error.message || "Unable to log out. Please try again.";
+
+        logoutError.classList.add("visible");
+        confirmLogoutButton.disabled = false;
+        confirmLogoutButton.textContent = "Try Again";
+      }
+    }
+
+    confirmLogoutButton.addEventListener("click", performLogout);
+
+    /* INITIAL LOAD */
+
+    loadGrantees();
+
+    if (window.location.hash === "#profile") {
+      switchDashboardView("profile");
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,83 @@
+-- ========================================================
+-- ST. CECILIA'S COLLEGE DUMMY DATA & ACCOUNTS
+-- Extracted from uploaded Student ID Cards & Student Records
+-- Address for all students: "Ward 2"
+-- Default Password for Portal login: Password123
+-- ========================================================
+
+-- 1. SQLITE TABLE DEFINITION & INSERT FOR Dummy_Acc.db (Students Table)
+CREATE TABLE IF NOT EXISTS Students (
+    Student_ID        INTEGER PRIMARY KEY AUTOINCREMENT,
+    Student_School_ID TEXT,
+    L_name            TEXT,
+    F_name            TEXT,
+    M_name            TEXT,
+    Sex               TEXT,
+    Address           TEXT,
+    Contact           INTEGER,
+    Gmail             TEXT
+);
+
+INSERT INTO Students (Student_School_ID, L_name, F_name, M_name, Sex, Address, Contact, Gmail)
+VALUES
+  ('SCC-22-00015624', 'Abelido', 'Ceinna Veineise', 'S.', 'Female', 'Ward 2', 9171234001, 'abelido.ceinnaveineise@gmail.com'),
+  ('SCC-24-00021641', 'Alipuyo', 'Jingkie', 'Y.', 'Female', 'Ward 2', 9171234002, 'alipuyo.jingkie@gmail.com'),
+  ('SCC-24-00021625', 'Flores', 'Karadyn', 'P.', 'Female', 'Ward 2', 9171234003, 'flores.karadyn@gmail.com'),
+  ('SCC-24-00021712', 'Canes', 'Ella Danica', 'M.', 'Female', 'Ward 2', 9171234004, 'canes.elladanica@gmail.com'),
+  ('SCC-24-00021673', 'Papellero', 'Marilyn', 'Z.', 'Female', 'Ward 2', 9171234005, 'papellero.marilyn@gmail.com'),
+  ('SCC-24-00021758', 'Dayday', 'James', 'A.', 'Male', 'Ward 2', 9171234006, 'dayday.james@gmail.com'),
+  ('SCC-25-00022978', 'Paganas', 'Ryle Roi', 'C.', 'Male', 'Ward 2', 9171234007, 'paganas.ryleroi@gmail.com'),
+  ('SCC-24-00021693', 'Abillar', 'Lovenel', 'G.', 'Male', 'Ward 2', 9553771631, 'fabillarlovenelg@gmail.com'),
+  ('SCC-22-00016084', 'Aledo', 'Ray J', 'A.', 'Male', 'Ward 2', 9171234009, 'aledo.rayj@gmail.com'),
+  ('SCC-22-00015877', 'Bariquit', 'Joyce Ann', 'L.', 'Female', 'Ward 2', 9171234010, 'bariquit.joyceann@gmail.com'),
+  ('SCC-22-00015153', 'Lumacad', 'Le Bron', 'B.', 'Male', 'Ward 2', 9171234011, 'lumacad.lebron@gmail.com'),
+  ('SCC-22-00015320', 'Bacon', 'Yvan Regnar', 'V.', 'Male', 'Ward 2', 9171234012, 'bacon.yvanregnar@gmail.com'),
+  ('SCC-24-00022360', 'Axalan', 'Daphne', 'M.', 'Female', 'Ward 2', 9171234013, 'axalan.daphne@gmail.com'),
+  ('SCC-24-00021425', 'Nengasca', 'Maylojane', 'T.', 'Female', 'Ward 2', 9355465155, 'maylojanen@gmail.com'),
+  ('SCC-24-00022160', 'Gallera', 'Cassandra', 'T.', 'Female', 'Ward 2', 9171234015, 'cassandragallera453@gmail.com'),
+  ('SCC-24-00021425', 'Alforque', 'Benedict', 'R.', 'Male', 'Ward 2', 9776665431, 'alforquebenedick@gmail.com'),
+  ('SCC-22-00015094', 'Dalag', 'Louegi', 'S.', 'Male', 'Ward 2', 9927150571, 'dalag.louegi@gmail.com');
+
+
+-- 2. MYSQL QUERY FOR MainDB.sql (Student Table)
+INSERT INTO Student (StudentID, First_name, Last_name, Middle_name, Email, Phone_No, Address, City)
+VALUES
+  ('SCC-22-00015624', 'Ceinna Veineise', 'Abelido', 'S.', 'abelido.ceinnaveineise@gmail.com', '09171234001', 'Ward 2', 'Minglanilla'),
+  ('SCC-24-00021641', 'Jingkie', 'Alipuyo', 'Y.', 'alipuyo.jingkie@gmail.com', '09171234002', 'Ward 2', 'Minglanilla'),
+  ('SCC-24-00021625', 'Karadyn', 'Flores', 'P.', 'flores.karadyn@gmail.com', '09171234003', 'Ward 2', 'Minglanilla'),
+  ('SCC-24-00021712', 'Ella Danica', 'Canes', 'M.', 'canes.elladanica@gmail.com', '09171234004', 'Ward 2', 'Minglanilla'),
+  ('SCC-24-00021673', 'Marilyn', 'Papellero', 'Z.', 'papellero.marilyn@gmail.com', '09171234005', 'Ward 2', 'Minglanilla'),
+  ('SCC-24-00021758', 'James', 'Dayday', 'A.', 'dayday.james@gmail.com', '09171234006', 'Ward 2', 'Minglanilla'),
+  ('SCC-25-00022978', 'Ryle Roi', 'Paganas', 'C.', 'paganas.ryleroi@gmail.com', '09171234007', 'Ward 2', 'Minglanilla'),
+  ('SCC-24-00021693', 'Lovenel', 'Abillar', 'G.', 'fabillarlovenelg@gmail.com', '09553771631', 'Ward 2', 'Minglanilla'),
+  ('SCC-22-00016084', 'Ray J', 'Aledo', 'A.', 'aledo.rayj@gmail.com', '09171234009', 'Ward 2', 'Minglanilla'),
+  ('SCC-22-00015877', 'Joyce Ann', 'Bariquit', 'L.', 'bariquit.joyceann@gmail.com', '09171234010', 'Ward 2', 'Minglanilla'),
+  ('SCC-22-00015153', 'Le Bron', 'Lumacad', 'B.', 'lumacad.lebron@gmail.com', '09171234011', 'Ward 2', 'Minglanilla'),
+  ('SCC-22-00015320', 'Yvan Regnar', 'Bacon', 'V.', 'bacon.yvanregnar@gmail.com', '09171234012', 'Ward 2', 'Minglanilla'),
+  ('SCC-24-00022360', 'Daphne', 'Axalan', 'M.', 'axalan.daphne@gmail.com', '09171234013', 'Ward 2', 'Minglanilla'),
+  ('SCC-24-00021425', 'Maylojane', 'Nengasca', 'T.', 'maylojanen@gmail.com', '09355465155', 'Ward 2', 'Minglanilla'),
+  ('SCC-24-00022160', 'Cassandra', 'Gallera', 'T.', 'cassandragallera453@gmail.com', '09171234015', 'Ward 2', 'Minglanilla'),
+  ('SCC-24-00021425', 'Benedict', 'Alforque', 'R.', 'alforquebenedick@gmail.com', '09776665431', 'Ward 2', 'Minglanilla'),
+  ('SCC-22-00015094', 'Louegi', 'Dalag', 'S.', 'dalag.louegi@gmail.com', '09927150571', 'Ward 2', 'Minglanilla');
+
+
+-- 3. SQLITE QUERY FOR PORTAL LOGIN (Scholarship_Database.db / "User" Table)
+-- Default Password: Password123
+INSERT INTO "User" (U_Type, U_SID, U_Pass, U_Status)
+VALUES
+  ('User', 'SCC-22-00015624', 'pbkdf2_sha256$600000$e4975e3f77bae649723aa9fe90d63f6d$c0c8f7d232a0da809287f2673819631f0040349d280d4006c20b6b2adb70f4b3', 'Active'),
+  ('User', 'SCC-24-00021641', 'pbkdf2_sha256$600000$e4975e3f77bae649723aa9fe90d63f6d$c0c8f7d232a0da809287f2673819631f0040349d280d4006c20b6b2adb70f4b3', 'Active'),
+  ('User', 'SCC-24-00021625', 'pbkdf2_sha256$600000$e4975e3f77bae649723aa9fe90d63f6d$c0c8f7d232a0da809287f2673819631f0040349d280d4006c20b6b2adb70f4b3', 'Active'),
+  ('User', 'SCC-24-00021712', 'pbkdf2_sha256$600000$e4975e3f77bae649723aa9fe90d63f6d$c0c8f7d232a0da809287f2673819631f0040349d280d4006c20b6b2adb70f4b3', 'Active'),
+  ('User', 'SCC-24-00021673', 'pbkdf2_sha256$600000$e4975e3f77bae649723aa9fe90d63f6d$c0c8f7d232a0da809287f2673819631f0040349d280d4006c20b6b2adb70f4b3', 'Active'),
+  ('User', 'SCC-24-00021758', 'pbkdf2_sha256$600000$e4975e3f77bae649723aa9fe90d63f6d$c0c8f7d232a0da809287f2673819631f0040349d280d4006c20b6b2adb70f4b3', 'Active'),
+  ('User', 'SCC-25-00022978', 'pbkdf2_sha256$600000$e4975e3f77bae649723aa9fe90d63f6d$c0c8f7d232a0da809287f2673819631f0040349d280d4006c20b6b2adb70f4b3', 'Active'),
+  ('User', 'SCC-24-00021693', 'pbkdf2_sha256$600000$e4975e3f77bae649723aa9fe90d63f6d$c0c8f7d232a0da809287f2673819631f0040349d280d4006c20b6b2adb70f4b3', 'Active'),
+  ('User', 'SCC-22-00016084', 'pbkdf2_sha256$600000$e4975e3f77bae649723aa9fe90d63f6d$c0c8f7d232a0da809287f2673819631f0040349d280d4006c20b6b2adb70f4b3', 'Active'),
+  ('User', 'SCC-22-00015877', 'pbkdf2_sha256$600000$e4975e3f77bae649723aa9fe90d63f6d$c0c8f7d232a0da809287f2673819631f0040349d280d4006c20b6b2adb70f4b3', 'Active'),
+  ('User', 'SCC-22-00015153', 'pbkdf2_sha256$600000$e4975e3f77bae649723aa9fe90d63f6d$c0c8f7d232a0da809287f2673819631f0040349d280d4006c20b6b2adb70f4b3', 'Active'),
+  ('User', 'SCC-22-00015320', 'pbkdf2_sha256$600000$e4975e3f77bae649723aa9fe90d63f6d$c0c8f7d232a0da809287f2673819631f0040349d280d4006c20b6b2adb70f4b3', 'Active'),
+  ('User', 'SCC-24-00022360', 'pbkdf2_sha256$600000$e4975e3f77bae649723aa9fe90d63f6d$c0c8f7d232a0da809287f2673819631f0040349d280d4006c20b6b2adb70f4b3', 'Active'),
+  ('User', 'SCC-24-00021425', 'pbkdf2_sha256$600000$e4975e3f77bae649723aa9fe90d63f6d$c0c8f7d232a0da809287f2673819631f0040349d280d4006c20b6b2adb70f4b3', 'Active'),
+  ('User', 'SCC-24-00022160', 'pbkdf2_sha256$600000$e4975e3f77bae649723aa9fe90d63f6d$c0c8f7d232a0da809287f2673819631f0040349d280d4006c20b6b2adb70f4b3', 'Active'),
+  ('User', 'SCC-22-00015094', 'pbkdf2_sha256$600000$e4975e3f77bae649723aa9fe90d63f6d$c0c8f7d232a0da809287f2673819631f0040349d280d4006c20b6b2adb70f4b3', 'Active');

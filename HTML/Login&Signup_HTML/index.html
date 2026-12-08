@@ -1,0 +1,1725 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Portal Gateway | St. Cecilia's College</title>
+
+  <link rel="stylesheet" href="/CSS/Style.CSS">
+
+  <style>
+    html {
+      scroll-behavior: smooth;
+
+      /* Keep section tops visible below the sticky header. */
+      scroll-padding-top: var(--header-height);
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* =====================================================
+       HEADER: STICKY + SECTION SHORTCUT BUTTONS
+       ===================================================== */
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 1100;
+      flex-shrink: 0;
+    }
+
+    /* Brand on the left; shortcuts and label on the right. */
+    .site-header .header-inner {
+      justify-content: flex-start;
+    }
+
+    .site-header .site-brand {
+      flex-shrink: 0;
+    }
+
+    .site-header .site-label {
+      margin-left: 22px;
+      flex-shrink: 0;
+    }
+
+    .site-nav {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+      margin-left: auto;
+    }
+
+    .site-nav a {
+      padding: 7px 14px;
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.10);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      text-decoration: none;
+      white-space: nowrap;
+      transition:
+        background-color 160ms ease,
+        color 160ms ease,
+        border-color 160ms ease;
+    }
+
+    .site-nav a:hover {
+      background: rgba(255, 255, 255, 0.24);
+    }
+
+    .site-nav a.active {
+      border-color: #fff;
+      background: #fff;
+      color: #922b21;
+    }
+
+    .site-nav a:focus-visible {
+      outline: 2px solid #fff;
+      outline-offset: 3px;
+    }
+
+    .site-footer {
+      flex-shrink: 0;
+    }
+
+    .page-sections {
+      flex: 1 0 auto;
+      width: 100%;
+    }
+
+    .section-inner {
+      width: 100%;
+      max-width: 1500px;
+      margin: 0 auto;
+    }
+
+    /* =====================================================
+       SECTION 1: HERO (QUOTE + LOGIN)
+       ===================================================== */
+
+    .hero-section {
+      min-height: calc(
+        100vh -
+        var(--header-height) -
+        var(--footer-height)
+      );
+      display: flex;
+      align-items: center;
+
+      padding: 40px 4%;
+
+      background:
+        linear-gradient(
+          rgba(70, 10, 5, 0.28),
+          rgba(70, 10, 5, 0.28)
+        ),
+        url("/Images/System_Images/Background.jpg?v=2") center / cover no-repeat;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns:
+        minmax(0, 1.7fr)
+        minmax(300px, 0.8fr);
+      align-items: stretch;
+      column-gap: 40px;
+    }
+
+    .hero-left,
+    .hero-right {
+      min-width: 0;
+      display: flex;
+    }
+
+    .hero-right {
+      justify-content: flex-end;
+    }
+
+    /* QUOTE BOX (matches the height of the login box) */
+
+    .quote-box {
+      width: 100%;
+      padding: 34px 38px;
+
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+
+      background: rgba(15, 20, 18, 0.70);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      color: #fff;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.25);
+    }
+
+    .quote-box .eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0 0 16px;
+      color: var(--green);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .quote-box .eyebrow::before {
+      content: "";
+      width: 28px;
+      height: 3px;
+      flex-shrink: 0;
+      background: var(--green);
+    }
+
+    .quote-box blockquote {
+      position: relative;
+      margin: 0 0 18px;
+      padding: 0;
+    }
+
+    .quote-box blockquote::before {
+      content: "\201C";
+      display: block;
+      margin-bottom: -14px;
+      color: var(--green);
+      font-family: var(--serif);
+      font-size: 72px;
+      line-height: 1;
+    }
+
+    .quote-box blockquote p {
+      margin: 0;
+      color: #fff;
+      font-family: var(--serif);
+      font-size: clamp(22px, 2.5vw, 32px);
+      font-weight: 400;
+      line-height: 1.25;
+    }
+
+    .quote-box cite {
+      display: block;
+      margin-top: 12px;
+      color: var(--green);
+      font-size: 11px;
+      font-style: normal;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .quote-box .quote-paragraph {
+      margin: 0;
+      padding-top: 18px;
+      border-top: 1px solid rgba(255, 255, 255, 0.22);
+      color: #f1f3ed;
+      font-size: 13px;
+      line-height: 1.7;
+    }
+
+    .quote-box .quote-link {
+      align-self: flex-start;
+      margin-top: 18px;
+      padding: 9px 14px;
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      background: rgba(255, 255, 255, 0.10);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .quote-box .quote-link:hover {
+      background: rgba(255, 255, 255, 0.22);
+    }
+
+    .quote-box .quote-link:focus-visible {
+      outline: 2px solid #fff;
+      outline-offset: 3px;
+    }
+
+    /* LOGIN BOX */
+
+    .transparent-login-box {
+      width: 100%;
+      max-width: 380px;
+      padding: 30px 28px;
+
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+
+      background: rgba(255, 115, 100, 0.38);
+      border: 1px solid rgba(255, 255, 255, 0.40);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.22);
+    }
+
+    .login-card {
+      width: 100%;
+    }
+
+    .login-card h2 {
+      margin: 0 0 5px;
+      color: #fff;
+      font-family: var(--serif);
+      font-size: 27px;
+      font-weight: 400;
+      line-height: 1.1;
+    }
+
+    .login-card > p:not(.form-message) {
+      margin: 0 0 15px;
+      color: #fdf2f2;
+      font-size: 11px;
+      line-height: 1.4;
+    }
+
+    .login-card .form-message {
+      margin: 0 0 10px;
+    }
+
+    .login-card .form-message[hidden] {
+      display: none;
+    }
+
+    .auth-form {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .auth-form label {
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .auth-form input {
+      width: 100%;
+      min-width: 0;
+      height: 42px;
+      margin: 0 0 4px;
+      padding: 0 12px;
+      border: 1px solid rgba(255, 255, 255, 0.55);
+      border-radius: 0;
+      outline: none;
+      background: #e8efff;
+      color: #1c2636;
+      font-family: inherit;
+      font-size: 15px;
+    }
+
+    .auth-form input:focus {
+      border-color: #fff;
+      box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.25);
+    }
+
+    .btn-login,
+    .btn-register {
+      width: 100%;
+      min-height: 44px;
+      margin-top: 7px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 11px 14px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      text-align: center;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .btn-login {
+      border: 1px solid #202721;
+      background: #202721;
+      color: #fff;
+    }
+
+    .btn-login:hover {
+      background: #303b32;
+    }
+
+    .btn-register {
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+    }
+
+    .btn-register:hover {
+      background: rgba(255, 255, 255, 0.22);
+    }
+
+    .btn-login:focus-visible,
+    .btn-register:focus-visible {
+      outline: 2px solid #fff;
+      outline-offset: 3px;
+    }
+
+    .btn-forgot {
+      display: block;
+      width: 100%;
+      margin-top: 10px;
+      padding: 4px;
+      border: 0;
+      background: none;
+      color: #fff;
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 700;
+      text-decoration: underline;
+      cursor: pointer;
+    }
+
+    .btn-forgot:hover {
+      color: #ffe3df;
+    }
+
+    .btn-forgot:focus-visible {
+      outline: 2px solid #fff;
+      outline-offset: 3px;
+    }
+
+    /* RESET PASSWORD DIALOG */
+
+    .reset-dialog {
+      width: min(430px, calc(100vw - 32px));
+      max-height: calc(100vh - 32px);
+      padding: 0;
+      border: 0;
+      border-radius: 12px;
+      background: #fff;
+      color: #202521;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+      overflow-y: auto;
+    }
+
+    .reset-dialog::backdrop {
+      background: rgba(30, 10, 8, 0.55);
+    }
+
+    .reset-card {
+      padding: 22px 22px;
+    }
+
+    .reset-card h2 {
+      margin: 0 0 8px;
+      color: #202521;
+      font-family: var(--serif);
+      font-size: 26px;
+      font-weight: 400;
+      line-height: 1.15;
+    }
+
+    .reset-copy {
+      margin: 0 0 14px;
+      color: #6a6f6b;
+      font-size: 12px;
+      line-height: 1.6;
+    }
+
+    .reset-form {
+      gap: 4px;
+    }
+
+    .reset-form[hidden] {
+      display: none;
+    }
+
+    .reset-form label {
+      color: #202521;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .reset-form input {
+      height: 36px;
+      margin-bottom: 0;
+      border-color: #ddd3d1;
+      background: #f7f4f3;
+      color: #202521;
+    }
+
+    .reset-form input:focus {
+      border-color: #922b21;
+      box-shadow: 0 0 0 2px rgba(146, 43, 33, 0.15);
+    }
+
+    .reset-actions {
+      position: sticky;
+      bottom: 0;
+      display: flex;
+      gap: 10px;
+      margin-top: 10px;
+      padding: 8px 0 2px;
+      background: #fff;
+    }
+
+    .reset-actions .btn-login,
+    .reset-actions .btn-register {
+      width: auto;
+      flex: 1;
+      margin-top: 0;
+    }
+
+    .reset-actions .btn-register {
+      border-color: #ddd3d1;
+      background: #fff;
+      color: #5f6661;
+    }
+
+    .reset-actions .btn-register:hover {
+      background: #f4efee;
+    }
+
+    .reset-message {
+      margin: 0 0 12px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 12px;
+      line-height: 1.5;
+    }
+
+    .reset-message.is-error {
+      border: 1px solid #f0c6c1;
+      background: #fff5f4;
+      color: #a3271c;
+    }
+
+    .reset-message.is-success {
+      border: 1px solid #bfe0ab;
+      background: #f2faec;
+      color: #2f6b18;
+    }
+
+    .reset-message[hidden] {
+      display: none;
+    }
+
+    /* =====================================================
+       SECTION 2: SCHOLARSHIP OFFERS
+       ===================================================== */
+
+    .offers-section {
+      padding: 72px 4% 80px;
+      background: #f7f4f3;
+      color: #202521;
+    }
+
+    .section-heading {
+      max-width: 720px;
+      margin: 0 0 36px;
+    }
+
+    .section-eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0 0 10px;
+      color: #922b21;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .section-eyebrow::before {
+      content: "";
+      width: 28px;
+      height: 3px;
+      flex-shrink: 0;
+      background: #922b21;
+    }
+
+    .section-title {
+      margin: 0 0 12px;
+      font-family: var(--serif);
+      font-size: clamp(28px, 3.2vw, 40px);
+      font-weight: 400;
+      line-height: 1.15;
+    }
+
+    .section-lead {
+      margin: 0;
+      color: #6a6f6b;
+      font-size: 14px;
+      line-height: 1.7;
+    }
+
+    .offer-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 22px;
+    }
+
+    .offer-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      padding: 26px 24px 24px;
+
+      background: #fff;
+      border: 1px solid #e6dcda;
+      border-top: 4px solid #922b21;
+      border-radius: 12px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.05);
+
+      transition:
+        transform 180ms ease,
+        box-shadow 180ms ease;
+    }
+
+    .offer-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.10);
+    }
+
+    .offer-icon {
+      width: 52px;
+      height: 52px;
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      border: 1px solid #e0d5d4;
+      border-radius: 12px;
+      background: #f7f1f0;
+      font-size: 24px;
+    }
+
+    .offer-card h3 {
+      margin: 0 0 10px;
+      color: #202521;
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 1.4;
+      overflow-wrap: anywhere;
+    }
+
+    .offer-card p {
+      flex: 1 1 auto;
+      margin: 0 0 18px;
+      color: #5f6661;
+      font-size: 13px;
+      line-height: 1.7;
+      overflow-wrap: anywhere;
+    }
+
+    .offer-tag {
+      align-self: flex-start;
+      padding: 6px 12px;
+      border-radius: 20px;
+      background: #f5e9e7;
+      color: #922b21;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    /* =====================================================
+       SECTION 3: CONTACT US / MESSAGE US / ABOUT US
+       ===================================================== */
+
+    .contact-section {
+      padding: 72px 4% 80px;
+      background: #202721;
+      color: #fff;
+    }
+
+    .contact-section .section-eyebrow {
+      color: var(--green);
+    }
+
+    .contact-section .section-eyebrow::before {
+      background: var(--green);
+    }
+
+    .contact-section .section-title {
+      color: #fff;
+    }
+
+    .contact-section .section-lead {
+      color: #c9d0ca;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns:
+        minmax(0, 1fr)
+        minmax(0, 1fr)
+        minmax(0, 1.6fr);
+      gap: 22px;
+      align-items: stretch;
+    }
+
+    .contact-card {
+      min-width: 0;
+      padding: 28px 26px;
+
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-top: 4px solid var(--green);
+      border-radius: 12px;
+    }
+
+    .contact-icon {
+      width: 52px;
+      height: 52px;
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.08);
+      font-size: 24px;
+    }
+
+    .contact-card h3 {
+      margin: 0 0 10px;
+      color: #fff;
+      font-family: var(--serif);
+      font-size: 24px;
+      font-weight: 400;
+    }
+
+    .contact-card p {
+      margin: 0 0 14px;
+      color: #c9d0ca;
+      font-size: 13px;
+      line-height: 1.75;
+    }
+
+    .contact-card p:last-child {
+      margin-bottom: 0;
+    }
+
+    .contact-link {
+      display: inline-block;
+      color: var(--green);
+      font-size: 17px;
+      font-weight: 700;
+      text-decoration: none;
+      overflow-wrap: anywhere;
+    }
+
+    .contact-link:hover {
+      text-decoration: underline;
+    }
+
+    .contact-link:focus-visible {
+      outline: 2px solid var(--green);
+      outline-offset: 3px;
+    }
+
+    .about-link {
+      padding: 0;
+      border: 0;
+      background: none;
+      cursor: pointer;
+      font-family: inherit;
+      line-height: 1.4;
+    }
+
+    /* =====================================================
+       ABOUT DIALOG
+       ===================================================== */
+
+    .about-dialog {
+      width: min(600px, calc(100vw - 32px));
+    }
+
+    .about-dialog .reset-card {
+      padding: 26px 26px 22px;
+    }
+
+    .about-eyebrow {
+      margin: 0 0 6px;
+      color: #922b21;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+
+    .about-copy {
+      margin: 0 0 14px;
+      color: #5b625c;
+      font-size: 12px;
+      line-height: 1.65;
+    }
+
+    .about-list {
+      display: grid;
+      gap: 9px;
+      margin: 0 0 18px;
+      padding: 0;
+      list-style: none;
+    }
+
+    .about-list li {
+      padding: 9px 11px;
+      border: 1px solid #e7dedc;
+      border-radius: 8px;
+      background: #fbf9f8;
+      color: #5b625c;
+      font-size: 11.5px;
+      line-height: 1.55;
+    }
+
+    .about-list strong {
+      display: block;
+      color: #202521;
+      font-size: 12.5px;
+    }
+
+    .about-actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    .about-actions .btn-login,
+    .about-actions .btn-register {
+      width: auto;
+      flex: 1;
+      margin-top: 0;
+    }
+
+    .about-dialog .btn-register {
+      border-color: #ddd3d1;
+      background: #fff;
+      color: #5f6661;
+    }
+
+    .about-dialog .btn-register:hover {
+      background: #f4efee;
+    }
+
+    .about-dialog .btn-login:focus-visible,
+    .about-dialog .btn-register:focus-visible {
+      outline-color: #922b21;
+    }
+
+    /* =====================================================
+       RESPONSIVE
+       ===================================================== */
+
+    @media (max-width: 1100px) {
+      .hero-grid {
+        grid-template-columns:
+          minmax(0, 1.5fr)
+          minmax(290px, 0.8fr);
+        column-gap: 28px;
+      }
+
+      .hero-section {
+        padding-left: 3%;
+        padding-right: 3%;
+      }
+
+      .quote-box {
+        padding: 28px 28px;
+      }
+
+      .transparent-login-box {
+        max-width: 340px;
+      }
+
+      .offer-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .contact-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .contact-card.about-card {
+        grid-column: 1 / -1;
+      }
+    }
+
+    @media (max-width: 900px) {
+      .hero-section {
+        padding: 42px 18px 32px;
+      }
+
+      .hero-grid {
+        grid-template-columns: 1fr;
+        row-gap: 22px;
+      }
+
+      .hero-right {
+        justify-content: flex-start;
+      }
+
+      .transparent-login-box {
+        max-width: 460px;
+      }
+
+      .offers-section,
+      .contact-section {
+        padding: 56px 18px 62px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .hero-section {
+        padding: 36px 12px 26px;
+      }
+
+      .quote-box {
+        padding: 24px 20px;
+      }
+
+      .transparent-login-box {
+        padding: 24px 20px;
+      }
+
+      .login-card h2 {
+        font-size: 25px;
+      }
+
+      .offers-section,
+      .contact-section {
+        padding: 46px 14px 52px;
+      }
+
+      .offer-grid,
+      .contact-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+
+      .contact-card.about-card {
+        grid-column: auto;
+      }
+
+      .about-actions {
+        flex-direction: column;
+      }
+    }
+
+    @media (max-width: 760px) {
+      .site-nav {
+        margin-left: auto;
+        gap: 6px;
+        overflow-x: auto;
+        scrollbar-width: none;
+      }
+
+      .site-nav::-webkit-scrollbar {
+        display: none;
+      }
+
+      .site-nav a {
+        padding: 6px 10px;
+        font-size: 10px;
+      }
+
+      .site-header .site-label {
+        display: none;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      .site-nav a {
+        transition: none;
+      }
+
+      .offer-card {
+        transition: none;
+      }
+
+      .offer-card:hover {
+        transform: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="/" class="site-brand">
+        St. Cecilia's College
+      </a>
+
+      <nav class="site-nav" aria-label="Page sections">
+        <a href="#home" class="active" aria-current="true">Home</a>
+        <a href="#scholarships">Scholarships</a>
+        <a href="#contact">Contact Us</a>
+      </nav>
+
+      <span class="site-label">
+        Student Portal
+      </span>
+    </div>
+  </header>
+
+  <div class="page-sections">
+
+    <!-- =================================================
+         SECTION 1: QUOTE + LOGIN
+         ================================================= -->
+    <section class="hero-section" id="home">
+      <div class="section-inner hero-grid">
+
+        <div class="hero-left">
+          <div class="quote-box">
+
+            <p class="eyebrow">
+              Academic Excellence &amp; Financial Grants
+            </p>
+
+            <blockquote>
+              <p>Empowering future leaders, one deserving student at a time.</p>
+              <cite>St. Cecilia's College</cite>
+            </blockquote>
+
+            <p class="quote-paragraph">
+              St. Cecilia's College is committed to supporting
+              deserving students through financial assistance
+              programs, merit-based grants, and community
+              leadership awards designed to help students
+              achieve their academic goals.
+            </p>
+
+            <a class="quote-link" href="#scholarships">
+              Explore Scholarships &darr;
+            </a>
+
+          </div>
+        </div>
+
+        <aside class="hero-right">
+          <div class="transparent-login-box">
+            <div class="login-card">
+
+              <h2>Welcome Back</h2>
+
+              <p>Sign in to access your portal account.</p>
+
+              <p
+                class="form-message"
+                id="form-message"
+                role="status"
+                aria-live="polite"
+                hidden>
+              </p>
+
+              <form
+                class="auth-form"
+                id="login-form"
+                action="/login"
+                method="post"
+                autocomplete="off">
+
+                <label for="school_id">School ID</label>
+
+                <input
+                  id="school_id"
+                  name="school_id"
+                  type="text"
+                  maxlength="32"
+                  autocomplete="username"
+                  autocapitalize="characters"
+                  spellcheck="false"
+                  required>
+
+                <label for="password">Password</label>
+
+                <input
+                  id="password"
+                  name="password"
+                  type="password"
+                  maxlength="256"
+                  autocomplete="new-password"
+                  required>
+
+                <button class="btn-login" type="submit">
+                  Log In to Portal
+                </button>
+              </form>
+
+              <a class="btn-register" href="/register">
+                Register New Account
+              </a>
+
+              <button class="btn-forgot" type="button" id="forgot-button">
+                Forgot Password?
+              </button>
+
+            </div>
+          </div>
+        </aside>
+
+      </div>
+    </section>
+
+    <!-- =================================================
+         SECTION 2: SCHOLARSHIP OFFERS
+         ================================================= -->
+    <section class="offers-section" id="scholarships"
+             aria-labelledby="offers-title">
+      <div class="section-inner">
+
+        <div class="section-heading">
+          <p class="section-eyebrow">What We Offer</p>
+          <h2 class="section-title" id="offers-title">
+            Scholarship Programs
+          </h2>
+          <p class="section-lead">
+            Explore the financial assistance programs available to
+            St. Cecilia's College students. Log in to review the full
+            requirements and apply.
+          </p>
+        </div>
+
+        <div class="offer-grid">
+
+          <article class="offer-card">
+            <div class="offer-icon" aria-hidden="true">👥</div>
+            <h3>Employee's Dependents Scholarship (Admin Scholar)</h3>
+            <p>
+              100% discount on tuition, miscellaneous, laboratory,
+              and enrollment fees.
+            </p>
+            <span class="offer-tag">100% discount</span>
+          </article>
+
+          <article class="offer-card">
+            <div class="offer-icon" aria-hidden="true">👪</div>
+            <h3>Tuition Fee Discount for Other Relatives</h3>
+            <p>
+              50% tuition fee discount for qualified relatives,
+              including nephews, nieces, and first cousins.
+            </p>
+            <span class="offer-tag">50% tuition discount</span>
+          </article>
+
+          <article class="offer-card">
+            <div class="offer-icon" aria-hidden="true">🏆</div>
+            <h3>Sports and Athletics Scholarship</h3>
+            <p>
+              25% to 100% free tuition based on tournament level
+              (Municipal, Provincial, Regional, or National), plus
+              free jerseys for basketball and volleyball.
+            </p>
+            <span class="offer-tag">25% to 100% free tuition</span>
+          </article>
+
+          <article class="offer-card">
+            <div class="offer-icon" aria-hidden="true">🎓</div>
+            <h3>UniFAST Scholarship</h3>
+            <p>
+              Financial assistance TES or TDP in
+              four years, under the applicable CHED UniFAST program
+              and Republic Act No. 10931.
+            </p>
+            <span class="offer-tag">PHP 13,500 for TES and PHP 7,500 for TDP per semester</span>
+          </article>
+
+          <article class="offer-card">
+            <div class="offer-icon" aria-hidden="true">💼</div>
+            <h3>Working Scholar Program</h3>
+            <p>
+              Operational and administrative work-study opportunities
+              across school offices.
+            </p>
+            <span class="offer-tag">Work-study</span>
+          </article>
+
+          <article class="offer-card">
+            <div class="offer-icon" aria-hidden="true">📚</div>
+            <h3>Academic Scholarship Program</h3>
+            <p>
+              Tuition discounts from 50% to 100%, based on GWA:
+              1.00&ndash;1.20 for 100%, 1.30&ndash;1.50 for 75%,
+              and 1.60&ndash;1.80 for 50%.
+            </p>
+            <span class="offer-tag">50% to 100% discount</span>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================
+         SECTION 3: CONTACT, MESSAGE, ABOUT
+         ================================================= -->
+    <section class="contact-section" id="contact"
+             aria-labelledby="contact-title">
+      <div class="section-inner">
+
+        <div class="section-heading">
+          <p class="section-eyebrow">Get In Touch</p>
+          <h2 class="section-title" id="contact-title">
+            We're Here to Help
+          </h2>
+          <p class="section-lead">
+            Have a question about a scholarship or your portal account?
+            Reach out to the scholarship office.
+          </p>
+        </div>
+
+        <div class="contact-grid">
+
+          <article class="contact-card">
+            <div class="contact-icon" aria-hidden="true">📞</div>
+            <h3>Contact Us</h3>
+            <p>Call the scholarship office for inquiries and assistance.</p>
+            <a class="contact-link" href="tel:+639927150571">
+              09927150571
+            </a>
+          </article>
+
+          <article class="contact-card">
+            <div class="contact-icon" aria-hidden="true">✉</div>
+            <h3>Message Us</h3>
+            <p>Send us an email and we will get back to you.</p>
+            <a class="contact-link"
+               href="mailto:SccScholarship@gmail.com">
+              SccScholarship@gmail.com
+            </a>
+          </article>
+
+          <article class="contact-card about-card">
+            <div class="contact-icon" aria-hidden="true">🏫</div>
+            <h3>About Us</h3>
+            <p>
+              St. Cecilia's College is dedicated to providing quality
+              education and to helping deserving students reach their
+              academic goals through the six scholarship programs
+              offered by the school.
+            </p>
+            <p>
+              The Student Portal systemizes the scholarship application
+              process, removing personal walk-ins and long waits while
+              keeping every student record in the school database
+              instead of a manual portfolio that can be lost.
+            </p>
+            <button class="contact-link about-link" type="button" id="about-button">
+              Learn More &rarr;
+            </button>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>&copy; 2026 St. Cecilia's College</span>
+      <span>Student Portal</span>
+    </div>
+  </footer>
+
+  <dialog class="reset-dialog" id="reset-dialog" aria-labelledby="reset-title">
+    <div class="reset-card">
+
+      <h2 id="reset-title">Reset Password</h2>
+
+      <p class="reset-copy" id="reset-copy">
+        Enter your school ID and the date of birth on your student
+        record. We will ask you to choose a new password next.
+      </p>
+
+      <p
+        class="reset-message"
+        id="reset-message"
+        role="status"
+        aria-live="polite"
+        hidden>
+      </p>
+
+      <form class="auth-form reset-form" id="reset-form" novalidate>
+
+        <label for="reset-school-id">School ID</label>
+
+        <input
+          id="reset-school-id"
+          name="school_id"
+          type="text"
+          maxlength="32"
+          autocomplete="username"
+          autocapitalize="characters"
+          spellcheck="false"
+          required>
+
+        <label for="reset-dob">Date of Birth</label>
+
+        <input
+          id="reset-dob"
+          name="date_of_birth"
+          type="date"
+          autocomplete="bday"
+          required>
+
+        <div class="reset-actions">
+          <button class="btn-register" type="button" id="reset-cancel">
+            Cancel
+          </button>
+          <button class="btn-login" type="submit" id="reset-submit">
+            Verify &amp; Continue
+          </button>
+        </div>
+
+      </form>
+
+      <form class="auth-form reset-form" id="reset-password-form" novalidate hidden>
+
+        <label for="reset-new-password">New Password</label>
+
+        <input
+          id="reset-new-password"
+          name="new_password"
+          type="password"
+          autocomplete="new-password"
+          maxlength="256"
+          required>
+
+        <label for="reset-confirm-password">Confirm New Password</label>
+
+        <input
+          id="reset-confirm-password"
+          name="confirm_password"
+          type="password"
+          autocomplete="new-password"
+          maxlength="256"
+          required>
+
+        <div class="reset-actions">
+          <button class="btn-register" type="button" id="reset-password-back">
+            Back
+          </button>
+          <button class="btn-login" type="submit" id="reset-save">
+            Save Password
+          </button>
+        </div>
+
+      </form>
+    </div>
+  </dialog>
+
+  <dialog class="reset-dialog about-dialog" id="about-dialog" aria-labelledby="about-title">
+    <div class="reset-card">
+
+      <p class="about-eyebrow">About the Portal</p>
+
+      <h2 id="about-title">About St. Cecilia's College Scholarship Portal</h2>
+
+      <p class="about-copy">
+        The Scholarship Portal systemizes how SCC students apply for
+        financial assistance. It removes the need for personal walk-ins
+        and the time wasted waiting in line, and it keeps every
+        application and student record in the school database instead
+        of a manual portfolio where records can be lost or misplaced.
+      </p>
+
+      <p class="about-copy">
+        The portal focuses exclusively on the six scholarship programs
+        offered by St. Cecilia's College:
+      </p>
+
+      <ul class="about-list">
+        <li>
+          <strong>Employee's Dependents Scholarship (Admin Scholar)</strong>
+          100% discount on tuition, miscellaneous, laboratory, and
+          enrollment fees.
+        </li>
+        <li>
+          <strong>Tuition Fee Discount for Other Relatives</strong>
+          50% tuition fee discount for qualified relatives, including
+          nephews, nieces, and first cousins.
+        </li>
+        <li>
+          <strong>Sports and Athletics Scholarship</strong>
+          25% to 100% free tuition based on tournament level, plus free
+          jerseys for basketball and volleyball.
+        </li>
+        <li>
+          <strong>UniFAST Scholarship</strong>
+          TES or TDP financial assistance across four years under the
+          CHED UniFAST program and Republic Act No. 10931.
+        </li>
+        <li>
+          <strong>Working Scholar Program</strong>
+          Operational and administrative work-study opportunities across
+          school offices.
+        </li>
+        <li>
+          <strong>Academic Scholarship Program</strong>
+          50% to 100% tuition discount based on GWA, from 1.00&ndash;1.20
+          for 100% down to 1.60&ndash;1.80 for 50%.
+        </li>
+      </ul>
+
+      <div class="about-actions">
+        <button class="btn-login" type="button" id="about-explore">
+          View Scholarship Programs
+        </button>
+        <button class="btn-register" type="button" data-close-about>
+          Close
+        </button>
+      </div>
+
+    </div>
+  </dialog>
+
+  <script>
+    "use strict";
+
+    const loginForm = document.getElementById("login-form");
+    const schoolIdInput = document.getElementById("school_id");
+    const passwordInput = document.getElementById("password");
+    const message = document.getElementById("form-message");
+
+    /*
+      Clear login fields whenever this page is displayed,
+      including when the browser restores it from history.
+    */
+    function clearLoginFields() {
+      schoolIdInput.value = "";
+      passwordInput.value = "";
+    }
+
+    window.addEventListener("pageshow", function () {
+      clearLoginFields();
+    });
+
+    /*
+      Clear the password after the form has been submitted.
+      The browser will still send the submitted value to /login.
+    */
+    loginForm.addEventListener("submit", function () {
+      window.setTimeout(function () {
+        passwordInput.value = "";
+      }, 0);
+    });
+
+    /*
+      Display login status messages from the server.
+    */
+    const params = new URLSearchParams(window.location.search);
+
+    if (params.has("error")) {
+      message.textContent =
+        "The school ID or password is incorrect, or the account is not active.";
+      message.hidden = false;
+    } else if (params.has("maintenance")) {
+      message.textContent =
+        "The portal is under maintenance. Student and staff sign-ins are paused. Please try again later.";
+      message.hidden = false;
+    } else if (params.has("registered")) {
+      message.textContent =
+        "Account created. You can now log in.";
+      message.hidden = false;
+    }
+
+    /*
+      Forgot password: the date of birth on the student record is the
+      security answer. A match opens the dashboard without a password;
+      the dashboard then recommends setting a new one in the profile.
+    */
+    const forgotButton = document.getElementById("forgot-button");
+    const resetDialog = document.getElementById("reset-dialog");
+    const resetForm = document.getElementById("reset-form");
+    const resetPasswordForm = document.getElementById("reset-password-form");
+    const resetCopy = document.getElementById("reset-copy");
+    const resetMessage = document.getElementById("reset-message");
+    const resetSchoolId = document.getElementById("reset-school-id");
+    const resetDob = document.getElementById("reset-dob");
+    const resetSubmit = document.getElementById("reset-submit");
+    const resetNewPassword = document.getElementById("reset-new-password");
+    const resetConfirmPassword =
+      document.getElementById("reset-confirm-password");
+    const resetSave = document.getElementById("reset-save");
+    const resetPasswordBack = document.getElementById("reset-password-back");
+    const resetCancel = document.getElementById("reset-cancel");
+
+    const RESET_REQUEST_COPY =
+      "Enter your school ID and the date of birth on your student " +
+      "record. We will ask you to choose a new password next.";
+
+    function showResetMessage(text, type) {
+      if (!text) {
+        resetMessage.hidden = true;
+        resetMessage.textContent = "";
+        return;
+      }
+
+      resetMessage.textContent = text;
+      resetMessage.classList.toggle("is-error", type === "error");
+      resetMessage.classList.toggle("is-success", type === "success");
+      resetMessage.hidden = false;
+    }
+
+    async function readResetResponse(response) {
+      try {
+        return await response.json();
+      } catch (error) {
+        return {};
+      }
+    }
+
+    function showDateStep() {
+      resetPasswordForm.hidden = true;
+      resetForm.hidden = false;
+      resetCopy.textContent = RESET_REQUEST_COPY;
+      resetSchoolId.disabled = false;
+      resetDob.disabled = false;
+    }
+
+    function showPasswordStep() {
+      resetForm.hidden = true;
+      resetPasswordForm.hidden = false;
+      resetCopy.textContent =
+        "Date of birth verified for " +
+        resetSchoolId.value.trim() +
+        ". Choose a new password for your account.";
+      resetSchoolId.disabled = true;
+      resetDob.disabled = true;
+      resetNewPassword.value = "";
+      resetConfirmPassword.value = "";
+      resetNewPassword.focus();
+    }
+
+    forgotButton.addEventListener("click", function () {
+      resetForm.reset();
+      resetPasswordForm.reset();
+      showResetMessage("", "");
+      showDateStep();
+      resetDialog.showModal();
+      window.setTimeout(function () {
+        resetSchoolId.focus();
+      }, 0);
+    });
+
+    resetCancel.addEventListener("click", function () {
+      resetDialog.close();
+    });
+
+    resetDialog.addEventListener("click", function (event) {
+      if (event.target === resetDialog) {
+        resetDialog.close();
+      }
+    });
+
+    resetDialog.addEventListener("close", function () {
+      resetSubmit.disabled = false;
+      resetSave.disabled = false;
+      showDateStep();
+      showResetMessage("", "");
+    });
+
+    resetForm.addEventListener("submit", async function (event) {
+      event.preventDefault();
+
+      resetSubmit.disabled = true;
+      showResetMessage("", "");
+
+      try {
+        const response = await fetch("/api/password-reset/verify", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Accept: "application/json"
+          },
+          body: JSON.stringify({
+            school_id: resetSchoolId.value.trim(),
+            date_of_birth: resetDob.value
+          })
+        });
+
+        const data = await readResetResponse(response);
+
+        if (!response.ok) {
+          showResetMessage(
+            data.error || "Your details could not be verified.",
+            "error"
+          );
+          return;
+        }
+
+        showResetMessage(
+          data.message || "Date of birth verified.",
+          "success"
+        );
+
+        showPasswordStep();
+      } catch (error) {
+        showResetMessage(
+          "Your details could not be verified. Try again.",
+          "error"
+        );
+      } finally {
+        resetSubmit.disabled = false;
+      }
+    });
+
+    resetPasswordForm.addEventListener("submit", async function (event) {
+      event.preventDefault();
+
+      resetSave.disabled = true;
+      showResetMessage("", "");
+
+      try {
+        const response = await fetch("/api/password-reset/verify", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Accept: "application/json"
+          },
+          body: JSON.stringify({
+            school_id: resetSchoolId.value.trim(),
+            date_of_birth: resetDob.value,
+            new_password: resetNewPassword.value,
+            confirm_password: resetConfirmPassword.value
+          })
+        });
+
+        const data = await readResetResponse(response);
+
+        if (!response.ok) {
+          showResetMessage(
+            data.error || "Could not change your password.",
+            "error"
+          );
+          return;
+        }
+
+        showResetMessage(
+          data.message || "Password updated. Opening your dashboard...",
+          "success"
+        );
+
+        window.location.href = data.redirect || "/landuser";
+      } catch (error) {
+        showResetMessage("Could not change your password. Try again.", "error");
+      } finally {
+        resetSave.disabled = false;
+      }
+    });
+
+    resetPasswordBack.addEventListener("click", function () {
+      showDateStep();
+      showResetMessage("", "");
+      resetSchoolId.focus();
+    });
+
+    /* ABOUT DIALOG */
+    const aboutButton = document.getElementById("about-button");
+    const aboutDialog = document.getElementById("about-dialog");
+    const aboutExplore = document.getElementById("about-explore");
+
+    aboutButton.addEventListener("click", function () {
+      aboutDialog.showModal();
+    });
+
+    aboutDialog.querySelectorAll("[data-close-about]").forEach(
+      function (button) {
+        button.addEventListener("click", function () {
+          aboutDialog.close();
+        });
+      }
+    );
+
+    aboutDialog.addEventListener("click", function (event) {
+      if (event.target === aboutDialog) {
+        aboutDialog.close();
+      }
+    });
+
+    aboutExplore.addEventListener("click", function () {
+      aboutDialog.close();
+      document.getElementById("scholarships").scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+      });
+    });
+  </script>
+
+  <script>
+    "use strict";
+
+    /*
+      Header shortcut buttons: highlight the button of the section
+      currently on screen. Navigation itself is plain anchor links.
+    */
+    (function () {
+      const navLinks = Array.from(
+        document.querySelectorAll(".site-nav a")
+      );
+
+      function setActive(id) {
+        navLinks.forEach(function (link) {
+          const isActive = link.getAttribute("href") === "#" + id;
+
+          link.classList.toggle("active", isActive);
+
+          if (isActive) {
+            link.setAttribute("aria-current", "true");
+          } else {
+            link.removeAttribute("aria-current");
+          }
+        });
+      }
+
+      navLinks.forEach(function (link) {
+        link.addEventListener("click", function () {
+          setActive(link.getAttribute("href").slice(1));
+        });
+      });
+
+      if (!("IntersectionObserver" in window)) {
+        return;
+      }
+
+      const sections = navLinks
+        .map(function (link) {
+          return document.querySelector(link.getAttribute("href"));
+        })
+        .filter(Boolean);
+
+      /* A thin band across the middle of the screen decides the section. */
+      const observer = new IntersectionObserver(
+        function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              setActive(entry.target.id);
+            }
+          });
+        },
+        { rootMargin: "-45% 0px -50% 0px", threshold: 0 }
+      );
+
+      sections.forEach(function (section) {
+        observer.observe(section);
+      });
+    })();
+  </script>
+
+</body>
+</html>
