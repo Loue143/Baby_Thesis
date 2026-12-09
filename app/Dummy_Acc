@@ -39,6 +39,43 @@ VALUES
   ('SCC-22-00015094', 'Dalag', 'Louegi', 'S.', 'Male', 'Ward 2', 9927150571, 'dalag.louegi@gmail.com');
 
 
+-- 1b. SQLITE DUMMY WORKER PROFILES (same 17 records as Students)
+CREATE TABLE IF NOT EXISTS Workers (
+    Worker_ID        INTEGER PRIMARY KEY AUTOINCREMENT,
+    Worker_School_ID TEXT NOT NULL UNIQUE,
+    L_name           TEXT,
+    F_name           TEXT,
+    M_name           TEXT,
+    Sex              TEXT,
+    Date_of_Birth    TEXT,
+    Address          TEXT,
+    Contact          TEXT,
+    Gmail            TEXT
+);
+
+INSERT OR IGNORE INTO Workers (
+    Worker_School_ID, L_name, F_name, M_name, Sex,
+    Date_of_Birth, Address, Contact, Gmail
+)
+VALUES
+  ('SCC-W-00015031', 'Sample', 'Jordan', 'A.', 'Female', '1982-01-01', 'Dummy Address 01, Minglanilla', '09000000001', 'worker01@example.test'),
+  ('SCC-W-00015032', 'Sample', 'Taylor', 'B.', 'Male', '1983-02-02', 'Dummy Address 02, Minglanilla', '09000000002', 'worker02@example.test'),
+  ('SCC-W-00015033', 'Sample', 'Morgan', 'C.', 'Female', '1984-03-03', 'Dummy Address 03, Minglanilla', '09000000003', 'worker03@example.test'),
+  ('SCC-W-00015034', 'Sample', 'Avery', 'D.', 'Male', '1985-04-04', 'Dummy Address 04, Minglanilla', '09000000004', 'worker04@example.test'),
+  ('SCC-W-00015035', 'Sample', 'Casey', 'E.', 'Female', '1986-05-05', 'Dummy Address 05, Minglanilla', '09000000005', 'worker05@example.test'),
+  ('SCC-W-00015036', 'Sample', 'Riley', 'F.', 'Male', '1987-06-06', 'Dummy Address 06, Minglanilla', '09000000006', 'worker06@example.test'),
+  ('SCC-W-00015037', 'Sample', 'Quinn', 'G.', 'Female', '1988-07-07', 'Dummy Address 07, Minglanilla', '09000000007', 'worker07@example.test'),
+  ('SCC-W-00015038', 'Sample', 'Skyler', 'H.', 'Male', '1989-08-08', 'Dummy Address 08, Minglanilla', '09000000008', 'worker08@example.test'),
+  ('SCC-W-00015039', 'Sample', 'Emerson', 'I.', 'Female', '1990-09-09', 'Dummy Address 09, Minglanilla', '09000000009', 'worker09@example.test'),
+  ('SCC-W-00015040', 'Sample', 'Rowan', 'J.', 'Male', '1991-10-10', 'Dummy Address 10, Minglanilla', '09000000010', 'worker10@example.test'),
+  ('SCC-W-00015041', 'Sample', 'Hayden', 'K.', 'Female', '1992-11-11', 'Dummy Address 11, Minglanilla', '09000000011', 'worker11@example.test'),
+  ('SCC-W-00015042', 'Sample', 'Parker', 'L.', 'Male', '1993-12-12', 'Dummy Address 12, Minglanilla', '09000000012', 'worker12@example.test'),
+  ('SCC-W-00015043', 'Sample', 'Sage', 'M.', 'Female', '1982-01-13', 'Dummy Address 13, Minglanilla', '09000000013', 'worker13@example.test'),
+  ('SCC-W-00015044', 'Sample', 'Reese', 'N.', 'Male', '1983-02-14', 'Dummy Address 14, Minglanilla', '09000000014', 'worker14@example.test'),
+  ('SCC-W-00015045', 'Sample', 'Cameron', 'O.', 'Female', '1984-03-15', 'Dummy Address 15, Minglanilla', '09000000015', 'worker15@example.test'),
+  ('SCC-W-00015046', 'Sample', 'Dakota', 'P.', 'Male', '1985-04-16', 'Dummy Address 16, Minglanilla', '09000000016', 'worker16@example.test'),
+  ('SCC-W-00015047', 'Sample', 'Finley', 'Q.', 'Female', '1986-05-17', 'Dummy Address 17, Minglanilla', '09000000017', 'worker17@example.test');
+
 -- 2. MYSQL QUERY FOR MainDB.sql (Student Table)
 INSERT INTO Student (StudentID, First_name, Last_name, Middle_name, Email, Phone_No, Address, City)
 VALUES

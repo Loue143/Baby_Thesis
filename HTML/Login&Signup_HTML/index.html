@@ -294,6 +294,32 @@
       display: none;
     }
 
+    .maintenance-notice {
+      margin: 0 0 13px;
+      padding: 11px 12px;
+      border: 1px solid #f1c878;
+      border-radius: 8px;
+      background: #fff4d8;
+      color: #573d0a;
+      font-size: 12px;
+      line-height: 1.5;
+    }
+
+    .maintenance-notice[hidden] {
+      display: none;
+    }
+
+    .maintenance-notice strong {
+      display: block;
+      margin-bottom: 3px;
+      font-size: 12px;
+    }
+
+    .maintenance-notice p {
+      margin: 0;
+      color: inherit;
+    }
+
     .auth-form {
       display: flex;
       flex-direction: column;
@@ -1034,6 +1060,12 @@
                 method="post"
                 autocomplete="off">
 
+                <section class="maintenance-notice" id="maintenance-notice"
+                  aria-live="polite" hidden>
+                  <strong>Under Maintenance</strong>
+                  <p id="maintenance-copy"></p>
+                </section>
+
                 <label for="school_id">School ID</label>
 
                 <input
@@ -1395,6 +1427,8 @@
     const schoolIdInput = document.getElementById("school_id");
     const passwordInput = document.getElementById("password");
     const message = document.getElementById("form-message");
+    const maintenanceNotice = document.getElementById("maintenance-notice");
+    const maintenanceCopy = document.getElementById("maintenance-copy");
 
     /*
       Clear login fields whenever this page is displayed,
@@ -1428,15 +1462,33 @@
       message.textContent =
         "The school ID or password is incorrect, or the account is not active.";
       message.hidden = false;
-    } else if (params.has("maintenance")) {
-      message.textContent =
-        "The portal is under maintenance. Student and staff sign-ins are paused. Please try again later.";
-      message.hidden = false;
     } else if (params.has("registered")) {
       message.textContent =
         "Account created. You can now log in.";
       message.hidden = false;
     }
+
+    async function loadMaintenanceNotice() {
+      try {
+        const response = await fetch("/api/maintenance-status", {
+          headers: { Accept: "application/json" },
+          cache: "no-store"
+        });
+        if (!response.ok) return;
+
+        const data = await response.json();
+        const state = data.maintenance || {};
+        if (!state.enabled) return;
+
+        maintenanceCopy.textContent = state.message ||
+          "The student portal is under maintenance. Please try again later.";
+        maintenanceNotice.hidden = false;
+      } catch (_) {
+        /* Keep the login page usable if the status check is unavailable. */
+      }
+    }
+
+    loadMaintenanceNotice();
 
     /*
       Forgot password: the date of birth on the student record is the

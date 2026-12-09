@@ -297,7 +297,7 @@
       box-shadow: 0 0 0 3px rgba(150,48,36,.08);
     }
 
-    /* BULK APPROVAL */
+    /* EXPORT AND UNIFAST EXCEL APPROVAL */
     .bulk-toggle {
       display: inline-flex;
       align-items: center;
@@ -314,13 +314,13 @@
       cursor: pointer;
     }
 
-    .bulk-toggle::after {
+    #excelToggle::after {
       content: "▾";
       font-size: 10px;
       transition: transform .18s ease;
     }
 
-    .bulk-toggle[aria-expanded="true"]::after { transform: rotate(180deg); }
+    #excelToggle[aria-expanded="true"]::after { transform: rotate(180deg); }
 
     .bulk-toggle:hover { background: var(--red-dark); border-color: var(--red-dark); }
 
@@ -389,61 +389,6 @@
       font-weight: 700;
       letter-spacing: .06em;
       text-transform: uppercase;
-    }
-
-    .bulk-counts {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .bulk-count {
-      min-width: 52px;
-      height: 34px;
-      padding: 0 12px;
-      border: 1px solid var(--border);
-      border-radius: 17px;
-      background: #fff;
-      color: var(--text);
-      font-size: 12px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .bulk-count.active {
-      border-color: var(--red);
-      background: var(--red);
-      color: #fff;
-    }
-
-    .bulk-custom {
-      width: 150px;
-      height: 34px;
-      padding: 0 12px;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      background: #fff;
-      color: var(--text);
-      font-size: 12px;
-    }
-
-    .bulk-dates { display: flex; gap: 12px; }
-
-    .bulk-dates input {
-      height: 34px;
-      padding: 0 10px;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      background: #fff;
-      color: var(--text);
-      font-size: 12px;
-    }
-
-    .bulk-hint {
-      margin: 14px 0 0;
-      color: var(--muted);
-      font-size: 11px;
-      line-height: 1.6;
     }
 
     .bulk-actions {
@@ -1581,10 +1526,13 @@
           <div class="panel-tools">
             <input class="search-input" type="search" id="granteeSearch"
               placeholder="Search grantees..." aria-label="Search grantees">
-            <button type="button" class="bulk-toggle" id="bulkToggle"
-              aria-expanded="false" aria-controls="bulkPanel">
-              Approve Multiple
+            <button type="button" class="bulk-toggle excel-toggle"
+              id="excelApproveButton" hidden>
+              Excel Based Approve
             </button>
+            <input type="file" id="excelApproveInput"
+              accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+              hidden>
             <button type="button" class="bulk-toggle excel-toggle"
               id="excelToggle" aria-expanded="false"
               aria-controls="excelPanel">
@@ -1592,59 +1540,6 @@
             </button>
           </div>
         </div>
-
-        <section class="bulk-panel" id="bulkPanel" hidden
-          aria-label="Approve multiple applications">
-          <p class="bulk-scope" id="bulkScope">Applies to: All Grantees</p>
-
-          <div class="bulk-row">
-            <div class="bulk-field">
-              <span class="bulk-field-label">Number to approve</span>
-              <div class="bulk-counts" id="bulkCounts">
-                <button type="button" class="bulk-count active"
-                  data-count="5">5</button>
-                <button type="button" class="bulk-count"
-                  data-count="10">10</button>
-                <button type="button" class="bulk-count"
-                  data-count="30">30</button>
-                <button type="button" class="bulk-count"
-                  data-count="60">60</button>
-                <button type="button" class="bulk-count"
-                  data-count="custom">Input Amount</button>
-              </div>
-              <input type="number" class="bulk-custom" id="bulkCustomCount"
-                min="1" max="1000" step="1" placeholder="Enter amount" hidden>
-            </div>
-
-            <div class="bulk-field">
-              <span class="bulk-field-label">Date span</span>
-              <div class="bulk-dates">
-                <input type="date" id="bulkFrom" aria-label="Span start date">
-                <input type="date" id="bulkTo" aria-label="Span end date">
-              </div>
-            </div>
-          </div>
-
-          <p class="bulk-hint">
-            Approves the earliest applications in the chosen span first.
-            Applications beyond that number stay pending.
-          </p>
-
-          <div class="bulk-actions">
-            <button type="button" class="bulk-submit" id="bulkSubmit">
-              Approve Applications
-            </button>
-            <button type="button" class="bulk-submit bulk-excel"
-              id="bulkExcel" hidden>
-              Excel Based Approve
-            </button>
-            <input type="file" id="bulkExcelInput"
-              accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
-              hidden>
-            <span class="bulk-result" id="bulkResult"
-              role="status" aria-live="polite"></span>
-          </div>
-        </section>
 
         <section class="bulk-panel" id="excelPanel" hidden
           aria-label="Generate Excel file">
@@ -1799,11 +1694,9 @@
           <form id="addStaffForm" class="staff-form">
             <label for="staffWorkerId">Worker ID</label>
             <input type="text" id="staffWorkerId" name="school_id"
-              placeholder="Enter worker ID" autocomplete="off"
+              placeholder="e.g. SCC-W-00015031" autocomplete="off"
               autocapitalize="characters" spellcheck="false"
-              maxlength="32"
-              pattern="[A-Za-z0-9][A-Za-z0-9\-]{2,31}"
-              title="3-32 letters, numbers, or hyphens" required>
+              maxlength="14" required>
 
             <label for="staffPassword">Password</label>
             <input type="password" id="staffPassword" name="password"
@@ -2118,7 +2011,6 @@
     */
     const API_URL = "/api/grantees";
     const UPDATE_STATUS_URL = "/api/grantees/update-status";
-    const APPROVE_BATCH_URL = "/api/grantees/approve-batch";
     const APPROVE_EXCEL_URL = "/api/grantees/approve-excel";
     const EXPORT_URL = "/api/grantees/export";
     const ANNOUNCEMENTS_URL = "/api/announcements";
@@ -2130,8 +2022,6 @@
     let isLoading = false;
     let staffAccounts = [];
     let staffRequestInProgress = false;
-    let bulkCount = 5;
-    let bulkBusy = false;
     let excelBusy = false;
     let excelApproveBusy = false;
     let announceBusy = false;
@@ -2140,17 +2030,8 @@
     const tableBody = document.getElementById("granteesTableBody");
     const searchInput = document.getElementById("granteeSearch");
     const tableCount = document.getElementById("tableCount");
-    const bulkToggle = document.getElementById("bulkToggle");
-    const bulkPanel = document.getElementById("bulkPanel");
-    const bulkScope = document.getElementById("bulkScope");
-    const bulkCounts = document.getElementById("bulkCounts");
-    const bulkCustomCount = document.getElementById("bulkCustomCount");
-    const bulkFrom = document.getElementById("bulkFrom");
-    const bulkTo = document.getElementById("bulkTo");
-    const bulkSubmit = document.getElementById("bulkSubmit");
-    const bulkExcel = document.getElementById("bulkExcel");
-    const bulkExcelInput = document.getElementById("bulkExcelInput");
-    const bulkResult = document.getElementById("bulkResult");
+    const excelApproveButton = document.getElementById("excelApproveButton");
+    const excelApproveInput = document.getElementById("excelApproveInput");
     const excelToggle = document.getElementById("excelToggle");
     const excelPanel = document.getElementById("excelPanel");
     const excelProgram = document.getElementById("excelProgram");
@@ -3015,72 +2896,25 @@
 
         searchInput.value = "";
         clearNotice();
-        updateBulkScope();
+        updateProgramTools();
         renderGrantees();
       });
     });
 
     searchInput.addEventListener("input", renderGrantees);
 
-    /* BULK APPROVAL (earliest applications first) */
-
-    function setBulkResult(message, tone) {
-      bulkResult.textContent = message;
-      bulkResult.className = "bulk-result" + (tone ? " " + tone : "");
-    }
-
-    function updateBulkScope() {
+    function updateProgramTools() {
       const allGrantees = selectedProgram === "all";
 
       excelToggle.hidden = !allGrantees;
+      excelApproveButton.hidden = selectedProgram !== "UniFAST Scholarship";
 
       if (!allGrantees) {
         excelToggle.setAttribute("aria-expanded", "false");
         excelPanel.hidden = true;
         setExcelResult("", "");
       }
-
-      if (allGrantees) {
-        bulkToggle.hidden = true;
-        bulkToggle.setAttribute("aria-expanded", "false");
-        bulkPanel.hidden = true;
-        setBulkResult("", "");
-        return;
-      }
-
-      bulkToggle.hidden = false;
-      bulkScope.textContent = "Applies to: " + selectedProgram;
-      bulkExcel.hidden = selectedProgram !== "UniFAST Scholarship";
     }
-
-    bulkToggle.addEventListener("click", () => {
-      const expanded = bulkToggle.getAttribute("aria-expanded") === "true";
-
-      bulkToggle.setAttribute("aria-expanded", String(!expanded));
-      bulkPanel.hidden = expanded;
-    });
-
-    bulkCounts.addEventListener("click", event => {
-      const button = event.target.closest(".bulk-count");
-
-      if (!button) return;
-
-      bulkCounts.querySelectorAll(".bulk-count").forEach(item => {
-        item.classList.toggle("active", item === button);
-      });
-
-      if (button.dataset.count === "custom") {
-        bulkCount = "custom";
-        bulkCustomCount.hidden = false;
-        bulkCustomCount.focus();
-      } else {
-        bulkCount = Number(button.dataset.count);
-        bulkCustomCount.hidden = true;
-        bulkCustomCount.value = "";
-      }
-
-      setBulkResult("", "");
-    });
 
     /* EXCEL EXPORT (All Grantees only) */
 
@@ -3160,80 +2994,6 @@
 
     excelSubmit.addEventListener("click", generateExcel);
 
-    async function approveMultiple() {
-      if (bulkBusy) return;
-
-      const count = bulkCount === "custom"
-        ? Number(bulkCustomCount.value)
-        : bulkCount;
-
-      if (!Number.isInteger(count) || count < 1 || count > 1000) {
-        setBulkResult("Enter a whole number between 1 and 1000.", "error");
-        return;
-      }
-
-      if (bulkFrom.value && bulkTo.value && bulkFrom.value > bulkTo.value) {
-        setBulkResult("The start date cannot be after the end date.", "error");
-        return;
-      }
-
-      bulkBusy = true;
-      bulkSubmit.disabled = true;
-      bulkSubmit.textContent = "Approving...";
-      setBulkResult("", "");
-
-      try {
-        const response = await fetch(APPROVE_BATCH_URL, {
-          method: "POST",
-          credentials: "same-origin",
-          headers: {
-            "Content-Type": "application/json",
-            Accept: "application/json"
-          },
-          body: JSON.stringify({
-            program: selectedProgram,
-            count,
-            from: bulkFrom.value,
-            to: bulkTo.value
-          })
-        });
-
-        const result = await readResponse(response);
-
-        if (!response.ok || result.success === false) {
-          throw new Error(
-            result.error ||
-            result.message ||
-            `Unable to approve applications (HTTP ${response.status}).`
-          );
-        }
-
-        await loadGrantees();
-
-        setBulkResult(
-          `Approved ${result.approved} application` +
-          `${result.approved === 1 ? "" : "s"}. ` +
-          `${result.remainingPending} still pending in this span.`,
-          "success"
-        );
-
-        showNotice(
-          `Approved ${result.approved} application` +
-          `${result.approved === 1 ? "" : "s"} for ` +
-          `${selectedProgram === "all" ? "All Grantees" : selectedProgram}.`,
-          "success"
-        );
-      } catch (error) {
-        setBulkResult(error.message, "error");
-      } finally {
-        bulkBusy = false;
-        bulkSubmit.disabled = false;
-        bulkSubmit.textContent = "Approve Applications";
-      }
-    }
-
-    bulkSubmit.addEventListener("click", approveMultiple);
-
     /* EXCEL BASED APPROVE (UniFAST) */
 
     function readFileAsBase64(file) {
@@ -3262,30 +3022,29 @@
 
     function setExcelApproveBusy(active) {
       excelApproveBusy = active;
-      bulkExcel.disabled = active;
-      bulkExcel.textContent = active
+      excelApproveButton.disabled = active;
+      excelApproveButton.textContent = active
         ? "Approving..."
         : "Excel Based Approve";
-      bulkSubmit.disabled = active || bulkBusy;
     }
 
     async function approveFromExcel(file) {
-      if (excelApproveBusy || bulkBusy) return;
+      if (excelApproveBusy || selectedProgram !== "UniFAST Scholarship") return;
 
       if (!/\.xlsx$/i.test(file.name || "")) {
-        setBulkResult("Choose an .xlsx workbook.", "error");
+        showNotice("Choose an .xlsx workbook.", "error");
         return;
       }
 
       if (file.size > 5 * 1024 * 1024) {
-        setBulkResult("That workbook is larger than 5 MB.", "error");
+        showNotice("That workbook is larger than 5 MB.", "error");
         return;
       }
 
       const program = selectedProgram;
 
       setExcelApproveBusy(true);
-      setBulkResult("Reading the workbook...", "");
+      showNotice("Reading the workbook...", "");
 
       try {
         const data = await readFileAsBase64(file);
@@ -3315,30 +3074,29 @@
         }
 
         await loadGrantees();
-        setBulkResult(result.message, "success");
         showNotice(result.message, "success");
       } catch (error) {
-        setBulkResult(error.message, "error");
+        showNotice(error.message, "error");
       } finally {
         setExcelApproveBusy(false);
-        bulkExcelInput.value = "";
+        excelApproveInput.value = "";
       }
     }
 
-    bulkExcel.addEventListener("click", () => {
-      if (excelApproveBusy || bulkBusy) return;
+    excelApproveButton.addEventListener("click", () => {
+      if (excelApproveBusy || selectedProgram !== "UniFAST Scholarship") return;
 
-      bulkExcelInput.value = "";
-      bulkExcelInput.click();
+      excelApproveInput.value = "";
+      excelApproveInput.click();
     });
 
-    bulkExcelInput.addEventListener("change", () => {
-      const file = bulkExcelInput.files && bulkExcelInput.files[0];
+    excelApproveInput.addEventListener("change", () => {
+      const file = excelApproveInput.files && excelApproveInput.files[0];
 
       if (file) approveFromExcel(file);
     });
 
-    updateBulkScope();
+    updateProgramTools();
 
     /* GRANTEE ACTIONS AND DETAILS */
 
@@ -3590,9 +3348,9 @@
         .toUpperCase();
       const password = document.getElementById("staffPassword").value;
 
-      if (!/^[A-Za-z0-9][A-Za-z0-9-]{2,31}$/.test(workerId)) {
+      if (!/^SCC-W-\d{8}$/i.test(workerId)) {
         showStaffNotice(
-          "Enter a valid ID (3-32 letters, numbers, or hyphens).",
+          "Enter a valid Worker ID.",
           "error"
         );
         return;

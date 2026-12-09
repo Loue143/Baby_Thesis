@@ -231,7 +231,9 @@ MAX_UPLOAD_FORM_BYTES = 3_200_000
 MAX_EXCEL_APPROVE_BYTES = 5 * 1024 * 1024
 MAX_EXCEL_APPROVE_FORM_BYTES = 7_000_000
 MAX_YEARS_OF_SERVICE = 60
-MAX_DEPENDENT_SLOT = 10
+MAX_ADMIN_SCHOLAR_APPLICANTS = 2
+MAX_OTHER_RELATIVE_APPLICANTS = 1
+MAX_DEPENDENT_SLOT = MAX_ADMIN_SCHOLAR_APPLICANTS
 
 ALLOWED_RELATIONSHIPS = {"Son", "Daughter", "Spouse", "Sibling", "Other"}
 MEMO_REFERENCE_PATTERN = re.compile(r"[A-Za-z0-9 ./_#-]{1,60}")
@@ -763,6 +765,49 @@ def load_student_lookup():
             "dob": dob_str,
             "age": calculate_age(dob_str),
         }
+
+    return lookup
+
+
+def load_worker_lookup():
+    """Map uppercase Worker IDs to their local dummy profile records."""
+
+    lookup = {}
+
+    if not DUMMY_ACC_PATH.is_file():
+        return lookup
+
+    try:
+        connection = sqlite3.connect(str(DUMMY_ACC_PATH), timeout=5)
+        connection.row_factory = sqlite3.Row
+        try:
+            rows = connection.execute(
+                """
+                SELECT Worker_School_ID, L_name, F_name, M_name, Sex,
+                       Date_of_Birth, Address, Contact, Gmail
+                FROM Workers
+                """
+            ).fetchall()
+        finally:
+            connection.close()
+
+    except sqlite3.Error as error:
+        print("Worker dummy-data lookup error:", error)
+        return lookup
+
+    for row in rows:
+        key = str(row["Worker_School_ID"] or "").strip().upper()
+        if key:
+            lookup[key] = {
+                "L_name": row["L_name"] or "",
+                "F_name": row["F_name"] or "",
+                "M_name": row["M_name"] or "",
+                "Sex": row["Sex"] or "",
+                "Date_of_Birth": row["Date_of_Birth"] or "",
+                "Address": row["Address"] or "",
+                "Contact": row["Contact"] or "",
+                "Gmail": row["Gmail"] or "",
+            }
 
     return lookup
 
@@ -1872,6 +1917,14 @@ def initialize_database():
                 + ". Back up the database and migrate the old column names."
             )
 
+        # Database-backed administrator accounts are Scholarship Heads.
+        # The built-in system administrator is configured separately.
+        connection.execute(
+            'UPDATE "User" SET U_Type = ? '
+            'WHERE LOWER(TRIM(U_Type)) IN (?, ?)',
+            ("Head", "admin", "administrator"),
+        )
+
         # These indexes accelerate the case-insensitive sign-in lookup and
         # are safe to create on existing databases without changing rows.
         connection.execute(
@@ -1903,6 +1956,8 @@ def initialize_database():
 # Change this pattern if your school IDs follow a fixed format.
 SCHOOL_ID_PATTERN = re.compile(r"[A-Za-z0-9][A-Za-z0-9-]{2,31}")
 SCHOOL_ID_ERROR = "Enter a valid ID (3-32 letters, numbers, or hyphens)."
+WORKER_ID_PATTERN = re.compile(r"SCC-W-\d{8}", re.IGNORECASE)
+WORKER_ID_ERROR = "Enter a Worker ID from the dummy Workers data (for example, SCC-W-00015031)."
 
 
 def normalize_school_id(value):
@@ -1915,6 +1970,16 @@ def is_valid_school_id(value):
     """Validate the format of a school or worker ID."""
 
     return bool(SCHOOL_ID_PATTERN.fullmatch(value or ""))
+
+
+def is_dummy_worker_id(value):
+    """Check the Worker ID format and require a matching dummy profile."""
+
+    school_id = normalize_school_id(value)
+    return bool(
+        WORKER_ID_PATTERN.fullmatch(school_id)
+        and school_id in load_worker_lookup()
+    )
 
 
 # =========================================================
@@ -2069,6 +2134,19 @@ class PortalHandler(SimpleHTTPRequestHandler):
 
         requested_path = posixpath.normpath(requested_path)
         route = requested_path.casefold()
+
+        if route == "/api/maintenance-status":
+            state = maintenance_state()
+            self._send_json(
+                {
+                    "maintenance": {
+                        "enabled": state["enabled"],
+                        "message": state["message"]
+                        or DEFAULT_MAINTENANCE_MESSAGE,
+                    }
+                }
+            )
+            return
 
         # Student and staff pages pause while maintenance mode is on.
         if route.startswith(MAINTENANCE_BLOCKED_GET_PREFIXES):
@@ -2298,7 +2376,6 @@ class PortalHandler(SimpleHTTPRequestHandler):
             "/api/scholarships/working-scholar",
             "/api/scholarships/academic-scholar",
             "/api/grantees/update-status",
-            "/api/grantees/approve-batch",
             "/api/grantees/approve-excel",
             "/api/grantees/export",
             "/api/announcements",
@@ -2388,9 +2465,6 @@ class PortalHandler(SimpleHTTPRequestHandler):
 
         elif route == "/api/grantees/update-status":
             self._update_grantee_status(form)
-
-        elif route == "/api/grantees/approve-batch":
-            self._approve_grantees_batch(form)
 
         elif route == "/api/grantees/export":
             self._export_grantees_excel(form)
@@ -2509,7 +2583,41 @@ class PortalHandler(SimpleHTTPRequestHandler):
         return ADMIN_SESSIONS.get(token or "")
 
     def _is_authenticated_admin(self):
-        return self._admin_role() in {"super_admin", "admin"}
+        role = self._admin_role()
+
+        if role == "super_admin":
+            return True
+
+        if role != "admin":
+            return False
+
+        token = self._cookie_value("portal_admin") or ""
+        user_id = ADMIN_ACCOUNTS.get(token)
+
+        if user_id is None:
+            return False
+
+        try:
+            with database_connection() as connection:
+                account = connection.execute(
+                    'SELECT U_Type FROM "User" WHERE U_ID = ?',
+                    (user_id,),
+                ).fetchone()
+        except sqlite3.Error as error:
+            print("Admin session account lookup error:", error)
+            return False
+
+        if account and str(account[0] or "").strip().casefold() in {
+            "head",
+            "admin",
+            "administrator",
+        }:
+            return True
+
+        ADMIN_SESSIONS.pop(token, None)
+        ADMIN_ACCOUNTS.pop(token, None)
+        _delete_session_from_db(token)
+        return False
 
     def _is_super_admin(self):
         return self._admin_role() == "super_admin"
@@ -2755,6 +2863,14 @@ class PortalHandler(SimpleHTTPRequestHandler):
 
         return dict(row) if row is not None else None
 
+    def _dummy_worker(self, worker_id):
+        """Return a local dummy Worker record for a Head or Staff ID."""
+
+        if not worker_id:
+            return None
+
+        return load_worker_lookup().get(str(worker_id).strip().upper())
+
     def _account_row(self, user_id):
         """Return (school ID, status) for a "User" row."""
 
@@ -2877,15 +2993,18 @@ class PortalHandler(SimpleHTTPRequestHandler):
             )
             return
 
-        student = self._dummy_student(identity["school_id"]) or {}
+        if identity["account_type"] in {"admin", "worker"}:
+            profile_data = self._dummy_worker(identity["school_id"]) or {}
+        else:
+            profile_data = self._dummy_student(identity["school_id"]) or {}
 
-        first_name = (student.get("F_name") or "").strip()
-        middle_name = (student.get("M_name") or "").strip()
-        last_name = (student.get("L_name") or "").strip()
+        first_name = (profile_data.get("F_name") or "").strip()
+        middle_name = (profile_data.get("M_name") or "").strip()
+        last_name = (profile_data.get("L_name") or "").strip()
         full_name = " ".join(
             part for part in (first_name, middle_name, last_name) if part
         )
-        gmail = (student.get("Gmail") or "").strip()
+        gmail = (profile_data.get("Gmail") or "").strip()
 
         self._send_json(
             {
@@ -2897,10 +3016,10 @@ class PortalHandler(SimpleHTTPRequestHandler):
                 "middleName": middle_name,
                 "lastName": last_name,
                 "fullName": full_name,
-                "sex": (student.get("Sex") or "").strip(),
-                "dateOfBirth": (student.get("Date_of_Birth") or "").strip(),
-                "address": (student.get("Address") or "").strip(),
-                "contact": self._format_contact(student.get("Contact")),
+                "sex": (profile_data.get("Sex") or "").strip(),
+                "dateOfBirth": (profile_data.get("Date_of_Birth") or "").strip(),
+                "address": (profile_data.get("Address") or "").strip(),
+                "contact": self._format_contact(profile_data.get("Contact")),
                 "gmail": gmail,
                 "canChangePassword": identity["can_change_password"],
                 "passwordNotice": identity["notice"],
@@ -3230,7 +3349,7 @@ class PortalHandler(SimpleHTTPRequestHandler):
         account_type = str(user_type or "").strip().casefold()
 
         # 5. Admin database accounts open the Scholarship Head dashboard.
-        if account_type in {"admin", "administrator"}:
+        if account_type in {"head", "admin", "administrator"}:
             self._create_admin_session("admin", user_id)
             return
 
@@ -3471,6 +3590,10 @@ class PortalHandler(SimpleHTTPRequestHandler):
             self._send_json({"error": SCHOOL_ID_ERROR}, 400)
             return
 
+        if not is_dummy_worker_id(school_id):
+            self._send_json({"error": WORKER_ID_ERROR}, 404)
+            return
+
         if not password.strip():
             self._send_json({"error": "Password is required."}, 400)
             return
@@ -3548,7 +3671,7 @@ class PortalHandler(SimpleHTTPRequestHandler):
             )
 
     # -----------------------------------------------------
-    # ADD ADMIN USING WORKER ID (SUPER ADMIN ONLY)
+    # ADD SCHOLARSHIP HEAD ACCOUNT (SUPER ADMIN ONLY)
     # -----------------------------------------------------
 
     def _add_admin(self, form):
@@ -3559,7 +3682,7 @@ class PortalHandler(SimpleHTTPRequestHandler):
             )
             return
 
-        self._create_account(form, "Admin", "Administrator")
+        self._create_account(form, "Head", "Scholarship Head")
 
     # -----------------------------------------------------
     # ADD STAFF USING WORKER ID (ADMIN)
@@ -4646,204 +4769,6 @@ class PortalHandler(SimpleHTTPRequestHandler):
                 500,
             )
 
-    def _approve_grantees_batch(self, form):
-        """Approve the earliest pending applications in a date span.
-
-        The admin picks one scholarship program, how many
-        applications to approve, and an optional application-date span.
-        Applications are approved oldest first; anything beyond the
-        chosen number is left pending.
-        """
-
-        if not self._is_authenticated_admin():
-            self._send_json(
-                {"error": "Unauthorized. Admin access required."},
-                401,
-            )
-            return
-
-        program = (self._field(form, "program") or "all").strip()
-        from_date = (self._field(form, "from") or "").strip()
-        to_date = (self._field(form, "to") or "").strip()
-
-        try:
-            count = int(self._field(form, "count"))
-        except (TypeError, ValueError):
-            count = 0
-
-        if count < 1 or count > 1000:
-            self._send_json(
-                {"error": "Choose a number between 1 and 1000."},
-                400,
-            )
-            return
-
-        date_pattern = re.compile(r"\d{4}-\d{2}-\d{2}")
-
-        for value in (from_date, to_date):
-            if value and not date_pattern.fullmatch(value):
-                self._send_json(
-                    {"error": "Dates must use YYYY-MM-DD."},
-                    400,
-                )
-                return
-
-        if from_date and to_date and from_date > to_date:
-            self._send_json(
-                {"error": "The start date cannot be after the end date."},
-                400,
-            )
-            return
-
-        sources = [
-            source
-            for source in GRANTEE_SOURCES
-            if source["program"].casefold() == program.casefold()
-        ]
-
-        if not sources:
-            self._send_json(
-                {
-                    "error": (
-                        "Bulk approval works on one scholarship "
-                        "program at a time."
-                    )
-                },
-                400,
-            )
-            return
-
-        date_conditions = []
-        date_params = []
-
-        if from_date:
-            date_conditions.append("date(t.application_date) >= date(?)")
-            date_params.append(from_date)
-
-        if to_date:
-            date_conditions.append("date(t.application_date) <= date(?)")
-            date_params.append(to_date)
-
-        def pending_where():
-            conditions = [
-                "LOWER(COALESCE(t.status, 'pending')) "
-                "IN ('pending', 'eligible')"
-            ] + date_conditions
-
-            return " WHERE " + " AND ".join(conditions)
-
-        approved = 0
-        remaining_pending = 0
-
-        try:
-            with database_connection() as connection:
-                table_names = {
-                    row[0].casefold(): row[0]
-                    for row in connection.execute(
-                        """
-                        SELECT name
-                        FROM sqlite_master
-                        WHERE type = 'table'
-                        """
-                    ).fetchall()
-                }
-
-                candidates = []
-
-                for source in sources:
-                    actual_table = table_names.get(
-                        source["table"].casefold()
-                    )
-
-                    if actual_table is None:
-                        continue
-
-                    # Table and column names come from GRANTEE_SOURCES,
-                    # never from user input.
-                    rows = connection.execute(
-                        f'SELECT t."{source["id_column"]}", '
-                        "t.application_date, t.status, u.U_SID "
-                        f'FROM "{actual_table}" AS t '
-                        'LEFT JOIN "User" AS u ON u.U_ID = t.U_ID'
-                        f"{pending_where()}",
-                        date_params,
-                    ).fetchall()
-
-                    for record_id, applied_on, status, sid in rows:
-                        candidates.append(
-                            (
-                                str(applied_on or ""),
-                                source["code"],
-                                source,
-                                actual_table,
-                                record_id,
-                                status,
-                                sid,
-                            )
-                        )
-
-                candidates.sort(key=lambda item: (item[0], item[1]))
-
-                for (
-                    _applied_on,
-                    _code,
-                    source,
-                    table,
-                    record_id,
-                    status,
-                    sid,
-                ) in candidates[:count]:
-                    cursor = connection.execute(
-                        f'UPDATE "{table}" SET status = ? '
-                        f'WHERE "{source["id_column"]}" = ?',
-                        ("Approved", record_id),
-                    )
-
-                    approved += cursor.rowcount
-
-                    if cursor.rowcount:
-                        log_admin_decision(
-                            connection,
-                            self._admin_role(),
-                            sid,
-                            source["program"],
-                            status,
-                            "Approved",
-                            "Bulk Approve",
-                        )
-
-                for source in sources:
-                    actual_table = table_names.get(
-                        source["table"].casefold()
-                    )
-
-                    if actual_table is None:
-                        continue
-
-                    remaining_pending += connection.execute(
-                        f'SELECT COUNT(*) FROM "{actual_table}" AS t'
-                        f"{pending_where()}",
-                        date_params,
-                    ).fetchone()[0]
-
-        except sqlite3.Error as error:
-            print("Batch approval database error:", error)
-
-            self._send_json(
-                {"error": "Could not approve the applications."},
-                500,
-            )
-            return
-
-        self._send_json(
-            {
-                "success": True,
-                "approved": approved,
-                "requested": count,
-                "remainingPending": remaining_pending,
-            }
-        )
-
     def _approve_grantees_from_excel(self):
         """Apply Approve/Reject decisions from an uploaded workbook.
 
@@ -5022,6 +4947,7 @@ class PortalHandler(SimpleHTTPRequestHandler):
                                     target,
                                     "Excel Upload",
                                 )
+
                         else:
                             unchanged += 1
 
@@ -5224,18 +5150,10 @@ class PortalHandler(SimpleHTTPRequestHandler):
                     """
                     SELECT U_ID, U_SID, U_Status
                     FROM "User"
-                    WHERE LOWER(U_Type) = 'admin'
+                    WHERE LOWER(TRIM(U_Type)) IN ('head', 'admin', 'administrator')
                     ORDER BY U_ID DESC
                     """
                 ).fetchall()
-
-                user_count = connection.execute(
-                    """
-                    SELECT COUNT(*)
-                    FROM "User"
-                    WHERE LOWER(U_Type) = 'user'
-                    """
-                ).fetchone()[0]
 
             self._send_json(
                 {
@@ -5243,13 +5161,12 @@ class PortalHandler(SimpleHTTPRequestHandler):
                         {
                             "id": row[0],
                             "school_id": row[1],
-                            "role": "Admin",
+                            "role": "Scholarship Head",
                             "status": row[2] or "Active",
                         }
                         for row in admins
                     ],
                     "totalAdmins": len(admins),
-                    "totalUsers": user_count,
                 }
             )
 
@@ -5346,6 +5263,7 @@ class PortalHandler(SimpleHTTPRequestHandler):
         admins = (
             type_counts.get("admin", 0)
             + type_counts.get("administrator", 0)
+            + type_counts.get("head", 0)
         )
         staff = (
             type_counts.get("staff", 0)
@@ -6034,6 +5952,10 @@ class PortalHandler(SimpleHTTPRequestHandler):
             self._send_json({"error": SCHOOL_ID_ERROR}, 400)
             return
 
+        if not is_dummy_worker_id(employee_id):
+            self._send_json({"error": WORKER_ID_ERROR}, 400)
+            return
+
         try:
             years = int(self._field(form, "years_of_service").strip())
         except ValueError:
@@ -6137,6 +6059,10 @@ class PortalHandler(SimpleHTTPRequestHandler):
 
         try:
             with database_connection() as connection:
+                # Serialize employee-cap checks so concurrent submissions
+                # cannot both consume the same remaining slot.
+                connection.execute("BEGIN IMMEDIATE")
+
                 # Only one scholarship application at a time (any program).
                 active_program = find_active_application(connection, user_id)
 
@@ -6178,31 +6104,50 @@ class PortalHandler(SimpleHTTPRequestHandler):
                     )
                     return
 
-                # A dependent slot of an employee can only be used once.
-                slot_taken = connection.execute(
+                active_employee_applicants = connection.execute(
                     """
-                    SELECT SA_ID
+                    SELECT COUNT(DISTINCT U_ID)
                     FROM Admin_Scholar
-                    WHERE UPPER(employee_id) = ?
-                      AND dependent_slot_number = ?
-                      AND LOWER(COALESCE(status, 'pending'))
-                          IN ('pending', 'eligible', 'approved')
-                    LIMIT 1
+                    WHERE UPPER(TRIM(employee_id)) = ?
+                      AND LOWER(TRIM(COALESCE(status, 'pending')))
+                          IN ('applied', 'pending', 'eligible', 'approved')
                     """,
-                    (employee_id, slot),
-                ).fetchone()
+                    (employee_id,),
+                ).fetchone()[0]
 
-                if slot_taken:
-                    self._send_json(
-                        {
-                            "error": (
-                                "That dependent slot is already used for "
-                                "this employee."
-                            )
-                        },
-                        409,
-                    )
-                    return
+                cap_reached = (
+                    active_employee_applicants
+                    >= MAX_ADMIN_SCHOLAR_APPLICANTS
+                )
+
+                if not cap_reached:
+                    # A dependent slot of an employee can only be used once.
+                    slot_taken = connection.execute(
+                        """
+                        SELECT SA_ID
+                        FROM Admin_Scholar
+                        WHERE UPPER(TRIM(employee_id)) = ?
+                          AND dependent_slot_number = ?
+                          AND LOWER(TRIM(COALESCE(status, 'pending')))
+                              IN ('applied', 'pending', 'eligible', 'approved')
+                        LIMIT 1
+                        """,
+                        (employee_id, slot),
+                    ).fetchone()
+
+                    if slot_taken:
+                        self._send_json(
+                            {
+                                "error": (
+                                    "That dependent slot is already used for "
+                                    "this employee."
+                                )
+                            },
+                            409,
+                        )
+                        return
+
+                application_status = "Rejected" if cap_reached else "Pending"
 
                 employee_id_link = (
                     save_application_file(id_file, "admin", "employee_id")
@@ -6219,7 +6164,7 @@ class PortalHandler(SimpleHTTPRequestHandler):
                             dependent_slot_number = ?,
                             memo_reference = ?,
                             employee_id_link = ?,
-                            status = 'Pending'
+                            status = ?
                         WHERE SA_ID = ?
                           AND U_ID = ?
                           AND LOWER(COALESCE(status, 'pending')) = 'incomplete'
@@ -6231,6 +6176,7 @@ class PortalHandler(SimpleHTTPRequestHandler):
                             slot,
                             memo_reference,
                             employee_id_link,
+                            application_status,
                             incomplete["id"],
                             user_id,
                         ),
@@ -6262,7 +6208,7 @@ class PortalHandler(SimpleHTTPRequestHandler):
                             employee_id_link,
                             status
                         )
-                        VALUES (?, ?, ?, ?, ?, ?, ?, 'Pending')
+                        VALUES (?, ?, ?, ?, ?, ?, ?, ?)
                         """,
                         (
                             user_id,
@@ -6272,24 +6218,35 @@ class PortalHandler(SimpleHTTPRequestHandler):
                             slot,
                             memo_reference,
                             employee_id_link,
+                            application_status,
                         ),
                     )
 
                     application_id = cursor.lastrowid
 
+            if application_status == "Rejected":
+                response_message = (
+                    "The employee ID has reached the limit of "
+                    f"{MAX_ADMIN_SCHOLAR_APPLICANTS} Admin Scholar applicants. "
+                    "This application was automatically rejected."
+                )
+            elif incomplete:
+                response_message = (
+                    "Your updated application was resubmitted and is now "
+                    "pending review."
+                )
+            else:
+                response_message = (
+                    "Your application was submitted and is now pending review."
+                )
+
             self._send_json(
                 {
                     "success": True,
-                    "message": (
-                        "Your updated application was resubmitted and is "
-                        "now pending review."
-                        if incomplete
-                        else "Your application was submitted and is now "
-                        "pending review."
-                    ),
+                    "message": response_message,
                     "application": {
                         "id": application_id,
-                        "status": "Pending",
+                        "status": application_status,
                     },
                 },
                 201,
@@ -6324,6 +6281,10 @@ class PortalHandler(SimpleHTTPRequestHandler):
 
         if not is_valid_school_id(employee_id):
             self._send_json({"error": SCHOOL_ID_ERROR}, 400)
+            return
+
+        if not is_dummy_worker_id(employee_id):
+            self._send_json({"error": WORKER_ID_ERROR}, 400)
             return
 
         try:
@@ -6400,6 +6361,10 @@ class PortalHandler(SimpleHTTPRequestHandler):
 
         try:
             with database_connection() as connection:
+                # Serialize employee-cap checks so concurrent submissions
+                # cannot both consume the same remaining slot.
+                connection.execute("BEGIN IMMEDIATE")
+
                 # Only one scholarship application at a time (any program).
                 active_program = find_active_application(connection, user_id)
 
@@ -6441,6 +6406,22 @@ class PortalHandler(SimpleHTTPRequestHandler):
                     )
                     return
 
+                active_employee_applicants = connection.execute(
+                    """
+                    SELECT COUNT(DISTINCT U_ID)
+                    FROM Other_Relative
+                    WHERE UPPER(TRIM(employee_id)) = ?
+                      AND LOWER(TRIM(COALESCE(status, 'pending')))
+                          IN ('applied', 'pending', 'eligible', 'approved')
+                    """,
+                    (employee_id,),
+                ).fetchone()[0]
+                cap_reached = (
+                    active_employee_applicants
+                    >= MAX_OTHER_RELATIVE_APPLICANTS
+                )
+                application_status = "Rejected" if cap_reached else "Pending"
+
                 employee_id_link = (
                     save_application_file(id_file, "relative", "employee_id")
                     or existing_link
@@ -6454,7 +6435,7 @@ class PortalHandler(SimpleHTTPRequestHandler):
                             years_of_service = ?,
                             relative_relationship = ?,
                             employee_id_link = ?,
-                            status = 'Pending'
+                            status = ?
                         WHERE SO_ID = ?
                           AND U_ID = ?
                           AND LOWER(COALESCE(status, 'pending')) = 'incomplete'
@@ -6464,6 +6445,7 @@ class PortalHandler(SimpleHTTPRequestHandler):
                             years,
                             relationship,
                             employee_id_link,
+                            application_status,
                             incomplete["id"],
                             user_id,
                         ),
@@ -6493,7 +6475,7 @@ class PortalHandler(SimpleHTTPRequestHandler):
                             employee_id_link,
                             status
                         )
-                        VALUES (?, ?, ?, ?, ?, 'Pending')
+                        VALUES (?, ?, ?, ?, ?, ?)
                         """,
                         (
                             user_id,
@@ -6501,24 +6483,35 @@ class PortalHandler(SimpleHTTPRequestHandler):
                             years,
                             relationship,
                             employee_id_link,
+                            application_status,
                         ),
                     )
 
                     application_id = cursor.lastrowid
 
+            if application_status == "Rejected":
+                response_message = (
+                    "The employee ID has reached the limit of "
+                    f"{MAX_OTHER_RELATIVE_APPLICANTS} Other Relatives applicant. "
+                    "This application was automatically rejected."
+                )
+            elif incomplete:
+                response_message = (
+                    "Your updated application was resubmitted and is now "
+                    "pending review."
+                )
+            else:
+                response_message = (
+                    "Your application was submitted and is now pending review."
+                )
+
             self._send_json(
                 {
                     "success": True,
-                    "message": (
-                        "Your updated application was resubmitted and is "
-                        "now pending review."
-                        if incomplete
-                        else "Your application was submitted and is now "
-                        "pending review."
-                    ),
+                    "message": response_message,
                     "application": {
                         "id": application_id,
-                        "status": "Pending",
+                        "status": application_status,
                     },
                 }
             )

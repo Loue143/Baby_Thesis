@@ -325,6 +325,95 @@
       box-shadow: 0 0 0 3px rgba(150, 48, 36, 0.08);
     }
 
+    .screening-intro {
+      margin: 0 0 18px;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.6;
+    }
+
+    .screening-card-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .screening-card {
+      min-width: 0;
+      padding: 17px;
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      background: #fffdfc;
+    }
+
+    .screening-card-title {
+      margin: 0 0 5px;
+      color: var(--text);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 19px;
+      font-weight: 400;
+      line-height: 1.3;
+    }
+
+    .screening-card-description {
+      margin: 0 0 15px;
+      color: var(--muted);
+      font-size: 11px;
+      line-height: 1.5;
+    }
+
+    .screening-card .screening-fields {
+      gap: 12px;
+    }
+
+    .screening-control,
+    .screening-operator {
+      min-height: 40px;
+      padding: 9px 11px;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      background: var(--white);
+      color: var(--text);
+      font: inherit;
+      font-size: 12px;
+    }
+
+    .screening-control:focus,
+    .screening-operator:focus {
+      border-color: #e3b6b0;
+      outline: 2px solid #f6dfdc;
+    }
+
+    .screening-fields {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .screening-field {
+      display: grid;
+      align-content: start;
+      gap: 7px;
+      min-width: 0;
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .screening-field-hint {
+      color: var(--muted);
+      font-size: 10px;
+      font-weight: 400;
+      line-height: 1.5;
+    }
+
+    .screening-number-controls {
+      display: grid;
+      grid-template-columns: minmax(135px, 0.8fr) minmax(100px, 1fr);
+      gap: 8px;
+    }
+
     /* GRANTEE TABLE */
     .table-scroll {
       width: 100%;
@@ -557,7 +646,32 @@
 
     /* PROFILE */
     .profile-card {
-      max-width: 650px;
+      max-width: none;
+    }
+
+    .profile-panels {
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(300px, 0.9fr);
+      align-items: start;
+      gap: 18px;
+    }
+
+    .profile-section-card {
+      min-width: 0;
+      padding: 20px;
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--red);
+      border-radius: 12px;
+      background: var(--white);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.025);
+    }
+
+    .profile-section-title {
+      margin: 0 0 16px;
+      color: var(--text);
+      font-family: var(--sans, "Segoe UI", Arial, sans-serif);
+      font-size: 17px;
+      font-weight: 700;
     }
 
     .profile-avatar {
@@ -616,23 +730,10 @@
     }
 
     .profile-help {
+      margin: 14px 0 0;
       color: var(--muted);
       font-size: 12px;
       line-height: 1.7;
-    }
-
-    .profile-divider {
-      margin: 6px 0 20px;
-      border: 0;
-      border-top: 1px solid var(--border);
-    }
-
-    .profile-subtitle {
-      margin: 0 0 14px;
-      color: var(--text);
-      font-family: var(--sans, "Segoe UI", Arial, sans-serif);
-      font-size: 16px;
-      font-weight: 700;
     }
 
     .profile-message {
@@ -1045,6 +1146,14 @@
         width: 230px;
       }
 
+      .profile-panels {
+        grid-template-columns: 1fr;
+      }
+
+      .screening-card-grid {
+        grid-template-columns: 1fr;
+      }
+
       .main-content {
         padding: 28px 22px;
       }
@@ -1131,6 +1240,18 @@
 
       .search-input {
         width: 100%;
+      }
+
+      .screening-fields {
+        grid-template-columns: 1fr;
+      }
+
+      .screening-card-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .screening-number-controls {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
       }
     }
 
@@ -1254,6 +1375,11 @@
           </div>
         </div>
 
+        <button type="button" class="nav-link" id="eligibilityScreeningButton">
+          <span class="nav-icon" aria-hidden="true">✓</span>
+          <span>Eligibility Screening</span>
+        </button>
+
         <button type="button" class="nav-link" id="profileButton">
           <span class="nav-icon" aria-hidden="true">👤</span>
           <span>Profile</span>
@@ -1373,9 +1499,62 @@
 
       </section>
 
+      <!-- ELIGIBILITY SCREENING -->
+      <section class="content-panel" id="eligibilityScreeningPanel" hidden>
+        <div class="panel-heading">
+          <div>
+            <h2 class="panel-title">Eligibility Screening</h2>
+            <p class="panel-description">
+              Screen pending applications using the requirements for each scholarship.
+            </p>
+          </div>
+        </div>
+
+        <p class="screening-intro">
+          Each scholarship has its own filter choices. For numeric grade fields, 1.00 is the highest grade.
+        </p>
+
+        <div class="screening-card-grid">
+          <article class="screening-card" data-screening-program="Employee's Dependents Scholarship">
+            <h3 class="screening-card-title">Employee's Dependents Scholarship (Admin Scholar)</h3>
+            <p class="screening-card-description">Filter by dependent slot and relationship.</p>
+            <div class="screening-fields" data-screening-fields></div>
+          </article>
+
+          <article class="screening-card" data-screening-program="Tuition Fee Discount for Other Relatives">
+            <h3 class="screening-card-title">Tuition Fee Discount for Other Relatives</h3>
+            <p class="screening-card-description">Filter by the applicant's relationship to the employee.</p>
+            <div class="screening-fields" data-screening-fields></div>
+          </article>
+
+          <article class="screening-card" data-screening-program="Sports and Athletics Scholarship">
+            <h3 class="screening-card-title">Sports and Athletics Scholarship</h3>
+            <p class="screening-card-description">Filter varsity membership, competition level, absences, and term average.</p>
+            <div class="screening-fields" data-screening-fields></div>
+          </article>
+
+          <article class="screening-card" data-screening-program="UniFAST Scholarship">
+            <h3 class="screening-card-title">UniFAST Scholarship</h3>
+            <p class="screening-card-description">Filter by 4Ps membership and monthly household income.</p>
+            <div class="screening-fields" data-screening-fields></div>
+          </article>
+
+          <article class="screening-card" data-screening-program="Working Scholar Program">
+            <h3 class="screening-card-title">Working Scholar Program</h3>
+            <p class="screening-card-description">Filter by average grade and failing grades.</p>
+            <div class="screening-fields" data-screening-fields></div>
+          </article>
+
+          <article class="screening-card" data-screening-program="Academic Scholarship Program">
+            <h3 class="screening-card-title">Academic Scholarship Program</h3>
+            <p class="screening-card-description">Filter by GWA and lowest subject grade.</p>
+            <div class="screening-fields" data-screening-fields></div>
+          </article>
+        </div>
+      </section>
+
       <!-- PROFILE SECTION -->
       <section class="content-panel profile-card" id="profilePanel" hidden>
-
         <div class="panel-heading">
           <div>
             <h2 class="panel-title">My Profile</h2>
@@ -1385,150 +1564,155 @@
           </div>
         </div>
 
-        <div class="profile-avatar" aria-hidden="true">👤</div>
+        <div class="profile-panels">
+          <article class="profile-section-card">
+            <h3 class="profile-section-title">Personal Information</h3>
+            <div class="profile-avatar" aria-hidden="true">👤</div>
 
-        <div class="profile-grid">
-          <div class="profile-field profile-wide">
-            <label for="profileName">Full Name</label>
-            <input
-              class="profile-input"
-              id="profileName"
-              value="Loading..."
-              readonly>
-          </div>
+            <div class="profile-grid">
+              <div class="profile-field profile-wide">
+                <label for="profileName">Full Name</label>
+                <input
+                  class="profile-input"
+                  id="profileName"
+                  value="Loading..."
+                  readonly>
+              </div>
 
-          <div class="profile-field">
-            <label for="profileSchoolId">Worker ID</label>
-            <input
-              class="profile-input"
-              id="profileSchoolId"
-              value="Loading..."
-              readonly>
-          </div>
+              <div class="profile-field">
+                <label for="profileSchoolId">Worker ID</label>
+                <input
+                  class="profile-input"
+                  id="profileSchoolId"
+                  value="Loading..."
+                  readonly>
+              </div>
 
-          <div class="profile-field">
-            <label for="profileRole">Account Role</label>
-            <input
-              class="profile-input"
-              id="profileRole"
-              value="Worker"
-              readonly>
-          </div>
+              <div class="profile-field">
+                <label for="profileRole">Account Role</label>
+                <input
+                  class="profile-input"
+                  id="profileRole"
+                  value="Worker"
+                  readonly>
+              </div>
 
-          <div class="profile-field">
-            <label for="profileStatus">Account Status</label>
-            <input
-              class="profile-input"
-              id="profileStatus"
-              value=""
-              readonly>
-          </div>
+              <div class="profile-field">
+                <label for="profileStatus">Account Status</label>
+                <input
+                  class="profile-input"
+                  id="profileStatus"
+                  value=""
+                  readonly>
+              </div>
 
-          <div class="profile-field">
-            <label for="profileSex">Sex</label>
-            <input
-              class="profile-input"
-              id="profileSex"
-              value=""
-              readonly>
-          </div>
+              <div class="profile-field">
+                <label for="profileSex">Sex</label>
+                <input
+                  class="profile-input"
+                  id="profileSex"
+                  value=""
+                  readonly>
+              </div>
 
-          <div class="profile-field">
-            <label for="profileDob">Date of Birth</label>
-            <input
-              class="profile-input"
-              id="profileDob"
-              value=""
-              readonly>
-          </div>
+              <div class="profile-field">
+                <label for="profileDob">Date of Birth</label>
+                <input
+                  class="profile-input"
+                  id="profileDob"
+                  value=""
+                  readonly>
+              </div>
 
-          <div class="profile-field profile-wide">
-            <label for="profileAddress">Address</label>
-            <input
-              class="profile-input"
-              id="profileAddress"
-              value=""
-              readonly>
-          </div>
+              <div class="profile-field profile-wide">
+                <label for="profileAddress">Address</label>
+                <input
+                  class="profile-input"
+                  id="profileAddress"
+                  value=""
+                  readonly>
+              </div>
 
-          <div class="profile-field">
-            <label for="profileContact">Contact Number</label>
-            <input
-              class="profile-input"
-              id="profileContact"
-              value=""
-              readonly>
-          </div>
+              <div class="profile-field">
+                <label for="profileContact">Contact Number</label>
+                <input
+                  class="profile-input"
+                  id="profileContact"
+                  value=""
+                  readonly>
+              </div>
 
-          <div class="profile-field">
-            <label for="profileEmail">Gmail Address</label>
-            <input
-              class="profile-input"
-              id="profileEmail"
-              value="Not on record"
-              readonly>
-          </div>
+              <div class="profile-field">
+                <label for="profileEmail">Gmail Address</label>
+                <input
+                  class="profile-input"
+                  id="profileEmail"
+                  value="Not on record"
+                  readonly>
+              </div>
+            </div>
+
+            <p class="profile-help">
+              Name, Gmail address, and contact number are managed by the
+              scholarship office and cannot be edited here.
+            </p>
+          </article>
+
+          <article class="profile-section-card">
+            <h3 class="profile-section-title">Change Password</h3>
+
+            <p
+              class="profile-message"
+              id="profilePasswordMessage"
+              role="status"
+              aria-live="polite"
+              hidden>
+            </p>
+
+            <form class="profile-password-form" id="profilePasswordForm" novalidate>
+              <div class="profile-field">
+                <label for="profileOldPassword">Current Password</label>
+                <input
+                  class="profile-input"
+                  id="profileOldPassword"
+                  type="password"
+                  autocomplete="current-password"
+                  maxlength="256">
+              </div>
+
+              <div class="profile-field">
+                <label for="profileNewPassword">New Password</label>
+                <input
+                  class="profile-input"
+                  id="profileNewPassword"
+                  type="password"
+                  autocomplete="new-password"
+                  maxlength="256"
+                  required>
+              </div>
+
+              <div class="profile-field">
+                <label for="profileConfirmPassword">Confirm New Password</label>
+                <input
+                  class="profile-input"
+                  id="profileConfirmPassword"
+                  type="password"
+                  autocomplete="new-password"
+                  maxlength="256"
+                  required>
+              </div>
+
+              <button class="profile-submit" type="submit" id="profileSubmitPassword">
+                Update Password
+              </button>
+            </form>
+
+            <p class="profile-help">
+              Changing your password here does not change the name, Gmail
+              address, or contact number on your record.
+            </p>
+          </article>
         </div>
-
-        <p class="profile-help">
-          Name, Gmail address, and contact number are managed by the
-          scholarship office and cannot be edited here.
-        </p>
-
-        <hr class="profile-divider">
-
-        <h3 class="profile-subtitle">Change Password</h3>
-
-        <p
-          class="profile-message"
-          id="profilePasswordMessage"
-          role="status"
-          aria-live="polite"
-          hidden>
-        </p>
-
-        <form class="profile-password-form" id="profilePasswordForm" novalidate>
-          <div class="profile-field">
-            <label for="profileOldPassword">Current Password</label>
-            <input
-              class="profile-input"
-              id="profileOldPassword"
-              type="password"
-              autocomplete="current-password"
-              maxlength="256">
-          </div>
-
-          <div class="profile-field">
-            <label for="profileNewPassword">New Password</label>
-            <input
-              class="profile-input"
-              id="profileNewPassword"
-              type="password"
-              autocomplete="new-password"
-              maxlength="256"
-              required>
-          </div>
-
-          <div class="profile-field">
-            <label for="profileConfirmPassword">Confirm New Password</label>
-            <input
-              class="profile-input"
-              id="profileConfirmPassword"
-              type="password"
-              autocomplete="new-password"
-              maxlength="256"
-              required>
-          </div>
-
-          <button class="profile-submit" type="submit" id="profileSubmitPassword">
-            Update Password
-          </button>
-        </form>
-
-        <p class="profile-help">
-          Changing your password here does not change the name, Gmail
-          address, or contact number on your record.
-        </p>
 
       </section>
 
@@ -1630,16 +1814,55 @@
     const MESSAGES_URL = "/api/messages";
     const LOGOUT_URL = "/worker-logout";
 
+    const SCREENING_CONFIGS = {
+      "Employee's Dependents Scholarship": [
+        { label: "Dependent Slot", detailLabel: "Dependent Slot", type: "select", options: ["1", "2"] },
+        { label: "Dependent Relationship", detailLabel: "Dependent Relationship", type: "select", options: ["Son", "Daughter", "Spouse", "Sibling", "Other"] }
+      ],
+      "Tuition Fee Discount for Other Relatives": [
+        { label: "Relationship", detailLabel: "Relationship", type: "select", options: ["Nephew", "Niece", "First Cousin", "Other"] }
+      ],
+      "Sports and Athletics Scholarship": [
+        { label: "Active Varsity Member", detailLabel: "Active Varsity Member", type: "select", options: ["Yes", "No"] },
+        { label: "Competition Level", detailLabel: "Competition Level", type: "select", options: ["National", "Regional", "Provincial", "Municipal"] },
+        { label: "Absences", detailLabel: "Unexcused Absences", type: "number", hint: "Filters by the submitted unexcused absence count." },
+        { label: "Term Average Grade", detailLabel: "Term Average Grade", type: "number", hint: "School grade scale: 1.00 is highest." }
+      ],
+      "UniFAST Scholarship": [
+        { label: "4Ps Member", detailLabel: "4Ps Member", type: "select", options: ["Yes", "No"] },
+        { label: "Monthly Income", detailLabel: "Monthly Household Income", type: "number", hint: "Amount is in PHP." }
+      ],
+      "Working Scholar Program": [
+        { label: "Average Grade", detailLabel: "General Weighted Average", type: "number", hint: "School grade scale: 1.00 is highest." },
+        { label: "Failing Grade", detailLabel: "Has Failing Grades", type: "select", options: ["Yes", "No"] }
+      ],
+      "Academic Scholarship Program": [
+        { label: "GWA", detailLabel: "Current Term GWA", type: "number", hint: "School grade scale: 1.00 is highest." },
+        { label: "Lowest Subject Grade", detailLabel: "Lowest Subject Grade", type: "number", hint: "School grade scale: 1.00 is highest." }
+      ]
+    };
+
+    const SCREENING_OPERATORS = [
+      ["gte", "At least (≥)"],
+      ["lte", "At most (≤)"],
+      ["eq", "Exactly (=)"]
+    ];
+
     const granteesToggle = document.getElementById("granteesToggle");
     const scholarshipSubmenu = document.getElementById("scholarshipSubmenu");
 
     const scholarshipButtons = [
-      ...document.querySelectorAll(".scholarship-link")
+      ...document.querySelectorAll(".scholarship-link[data-program]")
     ];
+    const eligibilityScreeningButton = document.getElementById("eligibilityScreeningButton");
 
     const granteesPanel = document.getElementById("granteesPanel");
     const profilePanel = document.getElementById("profilePanel");
+    const eligibilityScreeningPanel = document.getElementById("eligibilityScreeningPanel");
     const summaryGrid = document.getElementById("summaryGrid");
+    const screeningCards = [
+      ...document.querySelectorAll(".screening-card[data-screening-program]")
+    ];
 
     const profileName = document.getElementById("profileName");
     const profileSchoolId = document.getElementById("profileSchoolId");
@@ -1929,27 +2152,81 @@
       updateStatistics(programRecords);
     }
 
+    function renderScreeningFields(card) {
+      const program = card.dataset.screeningProgram;
+      const fields = card.querySelector("[data-screening-fields]");
+      const criteria = SCREENING_CONFIGS[program] || [];
+
+      fields.innerHTML = criteria.map((criterion, index) => {
+        const fieldId = `screening-${Object.keys(SCREENING_CONFIGS).indexOf(program)}-${index}`;
+        const hint = criterion.hint
+          ? `<span class="screening-field-hint">${escapeHTML(criterion.hint)}</span>`
+          : "";
+
+        if (criterion.type === "select") {
+          const options = ["", ...criterion.options].map(value => `
+            <option value="${escapeHTML(value)}">${value ? escapeHTML(value) : "Any"}</option>
+          `).join("");
+
+          return `
+            <label class="screening-field" for="${fieldId}">
+              ${escapeHTML(criterion.label)}
+              <select class="screening-control" id="${fieldId}" data-screening-value="${index}">
+                ${options}
+              </select>
+              ${hint}
+            </label>
+          `;
+        }
+
+        const operatorOptions = SCREENING_OPERATORS.map(([value, label]) => `
+          <option value="${value}">${escapeHTML(label)}</option>
+        `).join("");
+
+        return `
+          <div class="screening-field">
+            <label for="${fieldId}">${escapeHTML(criterion.label)}</label>
+            <div class="screening-number-controls">
+              <input class="screening-control" id="${fieldId}" type="number" step="any"
+                placeholder="Any value" aria-label="${escapeHTML(criterion.label)} value"
+                data-screening-value="${index}">
+              <select class="screening-operator" aria-label="${escapeHTML(criterion.label)} comparison"
+                data-screening-operator="${index}">
+                ${operatorOptions}
+              </select>
+            </div>
+            ${hint}
+          </div>
+        `;
+      }).join("");
+    }
+
     function showSection(section) {
       const isProfile = section === "profile";
+      const isScreening = section === "screening";
 
-      granteesPanel.hidden = isProfile;
-      summaryGrid.hidden = isProfile;
+      granteesPanel.hidden = isProfile || isScreening;
+      summaryGrid.hidden = isProfile || isScreening;
       profilePanel.hidden = !isProfile;
+      eligibilityScreeningPanel.hidden = !isScreening;
 
       document.getElementById("pageTitle").textContent =
-        isProfile ? "My Profile" : "Worker Dashboard";
+        isProfile ? "My Profile" : isScreening ? "Eligibility Screening" : "Worker Dashboard";
 
       document.getElementById("pageDescription").textContent =
         isProfile
           ? "View your worker portal account information."
-          : "Review scholarship applications and view grantee records.";
+          : isScreening
+            ? "Filter pending applications using scholarship requirements."
+            : "Review scholarship applications and view grantee records.";
 
       document.getElementById("profileButton").classList.toggle(
         "active",
         isProfile
       );
 
-      granteesToggle.classList.toggle("active", !isProfile);
+      eligibilityScreeningButton.classList.toggle("active", isScreening);
+      granteesToggle.classList.toggle("active", !isProfile && !isScreening);
     }
 
     /* Expand or retract the scholarship submenu. */
@@ -1959,6 +2236,11 @@
 
       granteesToggle.setAttribute("aria-expanded", String(!expanded));
       scholarshipSubmenu.hidden = expanded;
+
+      eligibilityScreeningButton.classList.remove("active");
+      scholarshipButtons.forEach(button => {
+        button.classList.toggle("active", button.dataset.program === selectedProgram);
+      });
 
       showSection("grantees");
     });
@@ -1971,6 +2253,7 @@
         scholarshipButtons.forEach(item => {
           item.classList.toggle("active", item === button);
         });
+        eligibilityScreeningButton.classList.remove("active");
 
         document.getElementById("panelTitle").textContent =
           selectedProgram === "all"
@@ -1985,6 +2268,17 @@
         showSection("grantees");
         renderGrantees();
       });
+    });
+
+    eligibilityScreeningButton.addEventListener("click", () => {
+      scholarshipButtons.forEach(button => button.classList.remove("active"));
+      granteesToggle.setAttribute("aria-expanded", "false");
+      scholarshipSubmenu.hidden = true;
+      showSection("screening");
+    });
+
+    screeningCards.forEach(card => {
+      renderScreeningFields(card);
     });
 
     /* Profile navigation. */

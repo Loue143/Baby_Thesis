@@ -204,7 +204,7 @@
     /* SUMMARY CARDS */
     .summary-grid {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-columns: minmax(0, 1fr);
       gap: 16px;
       max-width: 900px;
       margin-bottom: 22px;
@@ -1006,7 +1006,7 @@
     /* OVERVIEW, DATABASE AND MAINTENANCE */
     .overview-grid {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 16px;
       margin-bottom: 18px;
     }
@@ -1277,6 +1277,20 @@
       resize: vertical;
     }
 
+    .maintenance-message-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: stretch;
+      gap: 10px;
+    }
+
+    .maintenance-message-row .secondary-button {
+      align-self: start;
+      min-height: 84px;
+      max-width: 160px;
+      white-space: normal;
+    }
+
     .maintenance-form textarea:focus {
       outline: none;
       border-color: var(--blue);
@@ -1405,6 +1419,14 @@
         padding: 15px;
       }
 
+      .maintenance-message-row {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .maintenance-message-row .secondary-button {
+        min-height: 40px;
+      }
+
       .dashboard-columns {
         gap: 14px;
       }
@@ -1509,7 +1531,7 @@
           aria-pressed="false"
         >
           <span class="nav-icon" aria-hidden="true">♟</span>
-          <span>Admin Accounts</span>
+          <span>Scholarship Head Accounts</span>
         </button>
 
         <button
@@ -1595,46 +1617,6 @@
             <p class="summary-label">Total Accounts</p>
             <strong class="summary-number" id="ovTotalAccounts">—</strong>
             <p class="summary-note">Students, staff, and admins</p>
-          </div>
-        </article>
-
-        <article class="summary-card">
-          <div class="summary-icon" aria-hidden="true">🎓</div>
-
-          <div class="summary-info">
-            <p class="summary-label">Students</p>
-            <strong class="summary-number" id="ovStudents">—</strong>
-            <p class="summary-note">Registered student accounts</p>
-          </div>
-        </article>
-
-        <article class="summary-card user-summary">
-          <div class="summary-icon" aria-hidden="true">👔</div>
-
-          <div class="summary-info">
-            <p class="summary-label">Staff</p>
-            <strong class="summary-number" id="ovStaff">—</strong>
-            <p class="summary-note">Worker accounts</p>
-          </div>
-        </article>
-
-        <article class="summary-card">
-          <div class="summary-icon" aria-hidden="true">📋</div>
-
-          <div class="summary-info">
-            <p class="summary-label">Applications</p>
-            <strong class="summary-number" id="ovApplications">—</strong>
-            <p class="summary-note">Across all six scholarships</p>
-          </div>
-        </article>
-
-        <article class="summary-card">
-          <div class="summary-icon" aria-hidden="true">◷</div>
-
-          <div class="summary-info">
-            <p class="summary-label">Pending Review</p>
-            <strong class="summary-number" id="ovPending">—</strong>
-            <p class="summary-note">Waiting for a decision</p>
           </div>
         </article>
 
@@ -1750,10 +1732,10 @@
         <div class="intro-main">
           <span class="developer-badge">ADMIN</span>
 
-          <h1 class="dashboard-title">Administrator Accounts</h1>
+          <h1 class="dashboard-title">Scholarship Head Accounts</h1>
 
           <p class="dashboard-description">
-            View administrator accounts and create new ones.
+            View Scholarship Head accounts and create new ones.
           </p>
         </div>
       </section>
@@ -1765,24 +1747,13 @@
         <div class="summary-icon" aria-hidden="true">♟</div>
 
         <div class="summary-info">
-          <p class="summary-label">Total Admin Accounts</p>
+          <p class="summary-label">Total Scholarship Head Accounts</p>
           <strong class="summary-number" id="totalAdmins">—</strong>
 
           <p class="summary-note">
             <span class="status-dot"></span>
-            Registered administrator accounts
+            Registered Scholarship Head accounts
           </p>
-        </div>
-      </article>
-
-      <article class="summary-card user-summary">
-        <div class="summary-icon" aria-hidden="true">♟♟</div>
-
-        <div class="summary-info">
-          <p class="summary-label">Total Users</p>
-          <strong class="summary-number" id="totalUsers">—</strong>
-
-          <p class="summary-note">Registered portal users</p>
         </div>
       </article>
 
@@ -1799,10 +1770,10 @@
             <div class="panel-heading-icon" aria-hidden="true">♟</div>
 
             <div>
-              <h2 class="panel-title">Admin Accounts</h2>
+              <h2 class="panel-title">Scholarship Head Accounts</h2>
 
               <p class="panel-description">
-                View administrator accounts.
+                View and search Scholarship Head accounts.
               </p>
             </div>
           </div>
@@ -1813,8 +1784,8 @@
             <input
               type="search"
               id="adminSearch"
-              placeholder="Search worker IDs..."
-              aria-label="Search administrator worker IDs"
+              placeholder="Search Scholarship Head IDs..."
+              aria-label="Search Scholarship Head IDs"
             >
           </label>
         </div>
@@ -1822,13 +1793,13 @@
         <div
           class="table-wrapper"
           tabindex="0"
-          aria-label="Scrollable administrator accounts table"
+          aria-label="Scrollable Scholarship Head accounts table"
         >
           <table class="admin-table">
             <thead>
               <tr>
                 <th scope="col">#</th>
-                <th scope="col">Worker ID</th>
+                <th scope="col">Scholarship Head ID</th>
                 <th scope="col">Role</th>
                 <th scope="col">Status</th>
                 <th scope="col">Last Login</th>
@@ -1852,7 +1823,7 @@
 
       </section>
 
-      <!-- ADD ADMIN -->
+      <!-- ADD SCHOLARSHIP HEAD -->
       <section class="dashboard-panel add-admin-panel">
 
         <div class="panel-heading">
@@ -1860,10 +1831,10 @@
             <div class="panel-heading-icon" aria-hidden="true">♟+</div>
 
             <div>
-              <h2 class="panel-title">Add Admin</h2>
+              <h2 class="panel-title">Add Scholarship Head Account</h2>
 
               <p class="panel-description">
-                Create a new administrator account.
+                Create a Scholarship Head sign-in account.
               </p>
             </div>
           </div>
@@ -1877,29 +1848,27 @@
         ></p>
 
         <div class="form-card">
-          <h3 class="form-card-title">Create Admin Account</h3>
+          <h3 class="form-card-title">Create Scholarship Head Account</h3>
 
           <form class="admin-form" id="addAdminForm">
 
             <div class="form-group">
-              <label for="newWorkerId">Worker ID</label>
+              <label for="newWorkerId">Worker ID for Scholarship Head</label>
 
               <input
                 type="text"
                 id="newWorkerId"
                 name="school_id"
-                placeholder="Enter worker ID"
-                maxlength="32"
+                placeholder="e.g. SCC-W-00015031"
+                maxlength="14"
                 autocomplete="off"
                 autocapitalize="characters"
                 spellcheck="false"
-                pattern="[A-Za-z0-9][A-Za-z0-9\-]{2,31}"
-                title="3-32 letters, numbers, or hyphens"
                 required
               >
 
               <p class="form-help">
-                Enter the administrator's worker ID (3-32 letters, numbers, or hyphens).
+                Enter a Worker ID that exists in the dummy Workers data.
               </p>
             </div>
 
@@ -1917,14 +1886,14 @@
               >
 
               <p class="form-help">
-                Enter a temporary password for the administrator account.
+                Enter a temporary password for the Scholarship Head account.
               </p>
             </div>
 
             <div class="form-actions">
               <button class="primary-button" type="submit">
                 <span aria-hidden="true">＋</span>
-                Add Admin
+                Add Scholarship Head Account
               </button>
             </div>
 
@@ -2062,14 +2031,24 @@
             Message shown to students and staff
           </label>
 
-          <textarea
-            id="maintenanceMessage"
-            maxlength="500"
-            placeholder="For example: The portal is being updated today from 5:00 PM to 7:00 PM."
-          ></textarea>
+          <div class="maintenance-message-row">
+            <textarea
+              id="maintenanceMessage"
+              maxlength="500"
+              placeholder="For example: The portal is being updated today from 5:00 PM to 7:00 PM."
+            ></textarea>
+            <button type="button" class="secondary-button"
+              id="confirmMaintenanceMessage">
+              Confirm Message
+            </button>
+          </div>
 
           <p class="form-help">
-            Leave this blank to show the default maintenance notice.
+            Leave blank to confirm the default notice. Confirm again after editing.
+          </p>
+          <p class="form-help" id="maintenanceMessageConfirmation"
+            role="status" aria-live="polite">
+            Confirm the message before enabling maintenance.
           </p>
         </div>
 
@@ -2085,6 +2064,7 @@
             type="button"
             class="danger-button"
             id="enableMaintenance"
+            disabled
           >
             <span aria-hidden="true">⚠</span>
             Enable Maintenance Mode
@@ -2455,7 +2435,6 @@
     const addAdminForm = document.getElementById("addAdminForm");
 
     const totalAdminsElement = document.getElementById("totalAdmins");
-    const totalUsersElement = document.getElementById("totalUsers");
     const tableCountElement = document.getElementById("tableCount");
 
     const workerIdInput = document.getElementById("newWorkerId");
@@ -2493,10 +2472,6 @@
     const overviewMessage = document.getElementById("overviewMessage");
     const ov = {
       totalAccounts: document.getElementById("ovTotalAccounts"),
-      students: document.getElementById("ovStudents"),
-      staff: document.getElementById("ovStaff"),
-      applications: document.getElementById("ovApplications"),
-      pending: document.getElementById("ovPending"),
       dbSize: document.getElementById("ovDbSize"),
       started: document.getElementById("ovStarted"),
       uptime: document.getElementById("ovUptime"),
@@ -2523,6 +2498,10 @@
       document.getElementById("maintenanceStatusCopy");
     const maintenanceMessageInput =
       document.getElementById("maintenanceMessage");
+    const confirmMaintenanceMessageButton =
+      document.getElementById("confirmMaintenanceMessage");
+    const maintenanceMessageConfirmation =
+      document.getElementById("maintenanceMessageConfirmation");
     const enableMaintenanceButton =
       document.getElementById("enableMaintenance");
     const disableMaintenanceButton =
@@ -2714,7 +2693,6 @@
         `;
         tableCountElement.textContent = "Unable to load accounts";
         totalAdminsElement.textContent = "—";
-        totalUsersElement.textContent = "—";
       } else if (name === "database") {
         dbTableBody.innerHTML = `
           <tr>
@@ -2908,10 +2886,6 @@
         const server = data.server || {};
 
         ov.totalAccounts.textContent = Number(stats.totalAccounts ?? 0);
-        ov.students.textContent = Number(stats.students ?? 0);
-        ov.staff.textContent = Number(stats.staff ?? 0);
-        ov.applications.textContent = Number(applications.total ?? 0);
-        ov.pending.textContent = Number(applications.pending ?? 0);
         ov.dbSize.textContent = database.sizeLabel || "—";
         ov.started.textContent = server.startedAt || "—";
         ov.uptime.textContent = formatUptime(server.uptimeSeconds);
@@ -3080,6 +3054,38 @@
 
     /* MAINTENANCE VIEW */
     let pendingMaintenanceEnable = true;
+    let confirmedMaintenanceMessage = null;
+    let maintenanceIsActive = false;
+
+    function updateMaintenanceMessageConfirmation() {
+      const currentMessage = maintenanceMessageInput.value.trim();
+      const isConfirmed = confirmedMaintenanceMessage === currentMessage;
+
+      enableMaintenanceButton.disabled = maintenanceIsActive || !isConfirmed;
+      confirmMaintenanceMessageButton.textContent = isConfirmed
+        ? "Message Confirmed"
+        : "Confirm Message";
+
+      if (isConfirmed) {
+        maintenanceMessageConfirmation.textContent = currentMessage
+          ? `Confirmed login notice: ${currentMessage}`
+          : "Confirmed login notice: " +
+            "The student portal is under maintenance. Please try again later.";
+      } else {
+        maintenanceMessageConfirmation.textContent =
+          "Confirm the message before enabling maintenance.";
+      }
+    }
+
+    confirmMaintenanceMessageButton.addEventListener("click", () => {
+      confirmedMaintenanceMessage = maintenanceMessageInput.value.trim();
+      updateMaintenanceMessageConfirmation();
+    });
+
+    maintenanceMessageInput.addEventListener("input", () => {
+      confirmedMaintenanceMessage = null;
+      updateMaintenanceMessageConfirmation();
+    });
 
     async function loadMaintenancePanel() {
       const data = await fetchJSON("/api/system/overview");
@@ -3089,6 +3095,7 @@
 
     function renderMaintenanceStatus(state) {
       const active = Boolean(state && state.enabled);
+      maintenanceIsActive = active;
 
       maintenancePill.textContent = active ? "Active" : "Off";
       maintenancePill.classList.toggle("is-on", active);
@@ -3100,8 +3107,11 @@
         : "The portal is open. Students and staff can sign in normally.";
 
       maintenanceMessageInput.value = (state && state.message) || "";
+      confirmedMaintenanceMessage = active
+        ? maintenanceMessageInput.value.trim()
+        : null;
+      updateMaintenanceMessageConfirmation();
 
-      enableMaintenanceButton.disabled = active;
       disableMaintenanceButton.disabled = !active;
     }
 
@@ -3166,6 +3176,19 @@
     });
 
     function openMaintenanceConfirm(enable) {
+      if (
+        enable &&
+        (confirmedMaintenanceMessage === null ||
+          confirmedMaintenanceMessage !== maintenanceMessageInput.value.trim())
+      ) {
+        confirmedMaintenanceMessage = null;
+        updateMaintenanceMessageConfirmation();
+        maintenanceMessageConfirmation.textContent =
+          "Confirm the message before enabling maintenance.";
+        confirmMaintenanceMessageButton.focus();
+        return;
+      }
+
       pendingMaintenanceEnable = enable;
 
       maintenanceConfirmError.textContent = "";
@@ -3177,7 +3200,11 @@
 
       maintenanceConfirmCopy.textContent = enable
         ? "Students and staff will see a maintenance notice and cannot " +
-          "sign in until you switch it off. Administrator access stays open."
+          "sign in until you switch it off. Administrator access stays open. " +
+          "The login page will display: “" +
+          (confirmedMaintenanceMessage ||
+            "The student portal is under maintenance. Please try again later.") +
+          "”"
         : "Students and staff will be able to sign in again immediately.";
 
       maintenanceConfirmOk.textContent = enable
@@ -3222,7 +3249,7 @@
           },
           body: new URLSearchParams({
             action: enable ? "enable" : "disable",
-            message: enable ? maintenanceMessageInput.value.trim() : ""
+            message: enable ? confirmedMaintenanceMessage : ""
           })
         });
 
@@ -3279,7 +3306,7 @@
       loadOverview().catch(() => {});
     });
 
-    /* LOAD ADMIN ACCOUNTS AND DASHBOARD STATISTICS */
+    /* LOAD SCHOLARSHIP HEAD ACCOUNTS AND COUNT */
     async function loadAdminData() {
       const data = await fetchJSON("/api/admin-data");
 
@@ -3289,9 +3316,6 @@
 
       totalAdminsElement.textContent =
         Number(data.totalAdmins ?? adminAccounts.length);
-
-      totalUsersElement.textContent =
-        Number(data.totalUsers ?? 0);
 
       renderTable();
     }
@@ -3308,7 +3332,7 @@
         tableBody.innerHTML = `
           <tr>
             <td class="empty-row" colspan="5">
-              No admin accounts found.
+              No Scholarship Head accounts found.
             </td>
           </tr>
         `;
@@ -3332,7 +3356,7 @@
 
               <td>
                 <span class="role-badge">
-                  ${escapeHTML(account.role || "Admin")}
+                  Scholarship Head
                 </span>
               </td>
 
@@ -3351,18 +3375,18 @@
       }
 
       tableCountElement.textContent =
-        `Showing ${filteredAccounts.length} of ${adminAccounts.length} admin accounts`;
+        `Showing ${filteredAccounts.length} of ${adminAccounts.length} Scholarship Head accounts`;
     }
 
-    /* SEARCH ADMIN ACCOUNTS BY WORKER ID */
+    /* SEARCH SCHOLARSHIP HEAD ACCOUNTS */
     searchInput.addEventListener("input", renderTable);
 
-    /* VALIDATE WORKER ID FORMAT */
+    /* VALIDATE SCHOLARSHIP HEAD ID FORMAT */
     function isValidWorkerId(id) {
-      return /^[A-Za-z0-9][A-Za-z0-9-]{2,31}$/.test(id);
+      return /^SCC-W-\d{8}$/i.test(id);
     }
 
-    /* CREATE ADMIN ACCOUNT THROUGH PYTHON API */
+    /* CREATE SCHOLARSHIP HEAD ACCOUNT THROUGH PYTHON API */
     async function addAdminToDatabase(schoolId, password) {
       return await fetchJSON("/api/add-admin", {
         method: "POST",
@@ -3376,7 +3400,7 @@
       });
     }
 
-    /* ADD ADMIN FORM SUBMISSION */
+    /* ADD SCHOLARSHIP HEAD FORM SUBMISSION */
     addAdminForm.addEventListener("submit", async event => {
       event.preventDefault();
       clearMessage();
@@ -3386,7 +3410,7 @@
 
       if (!workerId || !password.trim()) {
         showMessage(
-          "Please enter a worker ID and temporary password.",
+          "Please enter a Scholarship Head ID and temporary password.",
           true
         );
         return;
@@ -3394,7 +3418,7 @@
 
       if (!isValidWorkerId(workerId)) {
         showMessage(
-          "Enter a valid ID (3-32 letters, numbers, or hyphens).",
+          "Enter a valid Worker ID.",
           true
         );
 
@@ -3417,17 +3441,17 @@
         await loadAdminData();
 
         showMessage(
-          `Administrator account "${workerId}" was created successfully.`
+          `Scholarship Head account "${workerId}" was created successfully.`
         );
       } catch (error) {
         showMessage(
-          error.message || "Unable to create the administrator account.",
+          error.message || "Unable to create the Scholarship Head account.",
           true
         );
       } finally {
         submitButton.disabled = false;
         submitButton.innerHTML =
-          '<span aria-hidden="true">＋</span> Add Admin';
+          '<span aria-hidden="true">＋</span> Add Scholarship Head Account';
       }
     });
 
